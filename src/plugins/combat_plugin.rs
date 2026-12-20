@@ -326,7 +326,7 @@ fn handle_player_actions(
 
     // 5. 5 Old Man Skills
     if let Some(slot_idx) = input.skill_pressed {
-        if let Some(sk) = ctx.db.skills.get(slot_idx) {
+        if let Some(sk) = ctx.db.skills.get(slot_idx).cloned() {
             if !save.unlocked_skills.contains(&sk.id) {
                 ui.toast(format!("Cần LV{} hoặc phá ấn để mở {}.", sk.unlock_level, sk.name));
             } else if player.skill_cds[slot_idx] <= 0.0 {
@@ -554,7 +554,8 @@ fn update_enemies_and_bosses(
                 Transform::from_translation(game_to_world(en.pos, msize, 0.6)),
             ));
         } else if dist > 48.0 && dist < 560.0 {
-            en.pos += to_p.normalize_or_zero() * en.speed * dt;
+            let step = to_p.normalize_or_zero() * en.speed * dt;
+            en.pos += step;
             en.pos.x = en.pos.x.clamp(70.0, msize.x - 70.0);
             en.pos.y = en.pos.y.clamp(120.0, msize.y - 52.0);
         }
@@ -588,7 +589,8 @@ fn update_projectiles_and_vfx(
     let mut killed = Vec::new();
     for (pe, mut p, mut tf) in &mut proj_q {
         p.life -= dt;
-        p.pos += p.vel * dt;
+        let delta = p.vel * dt;
+        p.pos += delta;
         tf.translation = game_to_world(p.pos, msize, 10.0);
         let mut hit = false;
         for (ee, mut en) in &mut enemy_q {

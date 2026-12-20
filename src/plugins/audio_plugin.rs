@@ -98,10 +98,10 @@ fn update_duck_volumes(
     duck.wind_vol += (target_wind - duck.wind_vol) * (dt * 4.5).min(1.0);
     duck.music_vol += (target_music - duck.music_vol) * (dt * 4.0).min(1.0);
 
-    for mut sink in &mut wind_q {
+    for sink in &mut wind_q {
         sink.set_volume(duck.wind_vol);
     }
-    for mut sink in &mut mus_q {
+    for sink in &mut mus_q {
         sink.set_volume(duck.music_vol);
     }
 }

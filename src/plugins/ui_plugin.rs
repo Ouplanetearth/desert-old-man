@@ -4,7 +4,7 @@ use bevy::prelude::*;
 use bevy::ui::widget::NodeImageMode;
 
 use crate::data::{
-    BuilderUpgradeDef, GameDatabase, BEARD_STYLES, BUILDER_UPGRADES, HAIR_STYLES, MEMORIES, RECIPES,
+    GameDatabase, BEARD_STYLES, BUILDER_UPGRADES, HAIR_STYLES, MEMORIES, RECIPES,
 };
 use crate::plugins::assets_plugin::GameAssets;
 use crate::plugins::quest_plugin::{claim_quest, is_quest_complete};
@@ -1459,8 +1459,6 @@ fn sync_modal_ui(
                         for u in BUILDER_UPGRADES {
                             let owned = save.upgrades.iter().any(|x| x == u.id);
                             panel.spawn(Node { justify_content: JustifyContent::SpaceBetween, align_items: AlignItems::Center, ..default() }).with_children(|r| {
-                                let lbl = BuilderUpgradeDef::desc;
-                                let _ = lbl;
                                 r.spawn((Text::new(format!("{} ({} phút) — {}", u.name, u.build_minutes, u.desc)), TextFont { font: assets.font.clone(), font_size: 12.0, ..default() }, TextColor(Color::srgb(0.96, 0.90, 0.76))));
                                 if owned {
                                     r.spawn((Text::new("ĐÃ XÂY"), TextFont { font: assets.font_bold.clone(), font_size: 12.0, ..default() }, TextColor(Color::srgb(0.55, 0.90, 0.55))));

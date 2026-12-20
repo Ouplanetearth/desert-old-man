@@ -981,7 +981,8 @@ fn update_weather_particles(
 ) {
     let dt = time.delta_secs();
     for (mut p, mut tf) in &mut q {
-        p.pos += p.vel * dt;
+        let delta = p.vel * dt;
+        p.pos += delta;
         if p.pos.x > p.map_size.x {
             p.pos.x -= p.map_size.x;
         }
