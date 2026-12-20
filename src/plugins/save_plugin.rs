@@ -37,6 +37,7 @@ fn resolve_save_path() -> PathBuf {
                 return dir.join("dom_save_v5.json");
             }
         }
+        warn!("Could not create Android internal files dir; falling back to relative save path");
     }
     if let Ok(home) = std::env::var("HOME") {
         let dir = PathBuf::from(home).join(".desert_old_man");
@@ -70,8 +71,9 @@ fn handle_save_events(
         let _ = fs::create_dir_all(parent);
     }
     if let Ok(json) = serde_json::to_string_pretty(&*save) {
-        if fs::write(&avail.path, json).is_ok() {
-            avail.has_existing_save = true;
+        match fs::write(&avail.path, json) {
+            Ok(()) => avail.has_existing_save = true,
+            Err(err) => warn!("Failed to write save file {:?}: {err}", avail.path),
         }
     }
 }

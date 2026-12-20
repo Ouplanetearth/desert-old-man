@@ -1,8 +1,8 @@
 [package]
 name = "desert_old_man"
-version = "0.5.0"
+version = "0.5.1"
 edition = "2021"
-description = "Desert Old Man (D O M) v0.5-beta-rust — Bevy 0.15 HD-2D 2.5D Action RPG & Shop Sim"
+description = "Desert Old Man (D O M) v0.5.1-beta-rust — Bevy 0.15 HD-2D 2.5D Action RPG & Shop Sim"
 
 [lib]
 name = "desert_old_man"
@@ -28,10 +28,12 @@ bevy = { version = "0.15.3", default-features = false, features = [
   "bevy_winit",
   "default_font",
   "hdr",
+  "ktx2",
   "multi_threaded",
   "png",
   "tonemapping_luts",
   "vorbis",
+  "zstd",
 ] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
