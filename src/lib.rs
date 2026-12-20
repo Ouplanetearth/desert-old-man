@@ -53,24 +53,22 @@ pub fn main() {
             .unwrap_or("unnamed")
             .to_string();
         let report = format!(
-            "=== Desert Old Man v0.5.2-beta-rust PANIC ===\nthread: {thread_name}\nlocation: {loc}\nmessage: {msg}\nfull: {info}\n"
+            "=== Desert Old Man v0.5.3-beta-rust PANIC ===\nthread: {thread_name}\nlocation: {loc}\nmessage: {msg}\nfull: {info}\n"
         );
         eprintln!("{report}");
         bevy::log::error!("{report}");
         #[cfg(target_os = "android")]
         {
             for path in [
-                "/sdcard/Download/dom_crash.txt",
-                "/sdcard/Android/data/com.phatnguyen.desertoldman/files/dom_crash.txt",
                 "/data/user/0/com.phatnguyen.desertoldman/files/dom_crash.txt",
                 "/data/data/com.phatnguyen.desertoldman/files/dom_crash.txt",
+                "/sdcard/Android/data/com.phatnguyen.desertoldman/files/dom_crash.txt",
+                "/sdcard/Download/dom_crash.txt",
             ] {
                 if let Some(parent) = std::path::Path::new(path).parent() {
                     let _ = std::fs::create_dir_all(parent);
                 }
-                if std::fs::write(path, &report).is_ok() {
-                    break;
-                }
+                let _ = std::fs::write(path, &report);
             }
         }
         prev_hook(info);
@@ -80,7 +78,7 @@ pub fn main() {
 
     #[cfg(target_os = "android")]
     let primary_window = Window {
-        title: "Desert Old Man (D O M) v0.5.2-beta-rust".to_string(),
+        title: "Desert Old Man (D O M) v0.5.3-beta-rust".to_string(),
         resizable: false,
         present_mode: PresentMode::AutoVsync,
         ..default()
@@ -88,7 +86,7 @@ pub fn main() {
 
     #[cfg(not(target_os = "android"))]
     let primary_window = Window {
-        title: "Desert Old Man (D O M) v0.5.2-beta-rust".to_string(),
+        title: "Desert Old Man (D O M) v0.5.3-beta-rust".to_string(),
         mode: WindowMode::Windowed,
         resolution: (1280.0_f32, 720.0_f32).into(),
         present_mode: PresentMode::AutoVsync,

@@ -8,12 +8,16 @@ import android.view.WindowManager;
 import com.google.androidgamesdk.GameActivity;
 
 public class MainActivity extends GameActivity {
-    static {
-        System.loadLibrary("desert_old_man");
-    }
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        LauncherActivity.installCrashHandler(this);
+        try {
+            System.loadLibrary("c++_shared");
+            System.loadLibrary("desert_old_man");
+        } catch (Throwable t) {
+            String msg = LauncherActivity.formatThrowable("MainActivity loadLibrary failed", t);
+            LauncherActivity.writeCrash(this, msg);
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             getWindow().getAttributes().layoutInDisplayCutoutMode =
                 WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;

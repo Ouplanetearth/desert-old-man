@@ -242,7 +242,7 @@ fn spawn_main_menu(
                 },
             ));
             root.spawn((
-                Text::new("DESERT OLD MAN · v0.5.2-beta-rust (Bevy 0.15 HD-2D)"),
+                Text::new("DESERT OLD MAN · v0.5.3-beta-rust (Bevy 0.15 HD-2D)"),
                 TextFont {
                     font: assets.font_bold.clone(),
                     font_size: 13.0,
