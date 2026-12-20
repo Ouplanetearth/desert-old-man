@@ -53,7 +53,7 @@ pub fn main() {
             .unwrap_or("unnamed")
             .to_string();
         let report = format!(
-            "=== Desert Old Man v0.5.3-beta-rust PANIC ===\nthread: {thread_name}\nlocation: {loc}\nmessage: {msg}\nfull: {info}\n"
+            "=== Desert Old Man v0.5.4-beta-rust PANIC ===\nthread: {thread_name}\nlocation: {loc}\nmessage: {msg}\nfull: {info}\n"
         );
         eprintln!("{report}");
         bevy::log::error!("{report}");
@@ -78,7 +78,7 @@ pub fn main() {
 
     #[cfg(target_os = "android")]
     let primary_window = Window {
-        title: "Desert Old Man (D O M) v0.5.3-beta-rust".to_string(),
+        title: "Desert Old Man (D O M) v0.5.4-beta-rust".to_string(),
         resizable: false,
         present_mode: PresentMode::AutoVsync,
         ..default()
@@ -86,7 +86,7 @@ pub fn main() {
 
     #[cfg(not(target_os = "android"))]
     let primary_window = Window {
-        title: "Desert Old Man (D O M) v0.5.3-beta-rust".to_string(),
+        title: "Desert Old Man (D O M) v0.5.4-beta-rust".to_string(),
         mode: WindowMode::Windowed,
         resolution: (1280.0_f32, 720.0_f32).into(),
         present_mode: PresentMode::AutoVsync,

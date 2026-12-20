@@ -79,7 +79,7 @@ public class LauncherActivity extends AppCompatActivity {
     public static String formatThrowable(String header, Throwable t) {
         StringWriter sw = new StringWriter();
         PrintWriter pw = new PrintWriter(sw);
-        pw.println("=== Desert Old Man v0.5.3-beta-rust ===");
+        pw.println("=== Desert Old Man v0.5.4-beta-rust ===");
         pw.println(header);
         pw.println("toString: " + t.toString());
         if (t.getCause() != null) {
@@ -163,7 +163,7 @@ public class LauncherActivity extends AppCompatActivity {
         root.setPadding(32, 32, 32, 32);
 
         TextView title = new TextView(this);
-        title.setText("Desert Old Man — BÁO LỖI KHỞI ĐỘNG (v0.5.3-beta-rust)");
+        title.setText("Desert Old Man — BÁO LỖI KHỞI ĐỘNG (v0.5.4-beta-rust)");
         title.setTextColor(Color.parseColor("#FFCC66"));
         title.setTextSize(16);
         title.setTypeface(Typeface.DEFAULT_BOLD);

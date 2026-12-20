@@ -58,16 +58,16 @@ impl GameAssets {
 pub struct AssetsPlugin;
 
 impl Plugin for AssetsPlugin {
-    fn build(&self, app: &mut App) {
-        app.add_systems(PreStartup, load_all_assets);
+    fn build(&self, _app: &mut App) {}
+
+    fn finish(&self, app: &mut App) {
+        load_all_assets(app.world_mut());
     }
 }
 
-fn load_all_assets(
-    mut commands: Commands,
-    asset_server: Res<AssetServer>,
-    db: Res<GameDatabase>,
-) {
+fn load_all_assets(world: &mut World) {
+    let asset_server = world.resource::<AssetServer>().clone();
+    let db = world.resource::<GameDatabase>().clone();
     let font: Handle<Font> = asset_server.load("fonts/font_vi.ttf");
     let font_bold: Handle<Font> = asset_server.load("fonts/font_vi_bold.ttf");
 
@@ -316,7 +316,7 @@ fn load_all_assets(
         narration.push(asset_server.load(format!("audio/narration/intro_0{i}.ogg")));
     }
 
-    commands.insert_resource(GameAssets {
+    world.insert_resource(GameAssets {
         font,
         font_bold,
         maps,

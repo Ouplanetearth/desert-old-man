@@ -1,8 +1,8 @@
 [package]
 name = "desert_old_man"
-version = "0.5.3"
+version = "0.5.4"
 edition = "2021"
-description = "Desert Old Man (D O M) v0.5.3-beta-rust — Bevy 0.15 HD-2D 2.5D Action RPG & Shop Sim"
+description = "Desert Old Man (D O M) v0.5.4-beta-rust — Bevy 0.15 HD-2D 2.5D Action RPG & Shop Sim"
 
 [lib]
 name = "desert_old_man"

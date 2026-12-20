@@ -10,8 +10,8 @@ android {
         applicationId "com.phatnguyen.desertoldman"
         minSdk 26
         targetSdk 34
-        versionCode 8
-        versionName "0.5.3-beta-rust"
+        versionCode 9
+        versionName "0.5.4-beta-rust"
 
         externalNativeBuild {
             cmake {
