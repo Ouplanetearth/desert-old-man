@@ -10,8 +10,8 @@ android {
         applicationId "com.phatnguyen.desertoldman"
         minSdk 26
         targetSdk 34
-        versionCode 6
-        versionName "0.5.1-beta-rust"
+        versionCode 7
+        versionName "0.5.2-beta-rust"
 
         externalNativeBuild {
             cmake {
@@ -46,9 +46,10 @@ android {
         prefab true
     }
 
-    packagingOptions {
-        exclude 'lib/*/libdummy.so'
+    packaging {
         jniLibs {
+            excludes += ['lib/*/libdummy.so']
+            pickFirsts += ['**/libc++_shared.so']
             useLegacyPackaging = true
         }
     }

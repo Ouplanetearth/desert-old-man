@@ -408,3 +408,21 @@ pub const BEARD_STYLES: &[(&str, &str, i32)] = &[
     ("pointed_beard", "Râu kiếm khách", 32),
     ("clean_chin", "Cạo gọn", 28),
 ];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn load_embedded_parses_all_json() {
+        let db = GameDatabase::load_embedded();
+        assert!(!db.items.is_empty(), "items.json empty");
+        assert!(!db.npcs.is_empty(), "npcs.json empty");
+        assert!(!db.bosses.is_empty(), "bosses.json empty");
+        assert!(!db.skills.is_empty(), "skills.json empty");
+        assert!(!db.quests.is_empty(), "quests.json empty");
+        assert!(!db.seasons.is_empty(), "seasons.json empty");
+        assert!(!db.intro_scenes.is_empty(), "intro_cutscene.json empty");
+        assert!(!db.world_nodes.is_empty(), "world_map.json empty");
+    }
+}

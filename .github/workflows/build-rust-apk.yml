@@ -1,4 +1,4 @@
-name: Build Rust Bevy Android APK (v0.5.1-beta-rust)
+name: Build Rust Bevy Android APK (v0.5.2-beta-rust)
 
 on:
   push:
@@ -56,6 +56,10 @@ jobs:
             cargo install --locked cargo-ndk
           fi
 
+      - name: Run unit tests (GameDatabase::load_embedded)
+        run: |
+          cargo test --lib -- --nocapture
+
       - name: Type-check Rust Bevy 0.15 for Android arm64-v8a
         run: |
           cargo ndk -t arm64-v8a --platform 26 check --lib
@@ -75,12 +79,12 @@ jobs:
         working-directory: android
         run: |
           gradle --no-daemon assembleRelease
-          cp app/build/outputs/apk/release/app-release.apk ../DesertOldMan-v0.5.1-beta-rust.apk
-          ls -lh ../DesertOldMan-v0.5.1-beta-rust.apk
+          cp app/build/outputs/apk/release/app-release.apk ../DesertOldMan-v0.5.2-beta-rust.apk
+          ls -lh ../DesertOldMan-v0.5.2-beta-rust.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: DesertOldMan-v0.5.1-beta-rust.apk
-          path: DesertOldMan-v0.5.1-beta-rust.apk
+          name: DesertOldMan-v0.5.2-beta-rust.apk
+          path: DesertOldMan-v0.5.2-beta-rust.apk
           if-no-files-found: error

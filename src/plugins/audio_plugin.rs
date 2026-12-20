@@ -27,17 +27,56 @@ impl Default for AudioDuckState {
     }
 }
 
+#[derive(Resource)]
+struct AmbientAudioInit {
+    spawned: bool,
+    delay_secs: f32,
+}
+
+impl Default for AmbientAudioInit {
+    fn default() -> Self {
+        Self {
+            spawned: false,
+            delay_secs: 0.8,
+        }
+    }
+}
+
 pub struct AudioPlugin;
 
 impl Plugin for AudioPlugin {
     fn build(&self, app: &mut App) {
         app.insert_resource(AudioDuckState::default())
-            .add_systems(Startup, spawn_ambient_loops.after(crate::spawn_main_camera))
-            .add_systems(Update, (play_sfx_events, handle_duck_events, update_duck_volumes));
+            .insert_resource(AmbientAudioInit::default())
+            .add_systems(
+                Update,
+                (
+                    deferred_spawn_ambient_loops,
+                    play_sfx_events,
+                    handle_duck_events,
+                    update_duck_volumes,
+                ),
+            );
     }
 }
 
-fn spawn_ambient_loops(mut commands: Commands, assets: Res<GameAssets>) {
+fn deferred_spawn_ambient_loops(
+    mut commands: Commands,
+    time: Res<Time>,
+    assets: Option<Res<GameAssets>>,
+    mut init: ResMut<AmbientAudioInit>,
+) {
+    if init.spawned {
+        return;
+    }
+    init.delay_secs -= time.delta_secs();
+    if init.delay_secs > 0.0 {
+        return;
+    }
+    let Some(assets) = assets else {
+        return;
+    };
+    init.spawned = true;
     commands.spawn((
         AmbientWindTrack,
         AudioPlayer::new(assets.music_wind.clone()),
@@ -53,13 +92,17 @@ fn spawn_ambient_loops(mut commands: Commands, assets: Res<GameAssets>) {
 fn play_sfx_events(
     mut commands: Commands,
     mut events: EventReader<SfxEvent>,
-    assets: Res<GameAssets>,
+    assets: Option<Res<GameAssets>>,
     ui: Res<UiState>,
 ) {
     if ui.mute_audio {
         events.clear();
         return;
     }
+    let Some(assets) = assets else {
+        events.clear();
+        return;
+    };
     for ev in events.read() {
         if let Some(handle) = assets.sfx.get(ev.0) {
             commands.spawn((

@@ -3,6 +3,11 @@ use bevy::core_pipeline::bloom::Bloom;
 use bevy::core_pipeline::tonemapping::Tonemapping;
 use bevy::log::{Level, LogPlugin};
 use bevy::prelude::*;
+#[cfg(target_os = "android")]
+use bevy::render::{
+    settings::{Backends, PowerPreference, WgpuSettings},
+    RenderPlugin,
+};
 #[cfg(not(target_os = "android"))]
 use bevy::window::WindowMode;
 use bevy::window::PresentMode;
@@ -30,20 +35,52 @@ pub struct MainCamera3d;
 
 #[cfg_attr(target_os = "android", bevy_main)]
 pub fn main() {
-    #[cfg(target_os = "android")]
-    {
-        let prev_hook = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
-            bevy::log::error!("PANIC: {info}");
-            prev_hook(info);
-        }));
-    }
+    let prev_hook = std::panic::take_hook();
+    std::panic::set_hook(Box::new(move |info| {
+        let loc = info
+            .location()
+            .map(|l| format!("{}:{}:{}", l.file(), l.line(), l.column()))
+            .unwrap_or_else(|| "unknown location".to_string());
+        let msg = if let Some(s) = info.payload().downcast_ref::<&str>() {
+            (*s).to_string()
+        } else if let Some(s) = info.payload().downcast_ref::<String>() {
+            s.clone()
+        } else {
+            format!("{info}")
+        };
+        let thread_name = std::thread::current()
+            .name()
+            .unwrap_or("unnamed")
+            .to_string();
+        let report = format!(
+            "=== Desert Old Man v0.5.2-beta-rust PANIC ===\nthread: {thread_name}\nlocation: {loc}\nmessage: {msg}\nfull: {info}\n"
+        );
+        eprintln!("{report}");
+        bevy::log::error!("{report}");
+        #[cfg(target_os = "android")]
+        {
+            for path in [
+                "/sdcard/Download/dom_crash.txt",
+                "/sdcard/Android/data/com.phatnguyen.desertoldman/files/dom_crash.txt",
+                "/data/user/0/com.phatnguyen.desertoldman/files/dom_crash.txt",
+                "/data/data/com.phatnguyen.desertoldman/files/dom_crash.txt",
+            ] {
+                if let Some(parent) = std::path::Path::new(path).parent() {
+                    let _ = std::fs::create_dir_all(parent);
+                }
+                if std::fs::write(path, &report).is_ok() {
+                    break;
+                }
+            }
+        }
+        prev_hook(info);
+    }));
 
     let mut app = App::new();
 
     #[cfg(target_os = "android")]
     let primary_window = Window {
-        title: "Desert Old Man (D O M) v0.5.1-beta-rust".to_string(),
+        title: "Desert Old Man (D O M) v0.5.2-beta-rust".to_string(),
         resizable: false,
         present_mode: PresentMode::AutoVsync,
         ..default()
@@ -51,7 +88,7 @@ pub fn main() {
 
     #[cfg(not(target_os = "android"))]
     let primary_window = Window {
-        title: "Desert Old Man (D O M) v0.5.1-beta-rust".to_string(),
+        title: "Desert Old Man (D O M) v0.5.2-beta-rust".to_string(),
         mode: WindowMode::Windowed,
         resolution: (1280.0_f32, 720.0_f32).into(),
         present_mode: PresentMode::AutoVsync,
@@ -59,20 +96,31 @@ pub fn main() {
         ..default()
     };
 
+    let default_plugins = DefaultPlugins
+        .set(LogPlugin {
+            level: Level::INFO,
+            filter: "wgpu=warn,naga=warn,bevy_render=info,desert_old_man=debug".to_string(),
+            ..default()
+        })
+        .set(ImagePlugin::default_nearest())
+        .set(WindowPlugin {
+            primary_window: Some(primary_window),
+            ..default()
+        });
+
+    #[cfg(target_os = "android")]
+    let default_plugins = default_plugins.set(RenderPlugin {
+        render_creation: WgpuSettings {
+            backends: Some(Backends::VULKAN | Backends::GL),
+            power_preference: PowerPreference::LowPower,
+            ..default()
+        }
+        .into(),
+        ..default()
+    });
+
     app.insert_resource(ClearColor(Color::srgb(0.08, 0.05, 0.04)))
-        .add_plugins(
-            DefaultPlugins
-                .set(LogPlugin {
-                    level: Level::INFO,
-                    filter: "wgpu=warn,naga=warn,bevy_render=info,desert_old_man=debug".to_string(),
-                    ..default()
-                })
-                .set(ImagePlugin::default_nearest())
-                .set(WindowPlugin {
-                    primary_window: Some(primary_window),
-                    ..default()
-                }),
-        )
+        .add_plugins(default_plugins)
         .init_state::<AppMode>()
         .insert_resource(GameDatabase::load_embedded())
         .insert_resource(SaveData::default())
