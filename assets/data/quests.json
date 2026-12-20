@@ -1,0 +1,124 @@
+{
+  "quests": [
+    {
+      "id": "act1_shop", "tier": "story", "stage": "shop", "title": "Hồi I — Mở Lại Mặt Bàn",
+      "desc": "Đặt ít nhất 1 món lên chiếc bàn 12 ô giữa tiệm và bán được món đầu tiên.",
+      "objective_type": "sales", "target": 1, "moli": 35, "xp": 30, "reward_item": "mint_tea", "reward_skill": "",
+      "memory_id": ""
+    },
+    {
+      "id": "spec_town_dog", "tier": "special", "stage": "town", "title": "Tiếng Sủa Dưới Bão Cát Đêm",
+      "desc": "Giữa bão cát đêm ở Rừng Suối, lần theo dấu chân giải cứu chú chó và đặt tên cho nó.",
+      "objective_type": "flag", "flag": "dog_rescued", "target": 1, "moli": 60, "xp": 55, "reward_item": "hp_potion", "reward_skill": "",
+      "memory_id": "mem_dog"
+    },
+    {
+      "id": "spec_forest_spring", "tier": "special", "stage": "forest", "title": "Khơi Thông Mạch Nước Ngầm",
+      "desc": "Thanh tẩy 3 điểm rêu tắc ở hồ Rừng Suối trước khi trời sập tối.",
+      "objective_type": "flag", "flag": "forest_spring_purified", "target": 1, "moli": 55, "xp": 50, "reward_item": "spring_water", "reward_skill": "",
+      "memory_id": ""
+    },
+    {
+      "id": "spec_desert_gates", "tier": "special", "stage": "desert", "title": "Cổ Thạch Phong Ấn",
+      "desc": "Kích hoạt 3 trụ cổ thạch ngoài Cổng Sa Mạc đúng thứ tự (Đông → Giữa → Tây) giữa gió cát.",
+      "objective_type": "flag", "flag": "gates_runes_decoded", "target": 1, "moli": 75, "xp": 65, "reward_item": "ancient_shard", "reward_skill": "",
+      "memory_id": ""
+    },
+    {
+      "id": "spec_d1_traps", "tier": "special", "stage": "dungeon_easy", "title": "Tầng 1 — Phá Bẫy Đất Nung",
+      "desc": "Đập vỡ 2 bẫy đất nung đang kẹp cửa và giải thoát thương nhân bị kẹt trước khi hạ Cua Đá.",
+      "objective_type": "flag", "flag": "lv1_merchant_saved", "target": 1, "moli": 65, "xp": 60, "reward_item": "bread", "reward_skill": "",
+      "memory_id": ""
+    },
+    {
+      "id": "act2_seal1", "tier": "story", "stage": "dungeon_easy", "title": "Hồi II — Phá Ấn Tầng I",
+      "desc": "Hạ Cua Đá Đất Nung tại Phế Tích Sa Thạch.",
+      "objective_type": "flag", "flag": "seal1_cleared", "target": 1, "moli": 80, "xp": 100, "reward_item": "", "reward_skill": "tan_phong_tram",
+      "memory_id": "mem_seal1"
+    },
+    {
+      "id": "spec_d23_relic", "tier": "special", "stage": "dungeon_lv2_3", "title": "Tầng 2-3 — Cổ Vật Nứt",
+      "desc": "Thu 2 mảnh Cổ Vật Nứt trong 60 giây trước khi hầm sập cát.",
+      "objective_type": "flag", "flag": "lv23_relic_saved", "target": 1, "moli": 85, "xp": 80, "reward_item": "cracked_relic", "reward_skill": "",
+      "memory_id": ""
+    },
+    {
+      "id": "spec_d4_brazier", "tier": "special", "stage": "dungeon_normal", "title": "Tầng 4 — Giữ Lửa Lò Rèn Cổ",
+      "desc": "Châm sáng lò than cổ và giữ lửa không tắt suốt đợt phục kích của Vệ Binh Sắt.",
+      "objective_type": "flag", "flag": "lv4_brazier_lit", "target": 1, "moli": 95, "xp": 95, "reward_item": "forge_blade", "reward_skill": "",
+      "memory_id": ""
+    },
+    {
+      "id": "act2_seal2", "tier": "story", "stage": "dungeon_normal", "title": "Hồi II — Phá Ấn Tầng IV",
+      "desc": "Hạ Vệ Binh Sắt Lò Rèn tại Lò Rèn Nham Thạch.",
+      "objective_type": "flag", "flag": "seal2_cleared", "target": 1, "moli": 110, "xp": 150, "reward_item": "", "reward_skill": "buoc_cat_lang",
+      "memory_id": "mem_seal2"
+    },
+    {
+      "id": "act2_beast", "tier": "story", "stage": "desert", "title": "Chúa Cồn Phía Đông",
+      "desc": "Săn Quái Thú Bão Cát (300 HP) ngoài bãi cột đá đông nam Sa Mạc.",
+      "objective_type": "flag", "flag": "beast_defeated", "target": 1, "moli": 120, "xp": 180, "reward_item": "", "reward_skill": "vay_sat_sa_mac",
+      "memory_id": ""
+    },
+    {
+      "id": "spec_d57_steles", "tier": "special", "stage": "dungeon_hard", "title": "Tầng 5-7 — Phòng Khóa & Bia Đá",
+      "desc": "Kích hoạt 2 bia đá Hắc Diện trong phòng khóa cửa để mở lối tới Hộ Vệ Song Đao.",
+      "objective_type": "flag", "flag": "lv57_steles_decoded", "target": 1, "moli": 125, "xp": 130, "reward_item": "ancient_shard", "reward_skill": "",
+      "memory_id": ""
+    },
+    {
+      "id": "act2_seal3", "tier": "story", "stage": "dungeon_hard", "title": "Hồi II — Phá Ấn Tầng VIII",
+      "desc": "Hạ Hộ Vệ Song Đao Hắc Diện tại Thánh Điện Hắc Diện.",
+      "objective_type": "flag", "flag": "seal3_cleared", "target": 1, "moli": 150, "xp": 220, "reward_item": "", "reward_skill": "du_anh_dem_lanh",
+      "memory_id": "mem_seal3"
+    },
+    {
+      "id": "spec_d8_light_relics", "tier": "special", "stage": "dungeon_boss", "title": "Tầng 8 — Ba Di Vật Ánh Sáng",
+      "desc": "Chạm đủ 3 di vật ánh sáng trong chính trận đánh Kuisar để mở True Ending Thanh Khiết.",
+      "objective_type": "flag", "flag": "kuisar_light_relics_done", "target": 1, "moli": 200, "xp": 200, "reward_item": "light_relic", "reward_skill": "",
+      "memory_id": ""
+    },
+    {
+      "id": "act3_kuisar", "tier": "story", "stage": "dungeon_boss", "title": "Hồi III — Kuisar Thanh Khiết",
+      "desc": "Đánh bại Kuisar (500 HP) và kéo vị thần ốc đảo khỏi bóng tối.",
+      "objective_type": "flag", "flag": "kuisar_defeated", "target": 1, "moli": 300, "xp": 350, "reward_item": "climate_seal", "reward_skill": "nhat_kiem_hoi_huong",
+      "memory_id": "mem_ending"
+    },
+    {
+      "id": "npc_bram_hide", "tier": "npc", "stage": "town", "title": "Bram: Tấm Da Đỡ Rét",
+      "desc": "Gom 2 Da Thú Sa Mạc hoặc mua Áo Khoác Lông Cừu từ lò rèn.",
+      "objective_type": "bram_coat", "target": 2, "moli": 55, "xp": 40, "reward_item": "fleece_coat", "reward_skill": "",
+      "memory_id": ""
+    },
+    {
+      "id": "npc_dorian_build", "tier": "npc", "stage": "town", "title": "Dorian: Lợp Lại Mái Phố",
+      "desc": "Thuê Dorian nâng cấp ít nhất 1 hạng mục thị trấn hoặc cửa tiệm.",
+      "objective_type": "upgrades", "target": 1, "moli": 65, "xp": 45, "reward_item": "copper_lamp", "reward_skill": "",
+      "memory_id": ""
+    },
+    {
+      "id": "npc_nadia_secret", "tier": "npc", "stage": "forest", "title": "Nadia: Phiến Đá Sau Thác",
+      "desc": "Tìm Phiến Đá Mật Ngữ tại bia rêu trong Rừng Suối và mở Ốc Đảo Ngầm Ẩn.",
+      "objective_type": "flag", "flag": "secret_chest_opened", "target": 1, "moli": 115, "xp": 100, "reward_item": "bronze_amulet", "reward_skill": "",
+      "memory_id": ""
+    },
+    {
+      "id": "npc_parry_drill", "tier": "npc", "stage": "town", "title": "Rowan: Phản Xạ Cũ",
+      "desc": "Perfect Parry thành công 2 đòn quái.",
+      "objective_type": "parry", "target": 2, "moli": 70, "xp": 60, "reward_item": "power_potion", "reward_skill": "",
+      "memory_id": ""
+    },
+    {
+      "id": "daily_cook", "tier": "daily", "stage": "shop", "title": "Đơn Bếp: Nồi Canh Ấm",
+      "desc": "Nấu 1 món tại bếp góc tiệm.",
+      "objective_type": "cooked", "target": 1, "moli": 30, "xp": 25, "reward_item": "oasis_stew", "reward_skill": "",
+      "memory_id": ""
+    },
+    {
+      "id": "daily_sell_3", "tier": "daily", "stage": "shop", "title": "Chợ Cát Đông Khách",
+      "desc": "Chốt tổng cộng 3 đơn hàng trên bàn gỗ 12 ô.",
+      "objective_type": "sales", "target": 3, "moli": 75, "xp": 55, "reward_item": "sand_fan", "reward_skill": "",
+      "memory_id": ""
+    }
+  ]
+}

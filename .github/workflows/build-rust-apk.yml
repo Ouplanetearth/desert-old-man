@@ -1,0 +1,87 @@
+name: Build Rust Bevy Android APK (v0.5-beta-rust)
+
+on:
+  push:
+    branches: [v0.5-beta-rust, main]
+  workflow_dispatch:
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CARGO_TERM_COLOR: always
+      ANDROID_NDK_HOME: ${{ env.ANDROID_NDK_LATEST_HOME }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install system deps (ffmpeg, audio/linux dev libs for check)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg python3-pip libasound2-dev libudev-dev cmake ninja-build
+
+      - name: Generate Vietnamese narration OGGs (edge-tts + ffmpeg)
+        run: |
+          python3 -m pip install --break-system-packages --upgrade edge-tts
+          python3 tools/gen_narration_edge_tts.py
+          ls -lh assets/audio/narration/
+
+      - name: Setup Rust toolchain (stable + aarch64-linux-android)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - name: Cache Rust build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ". -> target"
+
+      - name: Setup Java 17 & Android NDK r26d
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Ensure Android NDK & cargo-ndk
+        run: |
+          NDK_PATH=$(ls -d "$ANDROID_HOME/ndk/"* 2>/dev/null | sort -V | tail -n 1)
+          if [ -z "$NDK_PATH" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;26.3.11579264" >/dev/null
+            NDK_PATH="$ANDROID_HOME/ndk/26.3.11579264"
+          fi
+          echo "ANDROID_NDK_HOME=$NDK_PATH" >> "$GITHUB_ENV"
+          echo "Using NDK: $NDK_PATH"
+          if ! command -v cargo-ndk >/dev/null 2>&1; then
+            cargo install --locked cargo-ndk
+          fi
+
+      - name: Type-check Rust Bevy 0.15 for Android arm64-v8a
+        run: |
+          cargo ndk -t arm64-v8a --platform 26 check --lib
+
+      - name: Build libdesert_old_man.so via cargo-ndk (arm64-v8a)
+        run: |
+          mkdir -p android/app/src/main/jniLibs/arm64-v8a
+          cargo ndk -t arm64-v8a --platform 26 -o android/app/src/main/jniLibs build --release --lib
+          ls -lh android/app/src/main/jniLibs/arm64-v8a/
+
+      - name: Setup Gradle 8.6
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.6"
+
+      - name: Build Android APK (GameActivity)
+        working-directory: android
+        run: |
+          gradle --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk ../DesertOldMan-v0.5-beta-rust.apk
+          ls -lh ../DesertOldMan-v0.5-beta-rust.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DesertOldMan-v0.5-beta-rust.apk
+          path: DesertOldMan-v0.5-beta-rust.apk
+          if-no-files-found: error

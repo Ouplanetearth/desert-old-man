@@ -1,0 +1,36 @@
+{
+  "seasons": [
+    {
+      "id": "sun",
+      "name": "Nắng Cháy",
+      "ambient_r": 1.06, "ambient_g": 0.96, "ambient_b": 0.80,
+      "ambient_brightness": 1.08,
+      "particle": "dust",
+      "hot_pool": ["mint_tea", "sand_fan", "spring_water"]
+    },
+    {
+      "id": "wind",
+      "name": "Gió Cát",
+      "ambient_r": 1.04, "ambient_g": 0.88, "ambient_b": 0.68,
+      "ambient_brightness": 0.96,
+      "particle": "sand",
+      "hot_pool": ["copper_lamp", "desert_hide", "power_potion"]
+    },
+    {
+      "id": "rain",
+      "name": "Mưa Hiếm",
+      "ambient_r": 0.78, "ambient_g": 0.89, "ambient_b": 1.02,
+      "ambient_brightness": 0.88,
+      "particle": "rain",
+      "hot_pool": ["hp_potion", "cooked_skewer", "spring_water"]
+    },
+    {
+      "id": "frost",
+      "name": "Đêm Băng",
+      "ambient_r": 0.72, "ambient_g": 0.84, "ambient_b": 1.12,
+      "ambient_brightness": 0.78,
+      "particle": "snow",
+      "hot_pool": ["oasis_stew", "cooked_skewer", "fleece_coat"]
+    }
+  ]
+}

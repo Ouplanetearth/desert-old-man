@@ -1,0 +1,40 @@
+{
+  "nodes": [
+    {
+      "zone_id": "shop", "name": "Cửa Tiệm", "map_x": 0.30, "map_y": 0.59,
+      "unlock_flag": "", "danger": "An toàn", "fog_radius": 0.0
+    },
+    {
+      "zone_id": "town", "name": "Hormaruin", "map_x": 0.34, "map_y": 0.53,
+      "unlock_flag": "", "danger": "An toàn", "fog_radius": 0.0
+    },
+    {
+      "zone_id": "forest", "name": "Rừng Suối Ốc Đảo", "map_x": 0.19, "map_y": 0.28,
+      "unlock_flag": "", "danger": "Dễ · Nhiệm vụ chó đêm", "fog_radius": 0.0
+    },
+    {
+      "zone_id": "desert", "name": "Cổng Sa Mạc", "map_x": 0.80, "map_y": 0.72,
+      "unlock_flag": "", "danger": "Vừa · Quái Thú 300 HP", "fog_radius": 0.16
+    },
+    {
+      "zone_id": "dungeon_easy", "name": "Hầm LV1 Sa Thạch", "map_x": 0.56, "map_y": 0.34,
+      "unlock_flag": "", "danger": "LV1 · Cua Đá 120 HP", "fog_radius": 0.14
+    },
+    {
+      "zone_id": "dungeon_normal", "name": "Hầm LV4 Lò Rèn", "map_x": 0.69, "map_y": 0.32,
+      "unlock_flag": "seal1_cleared", "danger": "LV4 · Vệ Binh Sắt 200 HP", "fog_radius": 0.16
+    },
+    {
+      "zone_id": "dungeon_hard", "name": "Hầm LV8 Hắc Diện", "map_x": 0.61, "map_y": 0.56,
+      "unlock_flag": "seal2_cleared", "danger": "LV8 · Song Đao 400 HP", "fog_radius": 0.18
+    },
+    {
+      "zone_id": "dungeon_secret", "name": "Ốc Đảo Ngầm Ẩn", "map_x": 0.73, "map_y": 0.56,
+      "unlock_flag": "has_secret_tablet", "danger": "Ẩn · Kho báu cổ", "fog_radius": 0.15
+    },
+    {
+      "zone_id": "dungeon_boss", "name": "Đền Cổ Kuisar", "map_x": 0.86, "map_y": 0.21,
+      "unlock_flag": "seal3_cleared", "danger": "Boss cuối · Kuisar 500 HP", "fog_radius": 0.20
+    }
+  ]
+}

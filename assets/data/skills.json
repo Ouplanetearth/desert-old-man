@@ -1,0 +1,54 @@
+{
+  "skills": [
+    {
+      "id": "tan_phong_tram",
+      "name": "Tàn Phong Trảm",
+      "unlock_level": 2,
+      "cd": 6.0,
+      "dmg": 45,
+      "radius": 140,
+      "sprite_prefix": "tan_phong_tram",
+      "desc": "Chém sóng gió cát vàng phía trước, 45 dmg diện rộng."
+    },
+    {
+      "id": "buoc_cat_lang",
+      "name": "Bước Cát Lặng",
+      "unlock_level": 4,
+      "cd": 7.0,
+      "dmg": 40,
+      "radius": 120,
+      "sprite_prefix": "buoc_cat_lang",
+      "desc": "Lướt xuyên bóng cát, gây 40 dmg và miễn nhiễm 1.0s."
+    },
+    {
+      "id": "vay_sat_sa_mac",
+      "name": "Vảy Sắt Sa Mạc",
+      "unlock_level": 6,
+      "cd": 10.0,
+      "dmg": 35,
+      "radius": 135,
+      "sprite_prefix": "vay_sat_sa_mac",
+      "desc": "Giảm 50% sát thương 5 giây và phản 35 dmg quanh thân."
+    },
+    {
+      "id": "du_anh_dem_lanh",
+      "name": "Dư Ảnh Đêm Lạnh",
+      "unlock_level": 8,
+      "cd": 11.0,
+      "dmg": 65,
+      "radius": 155,
+      "sprite_prefix": "du_anh_dem_lanh",
+      "desc": "Chém chữ thập bằng hàn khí: 65 dmg & làm choáng 1.5s."
+    },
+    {
+      "id": "nhat_kiem_hoi_huong",
+      "name": "Nhất Kiếm Hồi Hương",
+      "unlock_level": 12,
+      "cd": 18.0,
+      "dmg": 120,
+      "radius": 200,
+      "sprite_prefix": "nhat_kiem_hoi_huong",
+      "desc": "Đường kiếm bạc tối thượng: 120 dmg & đẩy lùi Boss."
+    }
+  ]
+}

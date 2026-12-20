@@ -1,0 +1,59 @@
+[package]
+name = "desert_old_man"
+version = "0.5.0"
+edition = "2021"
+description = "Desert Old Man (D O M) v0.5-beta-rust — Bevy 0.15 HD-2D 2.5D Action RPG & Shop Sim"
+
+[lib]
+name = "desert_old_man"
+crate-type = ["lib", "cdylib"]
+
+[[bin]]
+name = "desert_old_man_bin"
+path = "src/main.rs"
+
+[dependencies]
+bevy = { version = "0.15.3", default-features = false, features = [
+  "bevy_asset",
+  "bevy_audio",
+  "bevy_color",
+  "bevy_core_pipeline",
+  "bevy_pbr",
+  "bevy_render",
+  "bevy_sprite",
+  "bevy_state",
+  "bevy_text",
+  "bevy_ui",
+  "bevy_window",
+  "bevy_winit",
+  "default_font",
+  "hdr",
+  "multi_threaded",
+  "png",
+  "tonemapping_luts",
+  "vorbis",
+] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+rand = "0.8"
+
+[target.'cfg(target_os = "android")'.dependencies]
+bevy = { version = "0.15.3", default-features = false, features = [
+  "android-game-activity",
+  "android_shared_stdcxx",
+] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+bevy = { version = "0.15.3", default-features = false, features = ["x11"] }
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+opt-level = 2
+lto = "thin"
+codegen-units = 16
+strip = "symbols"

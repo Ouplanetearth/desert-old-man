@@ -1,0 +1,277 @@
+{
+  "items": [
+    {
+      "id": "old_sword", "name": "Kiếm Mẻ Hoàng Hôn", "category": "weapon", "rarity": "common", "price": 25,
+      "icon": "sword_old", "dmg": 25, "cd": 0.50, "range": 68, "def": 0, "hp": 0, "hunger": 0, "thirst": 0,
+      "cold_resist": false, "story": false, "combo_group": "blade",
+      "desc": "Sứt hai răng, nặng tay nhưng chưa gãy bao giờ.",
+      "lore": "Theo ông lão từ hầm sâu ra tận góc phố cũ."
+    },
+    {
+      "id": "sand_sabre", "name": "Loan Đao Gió Cát", "category": "weapon", "rarity": "uncommon", "price": 62,
+      "icon": "sword_sand", "dmg": 31, "cd": 0.44, "range": 74, "def": 0, "hp": 0, "hunger": 0, "thirst": 0,
+      "cold_resist": false, "story": false, "combo_group": "blade",
+      "desc": "Lưỡi cong mỏng. Vung nhanh giữa gió ngược.",
+      "lore": "Trinh sát Hormaruin hay đeo cặp này khi đi tuần đêm."
+    },
+    {
+      "id": "bone_dagger", "name": "Dao Găm Xương Cát", "category": "weapon", "rarity": "uncommon", "price": 54,
+      "icon": "bone_dagger", "dmg": 22, "cd": 0.34, "range": 58, "def": 0, "hp": 0, "hunger": 0, "thirst": 0,
+      "cold_resist": false, "story": false, "combo_group": "blade",
+      "desc": "Ngắn, nhẹ, đâm gọn trước khi quái kịp quay đầu.",
+      "lore": "Mài từ xương thú vùi dưới cồn phía đông."
+    },
+    {
+      "id": "forge_blade", "name": "Kiếm Tro Lò Cũ", "category": "weapon", "rarity": "rare", "price": 96,
+      "icon": "sword_sand", "dmg": 38, "cd": 0.46, "range": 78, "def": 0, "hp": 0, "hunger": 0, "thirst": 0,
+      "cold_resist": false, "story": false, "combo_group": "blade",
+      "desc": "Thép dày rèn than ốc đảo. Chém trúng bật lùi cả bầy.",
+      "lore": "Bram đóng dấu búa lệch ở chuôi kiếm — đồ hỏng ông không chịu bán rẻ."
+    },
+    {
+      "id": "frost_edge", "name": "Hàn Ảnh Cổ Tự", "category": "weapon", "rarity": "epic", "price": 128,
+      "icon": "sword_rune", "dmg": 46, "cd": 0.41, "range": 82, "def": 0, "hp": 0, "hunger": 0, "thirst": 0,
+      "cold_resist": false, "story": false, "combo_group": "blade",
+      "desc": "Sờ vào lạnh buốt ngay cả giữa trưa tháng bảy.",
+      "lore": "Gãy ra từ cột ấn thứ hai trong đêm Kuisar ngã xuống."
+    },
+    {
+      "id": "return_blade", "name": "Kiếm Hồi Hương", "category": "weapon", "rarity": "legend", "price": 240,
+      "icon": "sword_rune", "dmg": 56, "cd": 0.39, "range": 88, "def": 0, "hp": 0, "hunger": 0, "thirst": 0,
+      "cold_resist": false, "story": false, "combo_group": "blade",
+      "desc": "Nhẹ như không. Lưỡi sáng bạc khi xuống sâu.",
+      "lore": "Bốn cái tên khắc dọc sống kiếm, chữ thứ tư gần mòn."
+    },
+    {
+      "id": "flint_pistol", "name": "Súng Lục Đá Lửa", "category": "ranged", "rarity": "rare", "price": 110,
+      "icon": "pistol", "dmg": 15, "cd": 0.45, "range": 380, "def": 0, "hp": 0, "hunger": 0, "thirst": 0,
+      "cold_resist": false, "story": false, "combo_group": "blade",
+      "desc": "15 sát thương mỗi phát. Đủ cắt ngang đòn tụ lực.",
+      "lore": "Nòng còn ám khói cũ của đội tuần tra cổng Đông."
+    },
+    {
+      "id": "double_pistol", "name": "Súng Lục Nòng Đôi", "category": "ranged", "rarity": "epic", "price": 165,
+      "icon": "double_pistol", "dmg": 22, "cd": 0.55, "range": 410, "def": 0, "hp": 0, "hunger": 0, "thirst": 0,
+      "cold_resist": false, "story": false, "combo_group": "blade",
+      "desc": "Nặng gấp đôi, nhưng bắn xuyên cả giáp sắt.",
+      "lore": "Silas lùng mua từ đoàn buôn biên ải phía tây."
+    },
+    {
+      "id": "tattered_cloth", "name": "Áo Vải Sờn Rách", "category": "armor", "rarity": "common", "price": 10,
+      "icon": "armor_cloth", "dmg": 0, "cd": 0.0, "range": 0, "def": 0, "hp": 0, "hunger": 0, "thirst": 0,
+      "cold_resist": false, "story": false, "combo_group": "craft",
+      "desc": "Vá ba chỗ ở vai. Gió đêm lùa thẳng qua ngực.",
+      "lore": "Áo mặc ở tiệm suốt mấy năm vắng khách."
+    },
+    {
+      "id": "starter_leather", "name": "Giáp Da Cũ LV1", "category": "armor", "rarity": "common", "price": 45,
+      "icon": "armor_leather", "dmg": 0, "cd": 0.0, "range": 0, "def": 3, "hp": 0, "hunger": 0, "thirst": 0,
+      "cold_resist": false, "story": false, "combo_group": "craft",
+      "desc": "Cứng, hơi cứng nhắc, nhưng còn đỡ hơn áo vải.",
+      "lore": "Treo góc kho sau tiệm, bụi phủ kín dây buộc."
+    },
+    {
+      "id": "iron_mail", "name": "Giáp Sắt Ốc Đảo", "category": "armor", "rarity": "uncommon", "price": 76,
+      "icon": "armor_iron", "dmg": 0, "cd": 0.0, "range": 0, "def": 6, "hp": 0, "hunger": 0, "thirst": 0,
+      "cold_resist": false, "story": false, "combo_group": "craft",
+      "desc": "Kêu lách cách khi chạy, chịu tốt đòn quái tầng giữa.",
+      "lore": "Gò từ mớ khiên móp của lữ khách chạy bão."
+    },
+    {
+      "id": "desert_scale", "name": "Giáp Vảy Sa Mạc", "category": "armor", "rarity": "rare", "price": 120,
+      "icon": "armor_scale", "dmg": 0, "cd": 0.0, "range": 0, "def": 10, "hp": 0, "hunger": 0, "thirst": 0,
+      "cold_resist": false, "story": false, "combo_group": "craft",
+      "desc": "Vảy thép xếp khít. Cầm cự tốt trước đòn Boss.",
+      "lore": "Dorian phác bản vẽ, Bram đập búa suốt bốn đêm liền."
+    },
+    {
+      "id": "fleece_coat", "name": "Áo Khoác Lông Cừu", "category": "coat", "rarity": "uncommon", "price": 68,
+      "icon": "coat_fleece", "dmg": 0, "cd": 0.0, "range": 0, "def": 2, "hp": 0, "hunger": 0, "thirst": 0,
+      "cold_resist": true, "story": false, "combo_group": "craft",
+      "desc": "Chặn hẳn cái rét đêm ngoài thị trấn.",
+      "lore": "Mùi mỡ cừu nồng, nhưng giữ ấm đến tận hửng sáng."
+    },
+    {
+      "id": "desert_boots", "name": "Ủng Cát Nhẹ", "category": "relic", "rarity": "uncommon", "price": 64,
+      "icon": "boots_desert", "dmg": 0, "cd": 0.0, "range": 0, "def": 0, "hp": 0, "hunger": 0, "thirst": 0,
+      "cold_resist": false, "story": false, "combo_group": "craft",
+      "desc": "Bước trên cát sâu nhanh hơn hẳn (+14% tốc chạy).",
+      "lore": "Đế khâu sáp ong, cát nóng mấy cũng không thấm."
+    },
+    {
+      "id": "hp_potion", "name": "Thuốc Đỏ Xương Rồng", "category": "potion", "rarity": "common", "price": 32,
+      "icon": "pot_red", "dmg": 0, "cd": 0.0, "range": 0, "def": 0, "hp": 30, "hunger": 0, "thirst": 15,
+      "cold_resist": false, "story": false, "combo_group": "potion",
+      "desc": "Hồi 30 HP, đỡ khát. Vị chát nhưng cầm máu nhanh.",
+      "lore": "Mirella ép từ quả xương rồng đỏ mọc sát bờ đá."
+    },
+    {
+      "id": "power_potion", "name": "Thuốc Bùng Lực", "category": "potion", "rarity": "uncommon", "price": 58,
+      "icon": "pot_power", "dmg": 0, "cd": 0.0, "range": 0, "def": 0, "hp": 0, "hunger": 0, "thirst": 12,
+      "cold_resist": false, "story": false, "combo_group": "potion",
+      "desc": "+20% sát thương trong 25 giây. Tay run nhẹ sau đó.",
+      "lore": "Dân canh đêm chỉ uống khi tiếng sói sát cổng."
+    },
+    {
+      "id": "speed_potion", "name": "Thuốc Gió Nhẹ", "category": "potion", "rarity": "uncommon", "price": 55,
+      "icon": "pot_speed", "dmg": 0, "cd": 0.0, "range": 0, "def": 0, "hp": 0, "hunger": 0, "thirst": 12,
+      "cold_resist": false, "story": false, "combo_group": "potion",
+      "desc": "+18% tốc độ di chuyển trong 25 giây.",
+      "lore": "Vị bạc hà cay xộc lên mũi."
+    },
+    {
+      "id": "cdr_potion", "name": "Thuốc Tỉnh Táo", "category": "potion", "rarity": "uncommon", "price": 60,
+      "icon": "pot_cdr", "dmg": 0, "cd": 0.0, "range": 0, "def": 0, "hp": 0, "hunger": 0, "thirst": 14,
+      "cold_resist": false, "story": false, "combo_group": "potion",
+      "desc": "Giảm 20% hồi chiêu trong 25 giây.",
+      "lore": "Cà phê đá rang cháy pha lá suối đêm."
+    },
+    {
+      "id": "chaos_potion", "name": "Thuốc Nổ Sa Mạc", "category": "potion", "rarity": "rare", "price": 88,
+      "icon": "pot_blast", "dmg": 0, "cd": 0.0, "range": 0, "def": 0, "hp": 0, "hunger": 0, "thirst": 15,
+      "cold_resist": false, "story": false, "combo_group": "potion",
+      "desc": "Đòn chém có cơ hội nổ lan 50 sát thương (30 giây).",
+      "lore": "Lắc mạnh quá là mất luôn nắp lọ."
+    },
+    {
+      "id": "bread", "name": "Bánh Mì Khô", "category": "food", "rarity": "common", "price": 10,
+      "icon": "food_skewer", "dmg": 0, "cd": 0.0, "range": 0, "def": 0, "hp": 6, "hunger": 32, "thirst": 0,
+      "cold_resist": false, "story": false, "combo_group": "oasis",
+      "desc": "Cứng như ngói, nhai kỹ vẫn no (+32 Đói, +6 HP).",
+      "lore": "Ổ bánh cuối trên mặt bàn phủ bụi sáng hôm ấy."
+    },
+    {
+      "id": "spring_water", "name": "Nước Suối Đá", "category": "water", "rarity": "common", "price": 14,
+      "icon": "water_jar", "dmg": 0, "cd": 0.0, "range": 0, "def": 0, "hp": 3, "hunger": 0, "thirst": 35,
+      "cold_resist": false, "story": false, "combo_group": "oasis",
+      "desc": "Mát lạnh tận cổ (+35 Khát, +3 HP).",
+      "lore": "Lấy từ khe đá phía bắc rừng trước giờ trưa."
+    },
+    {
+      "id": "mint_tea", "name": "Trà Bạc Hà Mát", "category": "water", "rarity": "uncommon", "price": 36,
+      "icon": "tea_cup", "dmg": 0, "cd": 0.0, "range": 0, "def": 0, "hp": 8, "hunger": 0, "thirst": 45,
+      "cold_resist": false, "story": false, "combo_group": "oasis",
+      "desc": "Giải nhiệt (+45 Khát, +8 HP). Khách nắng gắt rất khoái.",
+      "lore": "Mùi trà này từng giữ chân cả xóm trước tiệm cũ."
+    },
+    {
+      "id": "raw_meat", "name": "Thịt Thú Rừng", "category": "material", "rarity": "common", "price": 22,
+      "icon": "food_skewer", "dmg": 0, "cd": 0.0, "range": 0, "def": 0, "hp": 0, "hunger": 10, "thirst": 0,
+      "cold_resist": false, "story": false, "combo_group": "craft",
+      "desc": "Đem về lò bếp góc tiệm nướng cho đỡ phí.",
+      "lore": "Săn được ở bìa Rừng Suối lúc xế chiều."
+    },
+    {
+      "id": "cooked_skewer", "name": "Thịt Nướng Ớt Cát", "category": "food", "rarity": "uncommon", "price": 48,
+      "icon": "food_skewer", "dmg": 0, "cd": 0.0, "range": 0, "def": 0, "hp": 16, "hunger": 45, "thirst": 0,
+      "cold_resist": false, "story": false, "combo_group": "oasis",
+      "desc": "Cay nồng, ấm bụng (+45 Đói, +16 HP).",
+      "lore": "Công thức viết vội sau mặt lịch treo bếp."
+    },
+    {
+      "id": "oasis_stew", "name": "Súp Ốc Đảo", "category": "food", "rarity": "rare", "price": 72,
+      "icon": "tea_cup", "dmg": 0, "cd": 0.0, "range": 0, "def": 0, "hp": 25, "hunger": 60, "thirst": 25,
+      "cold_resist": false, "story": false, "combo_group": "oasis",
+      "desc": "Ngon nhất khi ăn trước lúc xuống hầm sâu.",
+      "lore": "Hơi súp bay ra tới cửa là biết trời sắp tối."
+    },
+    {
+      "id": "firewood", "name": "Củi Bụi Gai", "category": "material", "rarity": "common", "price": 12,
+      "icon": "wood_bundle", "dmg": 0, "cd": 0.0, "range": 0, "def": 0, "hp": 0, "hunger": 0, "thirst": 0,
+      "cold_resist": false, "story": false, "combo_group": "craft",
+      "desc": "Ít khói, giữ than hồng qua hết đêm lạnh.",
+      "lore": "Chặt khô ở rìa đường cát."
+    },
+    {
+      "id": "desert_hide", "name": "Da Thú Sa Mạc", "category": "material", "rarity": "common", "price": 34,
+      "icon": "armor_leather", "dmg": 0, "cd": 0.0, "range": 0, "def": 0, "hp": 0, "hunger": 0, "thirst": 0,
+      "cold_resist": false, "story": false, "combo_group": "craft",
+      "desc": "Dày, bền. Bram luôn trả giá ổn cho món này.",
+      "lore": "Lót vai áo giáp hoặc đổi lấy áo lông."
+    },
+    {
+      "id": "desert_chili", "name": "Ớt Đỏ Phơi Nắng", "category": "material", "rarity": "common", "price": 18,
+      "icon": "pot_red", "dmg": 0, "cd": 0.0, "range": 0, "def": 0, "hp": 0, "hunger": 5, "thirst": 0,
+      "cold_resist": false, "story": false, "combo_group": "craft",
+      "desc": "Cay rát lưỡi. Gia vị không thể thiếu cho nồi súp.",
+      "lore": "Buộc thành chùm treo cạnh ống khói bếp."
+    },
+    {
+      "id": "ancient_shard", "name": "Mảnh Đá Cổ Tự", "category": "material", "rarity": "rare", "price": 82,
+      "icon": "rune_shard", "dmg": 0, "cd": 0.0, "range": 0, "def": 0, "hp": 0, "hunger": 0, "thirst": 0,
+      "cold_resist": false, "story": false, "combo_group": "relic",
+      "desc": "Ấm nhẹ trong lòng bàn tay. Quái tầng sâu hay giữ.",
+      "lore": "Đặt cạnh nhau phát tiếng vo ve rất khẽ."
+    },
+    {
+      "id": "sand_fan", "name": "Quạt Lá Cọ", "category": "material", "rarity": "common", "price": 24,
+      "icon": "boots_desert", "dmg": 0, "cd": 0.0, "range": 0, "def": 0, "hp": 0, "hunger": 0, "thirst": 0,
+      "cold_resist": false, "story": false, "combo_group": "craft",
+      "desc": "Món bán chạy nhất mỗi trưa nắng cháy.",
+      "lore": "Đan tay ở hiên sau nhà Elena."
+    },
+    {
+      "id": "copper_lamp", "name": "Đèn Dầu Đồng Cũ", "category": "relic", "rarity": "uncommon", "price": 66,
+      "icon": "moli_bag", "dmg": 0, "cd": 0.0, "range": 0, "def": 0, "hp": 0, "hunger": 0, "thirst": 0,
+      "cold_resist": false, "story": false, "combo_group": "relic",
+      "desc": "Xếp cạnh cổ vật khác ăn combo +10% trên bàn.",
+      "lore": "Bấc cháy chậm, gió thổi cũng khó tắt."
+    },
+    {
+      "id": "bronze_amulet", "name": "Bùa Đồng Hoàng Hôn", "category": "relic", "rarity": "rare", "price": 105,
+      "icon": "scarab_amulet", "dmg": 0, "cd": 0.0, "range": 0, "def": 0, "hp": 0, "hunger": 0, "thirst": 0,
+      "cold_resist": false, "story": false, "combo_group": "relic",
+      "desc": "Đồ cổ đắt khách. Cất tạm hoặc đặt lên bàn bán.",
+      "lore": "Khắc hình trăng đỏ chìm xuống mặt giếng."
+    },
+    {
+      "id": "mem_shard_1", "name": "Mảnh Ký Ức: Mái Đá", "category": "quest", "rarity": "legend", "price": 0,
+      "icon": "rune_shard", "dmg": 0, "cd": 0.0, "range": 0, "def": 0, "hp": 0, "hunger": 0, "thirst": 0,
+      "cold_resist": false, "story": true, "combo_group": "relic",
+      "desc": "Mảnh đầu tiên rơi ra khi Cua Đá vỡ vỏ.",
+      "lore": "Một đêm mưa hiếm. Giếng còn đầy."
+    },
+    {
+      "id": "mem_shard_2", "name": "Mảnh Ký Ức: Lò Rèn", "category": "quest", "rarity": "legend", "price": 0,
+      "icon": "rune_shard", "dmg": 0, "cd": 0.0, "range": 0, "def": 0, "hp": 0, "hunger": 0, "thirst": 0,
+      "cold_resist": false, "story": true, "combo_group": "relic",
+      "desc": "Mảnh thứ hai giữ lại hơi nóng lò cũ.",
+      "lore": "Có tiếng búa, rồi im bặt."
+    },
+    {
+      "id": "mem_shard_3", "name": "Mảnh Ký Ức: Bão Cát", "category": "quest", "rarity": "legend", "price": 0,
+      "icon": "rune_shard", "dmg": 0, "cd": 0.0, "range": 0, "def": 0, "hp": 0, "hunger": 0, "thirst": 0,
+      "cold_resist": false, "story": true, "combo_group": "relic",
+      "desc": "Mảnh cuối cùng lấy từ Thánh Điện Hắc Diện.",
+      "lore": "Hắn không muốn phá ốc đảo. Hắn sợ mất nó."
+    },
+    {
+      "id": "secret_tablet", "name": "Phiến Đá Mật Ngữ", "category": "quest", "rarity": "epic", "price": 0,
+      "icon": "scarab_amulet", "dmg": 0, "cd": 0.0, "range": 0, "def": 0, "hp": 0, "hunger": 0, "thirst": 0,
+      "cold_resist": false, "story": true, "combo_group": "relic",
+      "desc": "Mở lối vào Ốc Đảo Ngầm Ẩn sau thác nước.",
+      "lore": "Đọc ngược dưới ánh đèn mới hiện nét chữ."
+    },
+    {
+      "id": "cracked_relic", "name": "Cổ Vật Nứt", "category": "quest", "rarity": "rare", "price": 90,
+      "icon": "scarab_amulet", "dmg": 0, "cd": 0.0, "range": 0, "def": 0, "hp": 0, "hunger": 0, "thirst": 0,
+      "cold_resist": false, "story": true, "combo_group": "relic",
+      "desc": "Phát tiếng rắc khẽ nếu chạy va vào tường đá.",
+      "lore": "Gom từ tầng 2-3 trước khi bụi lấp hết."
+    },
+    {
+      "id": "light_relic", "name": "Di Vật Ánh Sáng", "category": "quest", "rarity": "legend", "price": 0,
+      "icon": "rune_shard", "dmg": 0, "cd": 0.0, "range": 0, "def": 0, "hp": 0, "hunger": 0, "thirst": 0,
+      "cold_resist": false, "story": true, "combo_group": "relic",
+      "desc": "Đặt đủ 3 trụ trong trận Kuisar để thanh tẩy ông ta.",
+      "lore": "Ánh sáng ấm như mặt trời đầu tiên của Hormaruin."
+    },
+    {
+      "id": "climate_seal", "name": "Cổ Ấn Khí Hậu", "category": "relic", "rarity": "legend", "price": 500,
+      "icon": "scarab_amulet", "dmg": 0, "cd": 0.0, "range": 0, "def": 0, "hp": 0, "hunger": 0, "thirst": 0,
+      "cold_resist": true, "story": true, "combo_group": "relic",
+      "desc": "Thánh vật đã lành lại sau đêm cuối cùng.",
+      "lore": "Bão cát lắng hẳn từ lúc ấn khép tròn."
+    }
+  ]
+}

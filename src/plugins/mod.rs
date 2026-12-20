@@ -1,0 +1,12 @@
+pub mod assets_plugin;
+pub mod audio_plugin;
+pub mod cinematic_plugin;
+pub mod combat_plugin;
+pub mod input_plugin;
+pub mod intro_cutscene_plugin;
+pub mod quest_plugin;
+pub mod save_plugin;
+pub mod shop_plugin;
+pub mod ui_plugin;
+pub mod world_map_plugin;
+pub mod world_plugin;

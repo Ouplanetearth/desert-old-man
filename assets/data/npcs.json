@@ -1,0 +1,211 @@
+{
+  "npcs": [
+    {
+      "id": "bram", "name": "Bram", "title": "Thợ rèn", "group": "core", "sprite": "blacksmith", "sprite_alt": "",
+      "x": 685, "y": 405, "role": "blacksmith",
+      "lines": [
+        "Kiếm mẻ nữa à? Đặt lên đe đi.",
+        "Có da thú dày thì mang qua. Tôi lấy giá thẳng.",
+        "Đêm ngoài kia lạnh lắm. Không áo lông thì đừng ham đi xa."
+      ],
+      "lines_frost": ["Than bay hết nhiệt rồi. Lò còn mỗi góc này ấm thôi."],
+      "lines_after_kuisar": ["Lâu rồi búa mới nghe vui tai thế này."]
+    },
+    {
+      "id": "garrick", "name": "Garrick", "title": "Chủ quán rượu", "group": "core", "sprite": "town_baker_0", "sprite_alt": "town_baker_1",
+      "x": 1185, "y": 418, "role": "talk",
+      "lines": [
+        "Bão thổi hai ngày, thùng chà là vơi sạch mà khách chẳng tới.",
+        "Ông bán được đồ trên bàn chưa? Có Moli nhớ ghé làm một ly."
+      ],
+      "lines_frost": ["Gió rít qua khe cửa nghe phát ghét."],
+      "lines_after_kuisar": ["Đêm nay tôi khao cả phố. Ông khỏi móc ví."]
+    },
+    {
+      "id": "elena", "name": "Elena", "title": "Thợ may & Tóc", "group": "core", "sprite": "barber", "sprite_alt": "",
+      "x": 745, "y": 820, "role": "barber",
+      "lines": [
+        "Ngồi xuống đi. Râu ông bạc thế này để bù xù ai dám trả giá.",
+        "Tôi vừa sửa xong vài tấm bạt. Gió cát rách cả mép."
+      ],
+      "lines_frost": ["Tay cóng cầm kéo run quá, ông ngồi im chút."],
+      "lines_after_kuisar": ["Trời trong rồi, chiều nay tôi phơi hết vải xanh ra."]
+    },
+    {
+      "id": "rowan", "name": "Rowan", "title": "Trưởng lão", "group": "core", "sprite": "town_elder_f", "sprite_alt": "",
+      "x": 850, "y": 420, "role": "talk",
+      "lines": [
+        "Tám cổng mở rồi đóng suốt bảy năm. Cả trấn chỉ chờ một người chịu bước xuống.",
+        "Ông đừng vội. Hầm sâu không tha ai đang nóng ruột."
+      ],
+      "lines_frost": ["Mấy đứa nhỏ ngủ hết rồi. Cẩn thận chân ở bậc đá."],
+      "lines_after_kuisar": ["Hormaruin lại nghe tiếng nước chảy qua máng đá."]
+    },
+    {
+      "id": "mirella", "name": "Mirella", "title": "Thảo dược", "group": "core", "sprite": "ext_herbalist", "sprite_alt": "",
+      "x": 230, "y": 556, "role": "merchant_herb",
+      "lines": [
+        "Thuốc đỏ đắng nghét nhưng nó giữ ông sống qua tầng bốn.",
+        "Rễ xương rồng khô dần rồi. Hôm nào mưa hiếm nhớ ra hái phụ tôi."
+      ],
+      "lines_frost": ["Hương thảo khô nhanh thật. Đưa đây tôi gói cho."],
+      "lines_after_kuisar": ["Sáng nay ngoài rừng mọc lại bụi bạc hà non."]
+    },
+    {
+      "id": "dorian", "name": "Dorian", "title": "Thợ cả xây dựng", "group": "core", "sprite": "builder", "sprite_alt": "",
+      "x": 1168, "y": 365, "role": "builder",
+      "lines": [
+        "Mái hiên tiệm ông mục hết xà rồi. Có Moli tôi dựng lại cho vững.",
+        "Gạch cát phơi sẵn sau lò. Chọn hạng mục đi."
+      ],
+      "lines_frost": ["Vữa lạnh lâu khô. Tôi làm chậm một chút."],
+      "lines_after_kuisar": ["Xây lại cổng phố xong, chắc tôi nghỉ tay ít bữa."]
+    },
+    {
+      "id": "silas", "name": "Silas", "title": "Thương buôn", "group": "core", "sprite": "merchant", "sprite_alt": "",
+      "x": 1228, "y": 608, "role": "merchant",
+      "lines": [
+        "Bụi thế này mà ông vẫn bày bàn bán à? Được đấy.",
+        "Kiếm được mảnh cổ tự hay bùa đồng cứ mang qua. Tôi không trả bèo đâu."
+      ],
+      "lines_frost": ["Trời này dân ta chuộng bánh nóng với súp đặc."],
+      "lines_after_kuisar": ["Đoàn buôn phía nam hỏi thăm đường về đây rồi đấy."]
+    },
+    {
+      "id": "nadia", "name": "Nadia", "title": "Thủ thư ốc đảo", "group": "core", "sprite": "tf_scholar_0", "sprite_alt": "tf_scholar_1",
+      "x": 962, "y": 248, "role": "talk",
+      "lines": [
+        "Ba tầng ấn khóa chặt Kuisar ở dưới cùng. Nhưng văn bia còn nói về ba di vật ánh sáng.",
+        "Gặp bia đá nứt ở Cổng Sa Mạc, nhớ đọc đúng thứ tự từ sáng tới tối."
+      ],
+      "lines_frost": ["Giấy da giòn lắm. Ông lật nhẹ tay thôi."],
+      "lines_after_kuisar": ["Trang cuối cuốn sổ cũ, hôm nay tôi viết thêm được rồi."]
+    },
+    {
+      "id": "caleb", "name": "Caleb", "title": "Thợ săn", "group": "ext", "sprite": "ext_hunter", "sprite_alt": "",
+      "x": 170, "y": 622, "role": "talk",
+      "lines": [
+        "Con Cua Đá ở tầng một hay giương kẹp trước khi đập đất. Đứng nhìn kỹ là đỡ được.",
+        "Tôi vừa thấy dấu chân thú lớn phía đông nam bãi cát."
+      ],
+      "lines_frost": [], "lines_after_kuisar": []
+    },
+    {
+      "id": "tessa", "name": "Tessa", "title": "Thợ gốm", "group": "ext", "sprite": "tf_potter_0", "sprite_alt": "tf_potter_1",
+      "x": 1034, "y": 700, "role": "talk",
+      "lines": [
+        "Nắng kiểu này vò đất nứt hết miệng. Ông có quạt lá cọ bán không?",
+        "Xếp đồ gốm với cổ vật sát nhau trên bàn, khách nhìn thuận mắt là móc ví ngay."
+      ],
+      "lines_frost": [], "lines_after_kuisar": []
+    },
+    {
+      "id": "owen", "name": "Owen", "title": "Thợ mộc", "group": "ext", "sprite": "ext_carpenter", "sprite_alt": "",
+      "x": 1372, "y": 468, "role": "talk",
+      "lines": [
+        "Chiếc bàn gỗ giữa tiệm ông tốt gỗ đấy. Mười hai ô chia đều, xếp cùng nhóm ăn thêm giá.",
+        "Lau bớt bụi mặt bàn đi, khách thấy sạch thì dễ chốt."
+      ],
+      "lines_frost": [], "lines_after_kuisar": []
+    },
+    {
+      "id": "freya", "name": "Freya", "title": "Dẫn đường", "group": "ext", "sprite": "tf_explorer_0", "sprite_alt": "tf_explorer_1",
+      "x": 1532, "y": 532, "role": "talk",
+      "lines": [
+        "Tầng bốn nóng hầm hập, còn tầng tám lạnh tới xương.",
+        "Đêm qua tôi nghe tiếng chó sủa sát hồ Rừng Suối. Chẳng biết có ai bỏ rơi không."
+      ],
+      "lines_frost": [], "lines_after_kuisar": []
+    },
+    {
+      "id": "marcus", "name": "Marcus", "title": "Lính gác cổng", "group": "ext", "sprite": "town_guard", "sprite_alt": "",
+      "x": 1682, "y": 546, "role": "talk",
+      "lines": [
+        "Qua cổng Đông là đất hoang. Quái ban đêm hung hơn ban ngày.",
+        "Tôi không giữ ông lại đâu, nhưng nhớ khoác thêm áo."
+      ],
+      "lines_frost": [], "lines_after_kuisar": []
+    },
+    {
+      "id": "lina", "name": "Lina", "title": "Người giữ đèn", "group": "ext", "sprite": "ext_seer", "sprite_alt": "",
+      "x": 1458, "y": 612, "role": "talk",
+      "lines": [
+        "Thác nước sau Cổng Đền giấu một lối đi ngầm. Cần phiến đá mật ngữ mới mở được.",
+        "Đừng để đèn tắt giữa tầng bảy."
+      ],
+      "lines_frost": [], "lines_after_kuisar": []
+    },
+    {
+      "id": "hector", "name": "Hector", "title": "Chủ sạp gia vị", "group": "ext", "sprite": "ext_spice_0", "sprite_alt": "ext_spice_1",
+      "x": 1420, "y": 872, "role": "talk",
+      "lines": [
+        "Ớt đỏ năm nay ít lắm. Để dành nấu súp hơn là bán rẻ.",
+        "Ngày nào có món Hot là dân đổ xô hỏi món ấy."
+      ],
+      "lines_frost": [], "lines_after_kuisar": []
+    },
+    {
+      "id": "sora", "name": "Sora", "title": "Nhạc công", "group": "ext", "sprite": "ext_bard", "sprite_alt": "",
+      "x": 946, "y": 890, "role": "talk",
+      "lines": [
+        "Dây đàn chùng hết vì khô. Tôi vẫn gảy cho đỡ yên ắng quá.",
+        "Ông còn nhớ tên ba người đi cùng ông đêm trăng đỏ không?"
+      ],
+      "lines_frost": [], "lines_after_kuisar": []
+    },
+    {
+      "id": "jude", "name": "Jude", "title": "Chăn cừu", "group": "anim", "sprite": "tf_shepherd_0", "sprite_alt": "tf_shepherd_1",
+      "x": 384, "y": 528, "role": "talk",
+      "lines": [
+        "Cừu chạy mất hai con khi gió nổi.",
+        "Lông cừu tốt nhất để may áo qua đêm băng."
+      ],
+      "lines_frost": [], "lines_after_kuisar": []
+    },
+    {
+      "id": "clara", "name": "Clara", "title": "Cô hàng bánh", "group": "anim", "sprite": "town_baker_0", "sprite_alt": "town_baker_1",
+      "x": 472, "y": 556, "role": "talk",
+      "lines": [
+        "Lò bánh hôm nay hơi cháy cạnh. Đừng chê.",
+        "Sáng nào có khói bếp, thấy phố còn sống."
+      ],
+      "lines_frost": [], "lines_after_kuisar": []
+    },
+    {
+      "id": "theo", "name": "Theo", "title": "Trinh sát", "group": "anim", "sprite": "town_scout", "sprite_alt": "",
+      "x": 1118, "y": 484, "role": "talk",
+      "lines": [
+        "Dưới cồn cát đông nam có bóng lớn chạy quanh cột đá đổ.",
+        "Ông gặp nó thì cứ né trước, đánh sau."
+      ],
+      "lines_frost": [], "lines_after_kuisar": []
+    },
+    {
+      "id": "maya", "name": "Maya", "title": "Gánh nước", "group": "anim", "sprite": "town_water", "sprite_alt": "",
+      "x": 866, "y": 608, "role": "talk",
+      "lines": [
+        "Mạch giếng này yếu rồi. Suối trong rừng cũng đang bị đục.",
+        "Nhờ ông xuống coi thử giùm bà con."
+      ],
+      "lines_frost": [], "lines_after_kuisar": []
+    },
+    {
+      "id": "finn", "name": "Finn", "title": "Cậu bé", "group": "anim", "sprite": "town_kid", "sprite_alt": "",
+      "x": 962, "y": 738, "role": "talk",
+      "lines": [
+        "Cháu nhặt được thanh kiếm gỗ giống của ông nè!",
+        "Đêm qua chó con kêu ngoài hướng rừng á ông."
+      ],
+      "lines_frost": [], "lines_after_kuisar": []
+    },
+    {
+      "id": "arthur", "name": "Arthur", "title": "Tiểu thương", "group": "anim", "sprite": "tf_trader", "sprite_alt": "",
+      "x": 1152, "y": 872, "role": "talk",
+      "lines": [
+        "Để giá Đắt thì lời nhiều mà chờ mỏi cổ. Vừa với Rẻ xoay vòng nhanh hơn.",
+        "Khách trả giá -15% thì chốt lẹ, quá ba giây họ bỏ đi đấy."
+      ],
+      "lines_frost": [], "lines_after_kuisar": []
+    }
+  ]
+}

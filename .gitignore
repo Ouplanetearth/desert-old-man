@@ -1,0 +1,11 @@
+/target/
+/android/.gradle/
+/android/build/
+/android/app/build/
+/android/app/.cxx/
+/android/app/src/main/jniLibs/
+*.apk
+*.mp3
+*.wav
+__pycache__/
+dom_save_v5.json
