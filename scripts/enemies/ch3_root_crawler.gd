@@ -31,13 +31,42 @@ func _idle_modulate() -> Color:
 
 func _on_strike(p: Node2D) -> void:
 	super(p)
+	_spawn_claw_arc()
 	if p != null and is_instance_valid(p) and absf(p.global_position.x - global_position.x) < _attack_range + 6.0 and absf(p.global_position.y - global_position.y) < 30.0:
 		var sc := get_tree().current_scene
 		if sc != null and sc.has_method("apply_player_slow"):
 			sc.call("apply_player_slow", 1.0)
 
 
+func _spawn_claw_arc() -> void:
+	# Vệt vuốt rộng hiển thị đúng tầm chém (không đánh ngầm vô hình).
+	var parent := get_parent()
+	if parent == null or not is_instance_valid(parent):
+		return
+	var arc := Line2D.new()
+	arc.width = 2.5
+	arc.default_color = Color(0.72, 0.42, 0.24, 0.95)
+	var pts := PackedVector2Array()
+	for i in range(9):
+		var a: float = lerpf(-0.9, 0.9, float(i) / 8.0)
+		pts.append(global_position + Vector2(cos(a) * (_attack_range + 4.0) * _facing, sin(a) * 16.0 - 10.0))
+	arc.points = pts
+	arc.z_index = 19
+	parent.add_child(arc)
+	var tw := arc.create_tween()
+	tw.tween_property(arc, "default_color:a", 0.0, 0.22)
+	tw.tween_callback(arc.queue_free)
+
+
 func _update_ai(delta: float) -> void:
+	# Rình sát: khi Player ở xa tầm chém nhưng còn thấy, bò chậm rón rén.
+	var p0 := _get_player()
+	if p0 != null and is_instance_valid(p0) and state == St.CHASE:
+		var dx0: float = absf(p0.global_position.x - global_position.x)
+		if dx0 > 60.0 and dx0 < detect_range:
+			_chase_speed = 38.0
+		else:
+			_chase_speed = 62.0
 	super(delta)
 	_spike_cd = maxf(0.0, _spike_cd - delta)
 	var p := _get_player()
@@ -56,12 +85,12 @@ func _summon_root_spike(p: Node2D) -> void:
 	var parent := get_parent()
 	if parent == null or not is_instance_valid(parent):
 		return
-	var sx: float = clampf(p.global_position.x, 8.0, 2512.0)
+	var sx: float = clampf(p.global_position.x, 8.0, 2152.0)
 	# Dấu báo trước trên mặt đất 0.45s
 	var warn := Line2D.new()
 	warn.width = 3.0
 	warn.default_color = Color(1.0, 0.62, 0.22, 0.98)
-	warn.points = PackedVector2Array([Vector2(sx - 11.0, 206.0), Vector2(sx + 11.0, 206.0)])
+	warn.points = PackedVector2Array([Vector2(sx - 11.0, 204.0), Vector2(sx + 11.0, 204.0)])
 	warn.z_index = 17
 	parent.add_child(warn)
 	var tw := warn.create_tween()
@@ -77,7 +106,7 @@ func _summon_root_spike(p: Node2D) -> void:
 	var spike := Line2D.new()
 	spike.width = 3.0
 	spike.default_color = Color(0.62, 0.34, 0.16, 1.0)
-	spike.points = PackedVector2Array([Vector2(sx - 8.0, 208.0), Vector2(sx, 182.0), Vector2(sx + 8.0, 208.0)])
+	spike.points = PackedVector2Array([Vector2(sx - 8.0, 206.0), Vector2(sx, 180.0), Vector2(sx + 8.0, 206.0)])
 	spike.z_index = 18
 	parent.add_child(spike)
 	var tw2 := spike.create_tween()
@@ -86,3 +115,7 @@ func _summon_root_spike(p: Node2D) -> void:
 	var pl := _get_player()
 	if pl != null and pl.has_method("take_damage") and absf(pl.global_position.x - sx) < 20.0 and pl.global_position.y > 160.0:
 		pl.take_damage(attack_damage, Vector2(signf(pl.global_position.x - global_position.x) * 60.0, -150.0), self)
+		if pl.has_method("grant_invuln"):
+			pl.grant_invuln(0.6)
+		if pl.has_method("grant_invuln"):
+			pl.call("grant_invuln", 0.6)

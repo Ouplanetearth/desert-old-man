@@ -37,6 +37,7 @@ func _ready() -> void:
 		_pixel_font = load(FONT_PATH) as Font
 	_build_base()
 	_center_panel()
+	GameState.apply_decorative_mouse_ignore(self)
 	get_viewport().size_changed.connect(_center_panel)
 	if GameState.has_signal("moli_changed") and not GameState.moli_changed.is_connected(_on_moli_changed):
 		GameState.moli_changed.connect(_on_moli_changed)

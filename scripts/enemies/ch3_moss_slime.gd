@@ -12,16 +12,17 @@ class PoisonPuddle extends Area2D:
 	var life: float = 2.0
 	var _tick: float = 0.0
 	var _spr: Sprite2D = null
+	var _col: CollisionShape2D = null
 
 	func _ready() -> void:
 		collision_layer = 0
 		collision_mask = 2
 		z_index = 16
-		var col := CollisionShape2D.new()
+		_col = CollisionShape2D.new()
 		var sh := RectangleShape2D.new()
 		sh.size = Vector2(34.0, 8.0)
-		col.shape = sh
-		add_child(col)
+		_col.shape = sh
+		add_child(_col)
 		_spr = Sprite2D.new()
 		_spr.texture = preload("res://assets/pixel16/vfx/glow_radial.png")
 		var am := CanvasItemMaterial.new()
@@ -31,13 +32,21 @@ class PoisonPuddle extends Area2D:
 		_spr.modulate = Color(0.36, 0.86, 0.30, 0.45)
 		add_child(_spr)
 
+	func _cleanup() -> void:
+		# Tắt hitbox sạch trước khi giải phóng (không để vũng "ma" ăn đòn).
+		monitoring = false
+		monitorable = false
+		if _col != null:
+			_col.set_deferred("disabled", true)
+		queue_free()
+
 	func _physics_process(delta: float) -> void:
 		life -= delta
 		_tick = maxf(0.0, _tick - delta)
 		if _spr != null:
 			_spr.modulate.a = clampf(life / PUDDLE_LIFE, 0.0, 1.0) * 0.45
 		if life <= 0.0:
-			queue_free()
+			_cleanup()
 			return
 		if _tick > 0.0:
 			return
@@ -109,6 +118,10 @@ func _update_ai(delta: float) -> void:
 	if p != null and _touch_cd <= 0.0 and global_position.distance_to(p.global_position) < 20.0 and _line_clear_to(p.global_position) and p.has_method("take_damage"):
 		_touch_cd = 1.0
 		p.take_damage(attack_damage, Vector2(_facing * 80.0, -70.0), self)
+		if p.has_method("grant_invuln"):
+			p.grant_invuln(0.6)
+		if p.has_method("grant_invuln"):
+			p.call("grant_invuln", 0.6)
 
 
 func _on_died() -> void:

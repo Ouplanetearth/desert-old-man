@@ -322,7 +322,7 @@ func _build_ui() -> void:
 	# Chặn scrollbar trắng lòi mép phải: panel cắt nội dung tràn và ẩn mọi scrollbar con
 	_panel.clip_contents = true
 	_hide_stray_scrollbars(self)
-
+	GameState.apply_decorative_mouse_ignore(self)
 
 func _center_backpack_panel() -> void:
 	if _panel == null:

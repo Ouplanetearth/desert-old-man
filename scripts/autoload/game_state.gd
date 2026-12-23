@@ -591,6 +591,22 @@ func consume_potion(count: int = 1) -> bool:
 	return ok
 
 
+func apply_decorative_mouse_ignore(root: Node) -> int:
+	# Đợt 9: TextureRect/Label/viền trang trí không bắt touch; chỉ nút bấm thật giữ STOP.
+	if root == null or not is_instance_valid(root):
+		return 0
+	var count: int = 0
+	if root is Control:
+		var c := root as Control
+		if c is TextureRect or c is Label:
+			if c.mouse_filter != Control.MOUSE_FILTER_IGNORE:
+				c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				count += 1
+	for ch in root.get_children():
+		count += apply_decorative_mouse_ignore(ch)
+	return count
+
+
 func apply_player_hp(value: int, max_hp: int) -> int:
 	# Cửa ghi duy nhất cho mirror HP của GameState (player vẫn giữ HP runtime).
 	player_hp = clampi(value, 0, maxi(1, max_hp))

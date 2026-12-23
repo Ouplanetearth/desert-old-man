@@ -46,12 +46,17 @@ func _update_ai(delta: float) -> void:
 	if not _did_hit and p != null and global_position.distance_to(p.global_position) < 26.0 and p.has_method("take_damage"):
 		_did_hit = true
 		p.take_damage(attack_damage, Vector2(_facing * 120.0, -60.0), self)
-	# Đụng tường hoặc mép bệ -> dừng lại choáng 0.6s
-	if is_on_wall() or (is_on_floor() and absf(velocity.x) > 20.0 and not _is_dir_safe(signf(velocity.x))):
+		if p.has_method("grant_invuln"):
+			p.grant_invuln(0.6)
+		if p.has_method("grant_invuln"):
+			p.call("grant_invuln", 0.6)
+	# Đụng tường, mép bệ hoặc biên map -> dừng lại choáng 0.6s (ăn 100% sát thương).
+	if is_on_wall() or global_position.x <= 10.0 or global_position.x >= 2150.0 or (is_on_floor() and absf(velocity.x) > 20.0 and not _is_dir_safe(signf(velocity.x))):
 		velocity.x = 0.0
 		_stun_timer = 0.6
 		state = St.HURT
 		_play("recover")
+		GameState.spawn_projectile_sparks(get_parent(), global_position + Vector2(_facing * 10.0, -12.0), Vector2(-_facing, -0.5), Color(1.0, 0.92, 0.62, 1.0), 6)
 
 
 func take_damage(amount: int, knockback: Vector2) -> void:

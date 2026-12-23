@@ -155,7 +155,7 @@ func _ready() -> void:
 	_refresh_hud_stats()
 	_save_hub_resume_point()
 	_on_scene_entered()
-
+	GameState.apply_decorative_mouse_ignore(self)
 
 func _exit_tree() -> void:
 	if _clock != null and _clock.has_method("set_paused_reason"):

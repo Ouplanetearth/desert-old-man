@@ -67,7 +67,8 @@ func _update_ai(delta: float) -> void:
 				state = St.STRIKE
 				_timer = 0.70
 				_strike_anim = 0.20
-				_dive_target = global_position + diff
+				# Bổ CHÉO: vượt qua người chơi một chút theo trục ngang rồi mới rút lên.
+				_dive_target = global_position + diff + Vector2(signf(diff.x) * 24.0, 0.0)
 				_dive_target.y = clampf(_dive_target.y - 12.0, MIN_Y, MAX_Y)
 				_play("strike")
 		St.STRIKE:
@@ -81,14 +82,22 @@ func _update_ai(delta: float) -> void:
 				_did_hit = true
 				if p.has_method("take_damage"):
 					p.take_damage(attack_damage, Vector2(signf(diff.x) * 90.0, -70.0), self)
+					if p.has_method("grant_invuln"):
+						p.grant_invuln(0.6)
+					if p.has_method("grant_invuln"):
+						p.call("grant_invuln", 0.6)
 				state = St.SPECIAL
 			elif _timer <= 0.0 or dir.length() <= 8.0:
 				state = St.SPECIAL
 		St.SPECIAL:
-			var back: Vector2 = _home - global_position
+			# RÚT LÊN: ưu tiên trục dọc để thoát tầm kiếm rồi mới về tổ.
+			var back: Vector2 = (_home - global_position)
+			back.y -= 18.0
 			_play("strike" if _strike_anim > 0.0 else ("recover" if back.length() > 30.0 else "move"))
 			if back.length() > 6.0:
-				global_position += back.normalized() * 132.0 * delta
+				var dir_up := back.normalized()
+				dir_up.y = minf(dir_up.y, -0.55)
+				global_position += dir_up.normalized() * 150.0 * delta
 				_facing = 1.0 if back.x >= 0.0 else -1.0
 			else:
 				state = St.CHASE
@@ -97,4 +106,4 @@ func _update_ai(delta: float) -> void:
 			_play("move")
 
 	global_position.y = clampf(global_position.y, MIN_Y, MAX_Y)
-	global_position.x = clampf(global_position.x, 12.0, 2508.0)
+	global_position.x = clampf(global_position.x, 12.0, 2148.0)

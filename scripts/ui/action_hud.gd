@@ -212,7 +212,7 @@ func _ready() -> void:
 	_on_moli_changed(GameState.moli)
 	_on_exp_changed(GameState.player_level, GameState.player_exp, GameState.exp_to_next())
 	refresh_state_snapshot()
-
+	GameState.apply_decorative_mouse_ignore(self)
 
 func refresh_state_snapshot() -> void:
 	# Late-join: đọc trực tiếp state hiện tại, không chờ signal

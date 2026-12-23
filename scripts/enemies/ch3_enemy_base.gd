@@ -58,6 +58,8 @@ var _cd: float = 0.5
 var _did_hit: bool = false
 var _player: Node2D = null
 
+var _jump_cd: float = 0.0
+var _sep_cd: float = 0.0
 var _base_scale: Vector2 = Vector2(0.84, 0.84)
 var _anim_offset: Vector2 = Vector2(0.0, -16.0)
 var _col_size: Vector2 = Vector2(24.0, 16.0)
@@ -112,6 +114,9 @@ func _line_clear_to(target_pos: Vector2) -> bool:
 func _on_strike(_p: Node2D) -> void:
 	if _p != null and _p.has_method("take_damage") and global_position.distance_to(_p.global_position) <= _attack_range + 8.0 and _line_clear_to(_p.global_position):
 		_p.take_damage(attack_damage, Vector2(_facing * 92.0, -68.0), self)
+		# i-frame người chơi tối thiểu 0.6s sau mỗi đòn quái.
+		if _p.has_method("grant_invuln"):
+			_p.call("grant_invuln", 0.6)
 
 
 func _on_died() -> void:
@@ -321,6 +326,8 @@ func _apply_gravity(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	_cd = maxf(0.0, _cd - delta)
 	_stun_timer = maxf(0.0, _stun_timer - delta)
+	_jump_cd = maxf(0.0, _jump_cd - delta)
+	_sep_cd = maxf(0.0, _sep_cd - delta)
 
 	if _flash_timer > 0.0:
 		_flash_timer -= delta
@@ -357,7 +364,39 @@ func _physics_process(delta: float) -> void:
 	if not is_flying:
 		_apply_gravity(delta)
 		move_and_slide()
+	_separate_from_peers()
 	_anim.flip_h = _facing > 0.0
+
+
+func _separate_from_peers() -> void:
+	# Separation steering nhẹ: chỉ đẩy ngang nhỏ khi 2 quái chồng nhau (không raycast mỗi frame).
+	if _sep_cd > 0.0:
+		return
+	_sep_cd = 0.12
+	for m in get_tree().get_nodes_in_group("enemy"):
+		if m == self or m == null or not is_instance_valid(m) or m.is_queued_for_deletion():
+			continue
+		if m.get("is_dead") == true:
+			continue
+		if not (m is Node2D):
+			continue
+		var o := m as Node2D
+		var d := global_position - o.global_position
+		if absf(d.y) > 26.0 or absf(d.x) > 22.0:
+			continue
+		var dir: float = signf(d.x)
+		if dir == 0.0:
+			dir = 1.0 if get_instance_id() > o.get_instance_id() else -1.0
+		global_position.x += dir * 0.7
+
+
+func _react_to_player_height(dy: float, dx: float) -> void:
+	# Phản ứng theo độ cao: Player ở trên & gần -> nhảy lên thay vì húc đầu vào cạnh bệ đứng đơ.
+	if is_flying or not is_on_floor() or _jump_cd > 0.0:
+		return
+	if dy < -26.0 and absf(dx) < 96.0 and absf(dx) > 10.0:
+		velocity.y = _jump_v
+		_jump_cd = 1.1
 
 
 # ---------- AI mặt đất dùng chung ----------
@@ -410,6 +449,7 @@ func _update_ai(delta: float) -> void:
 				state = St.PATROL
 				return
 			_facing = 1.0 if dx >= 0.0 else -1.0
+			_react_to_player_height(dy, dx)
 			if absf(dx) <= _attack_range and absf(dy) < 30.0 and _cd <= 0.0:
 				state = St.WINDUP
 				_timer = _telegraph

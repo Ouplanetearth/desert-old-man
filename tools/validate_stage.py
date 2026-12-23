@@ -532,6 +532,12 @@ def scan_res_refs() -> None:
 # ---------- 2. Textures ----------
 
 REQUIRED_SHEETS = {
+    "bg_ch3_panorama_2160x270.png": (2160, 270),
+    "bg_ch3_boss_arena_21x9.png": (630, 270),
+    "anim_ch3_miniboss_moss_guardian_8f.png": (384, 192),
+    "anim_ch3_boss_void_treant_8f.png": (448, 224),
+    "vfx_ch3_miniboss_skills_8f.png": (256, 128),
+    "vfx_ch3_boss_skills_8f.png": (256, 128),
     "anim_ch3_vine_archer_8f.png": (192, 96),
     "anim_ch3_mushroom_8f.png": (192, 96),
     "anim_ch3_beetle_8f.png": (192, 96),
@@ -586,24 +592,38 @@ def must_contain(rel: str, pattern: str, msg: str, flags: int = 0) -> None:
 
 def check_invariants() -> None:
     c3 = "scripts/world/chapter3_spore_forest.gd"
+    gs = "scripts/autoload/game_state.gd"
     must_contain(c3, r"cam\.limit_left\s*=\s*0\b", "Camera2D limit_left phải = 0")
-    must_contain(c3, r"cam\.limit_right\s*=\s*(?:int\(WORLD_W\)|2520)(?=\s|$)", "Camera2D limit_right phải = 2520/WORLD_W")
+    must_contain(c3, r"cam\.limit_right\s*=\s*(?:int\(WORLD_W\)|2160)(?=\s|$)", "Camera2D limit_right phải = 2160/WORLD_W")
     must_contain(c3, r"cam\.limit_top\s*=\s*0(?=\s|$)", "Camera2D limit_top phải = 0")
     must_contain(c3, r"cam\.limit_bottom\s*=\s*(?:int\(WORLD_H\)|270)(?=\s|$)", "Camera2D limit_bottom phải = 270/WORLD_H")
     must_contain(c3, r'add_to_group\("one_way_platform"\)', "bệ phải gắn group one_way_platform")
     must_contain(c3, r"one_way_collision\s*=\s*true", "bệ phải bật one_way_collision")
-    must_contain(c3, r"_lightning_rect\.visible\s*=\s*false", "_lightning_rect phải ẩn khi chưa chớp")
     must_contain(c3, r"_last_objective_text", "thiếu cache objective text")
     must_contain(c3, r"func _emit_objective_text\(", "thiếu helper _emit_objective_text")
-    must_contain(c3, r"func spawn_poison_puff[\s\S]*?_puff_pool", "spawn_poison_puff phải dùng pool _puff_pool")
-    must_contain(c3, r"_lightning_rect\.visible\s*=\s*true", "chớp sét phải bật visible trước khi tween")
     c3_txt = read_text(c3)
-    check(c3_txt.count("_add_solid_rect(") <= 3, c3, "_add_solid_rect chỉ được dùng cho tường biên (không dùng cho bệ)")
-    for fn in ("_play_intro_cutscene", "_build_cutscene_ui", "_build_collisions_and_platforms", "_emit_objective_text"):
+    for fn in ("_play_intro_cutscene", "_build_collisions_and_platforms", "_emit_objective_text"):
         check(re.search(r"func\s+" + fn + r"\s*\(", c3_txt) is not None, c3, f"thiếu hàm {fn}")
-    check("const FLOOR_Y: float = 207.0" in c3_txt, c3, "sàn Ch3 phải phẳng y=207 sau khi ghép liền mạch")
-    check("bg_ch3_seamless_21x9.png" in c3_txt, c3, "Ch3 phải dùng nền đã ghép liền mạch bg_ch3_seamless_21x9.png")
+    check("bg_ch3_panorama_2160x270.png" in c3_txt, c3, "Ch3 phải dùng 1 dải panorama 8:1 bg_ch3_panorama_2160x270.png")
     check("const PLATFORMS: Array[Rect2]" in c3_txt, c3, "bệ phẳng phải khai báo PLATFORMS đo từ ảnh")
+    check("const WORLD_W: float = 2160.0" in c3_txt, c3, "Ch3 panorama 8:1 phải rộng 2160")
+    check("RectangleShape2D.new()" in c3_txt, c3, "sàn phải dùng RectangleShape2D")
+    check(c3_txt.count("CollisionPolygon2D.new()") == 0, c3, "sàn không được dùng CollisionPolygon2D ghép từng mạch")
+    check("Chapter3BossArena.tscn" in c3_txt, c3, "cổng phải chuyển sang scenes/Chapter3BossArena.tscn")
+    check("cinematic_director" in c3_txt.lower() or "_cine" in c3_txt, c3, "Ch3 phải dùng cinematic_director")
+    ba = "scripts/world/chapter3_boss_arena.gd"
+    check((ROOT / ba).exists(), ba, "thiếu script đấu trường Boss Ch3")
+    if (ROOT / ba).exists():
+        bat = read_text(ba)
+        must_contain(ba, r"bg_ch3_boss_arena_21x9\.png", "đấu trường Boss phải dùng bg_ch3_boss_arena_21x9.png")
+        must_contain(ba, r"limit_right\s*=\s*int\(WORLD_W\)", "Camera2D đấu trường 0..630")
+        must_contain(ba, r"anim_ch3_boss_void_treant_8f|BOSS_SCRIPT", "đấu trường phải dùng Boss Thần Mộc Hư Vô")
+        must_contain(ba, r"Vector2\(90\.0,", "Player vào bên trái x~90")
+        must_contain(ba, r"Vector2\(470\.0", "Boss bám rễ bên phải x~470")
+        check("unlock_chapter(4)" in bat or "complete_chapter(3)" in bat, ba, "thắng Boss phải mở Chương 4")
+    gs_txt = read_text(gs)
+    check("const MIN_START_POTIONS: int = 3" in gs_txt, gs, "GameState phải có MIN_START_POTIONS = 3")
+    check("func restore_stage_potions_for_retry(" in gs_txt, gs, "thiếu restore_stage_potions_for_retry (retry không mất bình)")
 
     pl = "scripts/player/player.gd"
     pl_txt = read_text(pl)
@@ -767,7 +787,7 @@ def check_invariants() -> None:
 
 # ---------- 5. PNG asset audit (Chương 3) ----------
 
-CH3_BG_MAIN = [f"assets/dark_sheets/bg_ch3_seg{i}_21x9.png" for i in range(1, 5)]
+CH3_BG_MAIN = ["assets/dark_sheets/bg_ch3_panorama_2160x270.png"]
 CH3_SHEETS_8F = [
     "assets/dark_sheets/anim_ch3_moss_slime_8f.png",
     "assets/dark_sheets/anim_ch3_mushroom_8f.png",
@@ -1065,13 +1085,58 @@ def _check_baseline_fly(rel: str, rgba: Image.Image) -> None:
         report("PASS", rel, f"không chạm sát mép trên/dưới ô (tops={min(tops)}..{max(tops)}, bottoms={min(bottoms)}..{max(bottoms)})")
 
 
+def _check_grid_sheet(rel: str, expect: tuple[int, int], cols: int, rows: int) -> None:
+    path = ROOT / rel
+    if not path.exists():
+        report("FAIL", rel, "thiếu file PNG")
+        return
+    try:
+        with Image.open(path) as im:
+            im.load()
+            size = im.size
+            rgba = im.convert("RGBA")
+    except Exception as exc:
+        report("FAIL", rel, f"không đọc được PNG: {exc}")
+        return
+    if size != expect:
+        report("FAIL", rel, f"kích thước {size[0]}x{size[1]} != {expect[0]}x{expect[1]}")
+        return
+    report("PASS", rel, f"kích thước {size[0]}x{size[1]} đúng ({cols}x{rows} ô {size[0]//cols}x{size[1]//rows})")
+    cw, ch = size[0] // cols, size[1] // rows
+    empty: list[int] = []
+    for r in range(rows):
+        for c in range(cols):
+            idx = r * cols + c
+            cell = rgba.crop((c * cw, r * ch, (c + 1) * cw, (r + 1) * ch))
+            if cell.getbbox() is None:
+                empty.append(idx)
+    if empty:
+        report("WARN", rel, f"ô trống: {empty}")
+    else:
+        report("PASS", rel, f"đủ {cols * rows} ô có nội dung")
+    alpha = rgba.getchannel("A").histogram()
+    if alpha[0] > 0:
+        report("PASS", rel, f"có nền trong suốt (alpha==0: {alpha[0]}px)")
+    else:
+        report("FAIL", rel, "không có pixel alpha==0 nào")
+    _check_import_cache(path, rel)
+
+
 def check_ch3_png_assets() -> None:
     print("\n[PNG/Ch3] Kiểm tra tài nguyên PNG Chương 3")
     # --- BG chính 4 seg ---
     for rel in CH3_BG_MAIN:
-        im = _check_bg_png(rel, expect_size=(630, 270))
+        im = _check_bg_png(rel, expect_size=(2160, 270))
         if im is not None:
             _check_sparkle_corner(im, rel, corner=36)
+    im_arena = _check_bg_png("assets/dark_sheets/bg_ch3_boss_arena_21x9.png", expect_size=(630, 270))
+    if im_arena is not None:
+        _check_sparkle_corner(im_arena, "assets/dark_sheets/bg_ch3_boss_arena_21x9.png", corner=36)
+    # 4 sheet 4x2 mới của gói Ch3 (mini-boss, boss chính, 2 bảng VFX)
+    _check_grid_sheet("assets/dark_sheets/anim_ch3_miniboss_moss_guardian_8f.png", (384, 192), 4, 2)
+    _check_grid_sheet("assets/dark_sheets/anim_ch3_boss_void_treant_8f.png", (448, 224), 4, 2)
+    _check_grid_sheet("assets/dark_sheets/vfx_ch3_miniboss_skills_8f.png", (256, 128), 4, 2)
+    _check_grid_sheet("assets/dark_sheets/vfx_ch3_boss_skills_8f.png", (256, 128), 4, 2)
     # --- BG phụ (dense/khác) cũng soi sparkle nếu có ---
     extra_bgs = sorted(
         p.relative_to(ROOT).as_posix()

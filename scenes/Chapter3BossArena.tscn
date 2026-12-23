@@ -1,0 +1,17 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/chapter3_boss_arena.gd" id="1_arena"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="2_pl"]
+[ext_resource type="PackedScene" path="res://scenes/pet/DogCompanion.tscn" id="3_dg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ActionHUD.tscn" id="4_hud"]
+
+[node name="Chapter3BossArena" type="Node2D"]
+script = ExtResource("1_arena")
+
+[node name="Player" parent="." instance=ExtResource("2_pl")]
+position = Vector2(90, 212)
+
+[node name="DogCompanion" parent="." instance=ExtResource("3_dg")]
+position = Vector2(60, 212)
+
+[node name="ActionHUD" parent="." instance=ExtResource("4_hud")]

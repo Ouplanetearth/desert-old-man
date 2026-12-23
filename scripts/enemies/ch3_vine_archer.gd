@@ -14,6 +14,8 @@ const DRAW_WARN: float = 0.18
 const DRAW_STRIKE_AT: float = 0.42
 const SHOOT_STRIKE_TIME: float = 0.12
 const STAND_LIMIT: float = 2.8
+# Trần đạn đồng thời: tái dùng pool, tắt hitbox ngay khi trúng/hết tầm (0 node ma).
+const MAX_ARROW_POOL: int = 12
 
 const AI_PATROL: int = 0
 const AI_RETREAT: int = 1
@@ -228,7 +230,7 @@ func _acquire_arrow(parent: Node) -> ArrowShot:
 	var fresh := ArrowShot.new()
 	parent.add_child(fresh)
 	_arrow_pool.append(fresh)
-	while _arrow_pool.size() > 12:
+	while _arrow_pool.size() > MAX_ARROW_POOL:
 		var old := _arrow_pool[0] as ArrowShot
 		_arrow_pool.remove_at(0)
 		if old != null and is_instance_valid(old) and not old.active:

@@ -128,6 +128,7 @@ texture = ExtResource("6_mo")
 stretch_mode = 5
 
 [node name="MoliLabel" type="Label" parent="TopLeft/MetaRow"]
+mouse_filter = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.86, 0.34, 1)
 theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.07, 1)
@@ -148,6 +149,7 @@ texture = ExtResource("7_po")
 stretch_mode = 5
 
 [node name="PotionLabel" type="Label" parent="TopLeft/MetaRow"]
+mouse_filter = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.72, 0.68, 1)
 theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.07, 1)
@@ -513,6 +515,7 @@ theme_override_constants/separation = 2
 alignment = 1
 
 [node name="Title" type="Label" parent="VictoryOverlay/Center/Panel/ContentBox"]
+mouse_filter = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.9, 0.32, 1)
 theme_override_colors/font_outline_color = Color(0.05, 0.03, 0.06, 1)
@@ -550,6 +553,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="MoliLabel" type="Label" parent="VictoryOverlay/Center/Panel/ContentBox/MoliRow"]
+mouse_filter = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.9, 0.45, 1)
 theme_override_colors/font_outline_color = Color(0.05, 0.03, 0.06, 1)
@@ -559,6 +563,7 @@ text = "Moli thu thập: 0"
 vertical_alignment = 1
 
 [node name="StatusLabel" type="Label" parent="VictoryOverlay/Center/Panel/ContentBox"]
+mouse_filter = 2
 custom_minimum_size = Vector2(0, 18)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.88, 0.95, 0.86, 1)
@@ -585,6 +590,7 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="RetryLabel" type="Label" parent="VictoryOverlay/Center/Panel/ContentBox/ButtonRow/RetryButton"]
+mouse_filter = 2
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -608,6 +614,7 @@ ignore_texture_size = true
 stretch_mode = 0
 
 [node name="MenuLabel" type="Label" parent="VictoryOverlay/Center/Panel/ContentBox/ButtonRow/MenuButton"]
+mouse_filter = 2
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -686,6 +693,7 @@ theme_override_constants/separation = 5
 alignment = 1
 
 [node name="Title" type="Label" parent="PauseOverlay/Panel/Box"]
+mouse_filter = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.9, 0.42, 1)
 theme_override_colors/font_outline_color = Color(0.05, 0.03, 0.06, 1)
@@ -713,6 +721,7 @@ ignore_texture_size = true
 stretch_mode = 0
 
 [node name="Label" type="Label" parent="PauseOverlay/Panel/Box/BtnResume"]
+mouse_filter = 2
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -737,6 +746,7 @@ ignore_texture_size = true
 stretch_mode = 0
 
 [node name="Label" type="Label" parent="PauseOverlay/Panel/Box/BtnRestart"]
+mouse_filter = 2
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -761,6 +771,7 @@ ignore_texture_size = true
 stretch_mode = 0
 
 [node name="Label" type="Label" parent="PauseOverlay/Panel/Box/BtnMenu"]
+mouse_filter = 2
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
