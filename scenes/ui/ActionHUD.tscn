@@ -1,0 +1,776 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/action_hud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/ui/cooldown_ring.gd" id="2_cd"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/ui/player_bars_frame.png" id="3_pbar"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/ui/boss_bar_frame.png" id="4_bbar"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/ui/panel_9slice.png" id="5_pan"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/ui/hud_moli_icon.png" id="6_mo"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/ui/hud_potion_icon.png" id="7_po"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/ui/btn_left.png" id="8_bl"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/ui/btn_right.png" id="9_br"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/ui/btn_attack.png" id="10_ba"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/ui/btn_jump.png" id="11_bj"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/ui/btn_dash.png" id="12_bd"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/ui/btn_skill1.png" id="13_s1"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/ui/btn_skill2.png" id="14_s2"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/ui/btn_skill3.png" id="15_s3"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/ui/btn_potion.png" id="16_bp"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/ui/btn_pause.png" id="17_pa"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/ui/btn_parry.png" id="18_py"]
+[ext_resource type="Texture2D" path="res://assets/dark_sheets/sheet_victory_panel.png" id="19_vp"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/ui/hud_moli_icon.png" id="20_mi"]
+
+[node name="ActionHUD" type="CanvasLayer"]
+process_mode = 3
+layer = 10
+script = ExtResource("1_hud")
+
+[node name="DamageVignette" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.85, 0.08, 0.08, 0)
+
+[node name="ScreenFlash" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="TopLeft" type="Control" parent="."]
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 128.0
+offset_bottom = 66.0
+mouse_filter = 2
+
+[node name="BarFrame" type="TextureRect" parent="TopLeft"]
+offset_right = 89.0
+offset_bottom = 42.0
+mouse_filter = 2
+texture = ExtResource("3_pbar")
+
+[node name="HPDelay" type="ColorRect" parent="TopLeft/BarFrame"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 11.0
+offset_right = 76.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(1, 0.9, 0.45, 0.95)
+
+[node name="HPFill" type="ColorRect" parent="TopLeft/BarFrame"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 11.0
+offset_right = 76.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.86, 0.2, 0.2, 1)
+
+[node name="HPValue" type="Label" parent="TopLeft/BarFrame"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 10.0
+offset_right = 76.0
+offset_bottom = 21.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.07, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 8
+text = "100/100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ENFill" type="ColorRect" parent="TopLeft/BarFrame"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 25.0
+offset_right = 61.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0.22, 0.78, 0.96, 1)
+
+[node name="ENValue" type="Label" parent="TopLeft/BarFrame"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 24.0
+offset_right = 61.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.07, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 7
+text = "50/50"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MetaRow" type="HBoxContainer" parent="TopLeft"]
+offset_left = 10.0
+offset_top = 42.0
+offset_right = 106.0
+offset_bottom = 58.0
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="MoliIcon" type="TextureRect" parent="TopLeft/MetaRow"]
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("6_mo")
+stretch_mode = 5
+
+[node name="MoliLabel" type="Label" parent="TopLeft/MetaRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.34, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.07, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 10
+text = "0"
+
+[node name="Spacer" type="Control" parent="TopLeft/MetaRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="PotIcon" type="TextureRect" parent="TopLeft/MetaRow"]
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("7_po")
+stretch_mode = 5
+
+[node name="PotionLabel" type="Label" parent="TopLeft/MetaRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.72, 0.68, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.07, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 10
+text = "3/3"
+
+[node name="TopRight" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -68.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = 34.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="BtnPause" type="TouchScreenButton" parent="TopRight"]
+modulate = Color(1, 1, 1, 0.88)
+position = Vector2(34, 0)
+texture_normal = ExtResource("17_pa")
+
+[node name="BossBarWrap" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -99.0
+offset_top = 6.0
+offset_right = 99.0
+offset_bottom = 62.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="BossName" type="Label" parent="BossBarWrap"]
+layout_mode = 0
+offset_left = -36.0
+offset_top = -3.0
+offset_right = 234.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.72, 0.48, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.07, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 10
+text = "ẢNH THÂN KUISAR"
+horizontal_alignment = 1
+
+[node name="BossFrame" type="TextureRect" parent="BossBarWrap"]
+layout_mode = 0
+offset_top = 8.0
+offset_right = 198.0
+offset_bottom = 54.0
+mouse_filter = 2
+texture = ExtResource("4_bbar")
+
+[node name="BossHPDelay" type="ColorRect" parent="BossBarWrap/BossFrame"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 18.0
+offset_right = 170.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(1, 0.92, 0.58, 0.95)
+
+[node name="BossHPFill" type="ColorRect" parent="BossBarWrap/BossFrame"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 18.0
+offset_right = 170.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.76, 0.14, 0.18, 1)
+
+[node name="StatusLabel" type="Label" parent="."]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -130.0
+offset_top = 60.0
+offset_right = 130.0
+offset_bottom = 80.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.48, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.07, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BottomLeft" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -68.0
+offset_right = 128.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="BtnLeft" type="TouchScreenButton" parent="BottomLeft"]
+modulate = Color(1, 1, 1, 0.85)
+position = Vector2(12, 12)
+texture_normal = ExtResource("8_bl")
+passby_press = true
+
+[node name="BtnRight" type="TouchScreenButton" parent="BottomLeft"]
+modulate = Color(1, 1, 1, 0.85)
+position = Vector2(66, 12)
+texture_normal = ExtResource("9_br")
+passby_press = true
+
+[node name="BottomRight" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -216.0
+offset_top = -132.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="BtnAttack" type="TouchScreenButton" parent="BottomRight"]
+modulate = Color(1, 1, 1, 0.9)
+position = Vector2(156, 70)
+texture_normal = ExtResource("10_ba")
+action = "attack"
+
+[node name="BtnJump" type="TouchScreenButton" parent="BottomRight"]
+modulate = Color(1, 1, 1, 0.88)
+position = Vector2(106, 80)
+texture_normal = ExtResource("11_bj")
+action = "jump"
+
+[node name="BtnParry" type="TouchScreenButton" parent="BottomRight"]
+modulate = Color(0.95, 1, 1, 0.94)
+position = Vector2(62, 86)
+texture_normal = ExtResource("18_py")
+action = "parry"
+
+[node name="CooldownRing" type="Control" parent="BottomRight/BtnParry"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 34.0
+offset_bottom = 34.0
+mouse_filter = 2
+script = ExtResource("2_cd")
+
+[node name="TagLabel" type="Label" parent="BottomRight/BtnParry"]
+offset_left = 1.0
+offset_top = 25.0
+offset_right = 33.0
+offset_bottom = 36.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.84, 0.96, 1, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.08, 0.14, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 7
+text = "ĐỠ"
+horizontal_alignment = 1
+
+[node name="BtnDash" type="TouchScreenButton" parent="BottomRight"]
+modulate = Color(1, 1, 1, 0.86)
+position = Vector2(164, 22)
+texture_normal = ExtResource("12_bd")
+action = "dash"
+
+[node name="CooldownRing" type="Control" parent="BottomRight/BtnDash"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 38.0
+offset_bottom = 38.0
+mouse_filter = 2
+script = ExtResource("2_cd")
+
+[node name="BtnSkill1" type="TouchScreenButton" parent="BottomRight"]
+modulate = Color(1, 1, 1, 0.88)
+position = Vector2(118, 32)
+texture_normal = ExtResource("13_s1")
+action = "skill_1"
+
+[node name="CooldownRing" type="Control" parent="BottomRight/BtnSkill1"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 34.0
+offset_bottom = 34.0
+mouse_filter = 2
+script = ExtResource("2_cd")
+
+[node name="CostLabel" type="Label" parent="BottomRight/BtnSkill1"]
+offset_left = 1.0
+offset_top = 25.0
+offset_right = 33.0
+offset_bottom = 36.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.5, 0.94, 1, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.07, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 7
+text = "15E"
+horizontal_alignment = 1
+
+[node name="BtnSkill2" type="TouchScreenButton" parent="BottomRight"]
+modulate = Color(1, 1, 1, 0.88)
+position = Vector2(68, 42)
+texture_normal = ExtResource("14_s2")
+action = "skill_2"
+
+[node name="CooldownRing" type="Control" parent="BottomRight/BtnSkill2"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 34.0
+offset_bottom = 34.0
+mouse_filter = 2
+script = ExtResource("2_cd")
+
+[node name="CostLabel" type="Label" parent="BottomRight/BtnSkill2"]
+offset_left = 1.0
+offset_top = 25.0
+offset_right = 33.0
+offset_bottom = 36.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.5, 0.94, 1, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.07, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 7
+text = "25E"
+horizontal_alignment = 1
+
+[node name="BtnSkill3" type="TouchScreenButton" parent="BottomRight"]
+modulate = Color(0.75, 0.95, 1.15, 0.88)
+position = Vector2(18, 86)
+texture_normal = ExtResource("15_s3")
+action = "skill_3"
+
+[node name="CooldownRing" type="Control" parent="BottomRight/BtnSkill3"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 34.0
+offset_bottom = 34.0
+mouse_filter = 2
+script = ExtResource("2_cd")
+
+[node name="CostLabel" type="Label" parent="BottomRight/BtnSkill3"]
+offset_left = 1.0
+offset_top = 25.0
+offset_right = 33.0
+offset_bottom = 36.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.5, 0.94, 1, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.07, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 7
+text = "20E"
+horizontal_alignment = 1
+
+[node name="BtnPotion" type="TouchScreenButton" parent="BottomRight"]
+modulate = Color(1, 1, 1, 0.88)
+position = Vector2(22, 42)
+texture_normal = ExtResource("16_bp")
+action = "potion"
+
+[node name="CountLabel" type="Label" parent="BottomRight/BtnPotion"]
+offset_left = 18.0
+offset_top = 18.0
+offset_right = 32.0
+offset_bottom = 30.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.07, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 9
+text = "3"
+horizontal_alignment = 1
+
+[node name="VictoryOverlay" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dimmer" type="ColorRect" parent="VictoryOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.68)
+
+[node name="Center" type="CenterContainer" parent="VictoryOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="Control" parent="VictoryOverlay/Center"]
+custom_minimum_size = Vector2(280, 175)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Board" type="TextureRect" parent="VictoryOverlay/Center/Panel"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Particles" type="CPUParticles2D" parent="VictoryOverlay/Center/Panel"]
+position = Vector2(140, 88)
+emitting = false
+amount = 18
+lifetime = 1.6
+preprocess = 0.4
+explosiveness = 0.05
+randomness = 0.35
+lifetime_randomness = 0.25
+emission_shape = 3
+emission_rect_extents = Vector2(92, 54)
+direction = Vector2(0, -1)
+spread = 35.0
+gravity = Vector2(0, -18)
+initial_velocity_min = 8.0
+initial_velocity_max = 22.0
+scale_amount_min = 1.0
+scale_amount_max = 2.5
+color = Color(0.95, 0.88, 0.45, 0.75)
+
+[node name="ContentBox" type="VBoxContainer" parent="VictoryOverlay/Center/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 56.0
+offset_right = -24.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="VictoryOverlay/Center/Panel/ContentBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.32, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.03, 0.06, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.55)
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 16
+text = "TIÊU DIỆT TẤT CẢ"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="TextureRect" parent="VictoryOverlay/Center/Panel/ContentBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(140, 8)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MoliRow" type="HBoxContainer" parent="VictoryOverlay/Center/Panel/ContentBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="MoliIcon" type="TextureRect" parent="VictoryOverlay/Center/Panel/ContentBox/MoliRow"]
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("20_mi")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MoliLabel" type="Label" parent="VictoryOverlay/Center/Panel/ContentBox/MoliRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 10
+text = "Moli thu thập: 0"
+vertical_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="VictoryOverlay/Center/Panel/ContentBox"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.95, 0.86, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 9
+text = "Kẻ địch đã hạ: Ảnh Thân Kuisar & Mắt Hư Vô đã bị tiêu diệt"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ButtonRow" type="HBoxContainer" parent="VictoryOverlay/Center/Panel/ContentBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="RetryButton" type="TextureButton" parent="VictoryOverlay/Center/Panel/ContentBox/ButtonRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(96, 26)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="RetryLabel" type="Label" parent="VictoryOverlay/Center/Panel/ContentBox/ButtonRow/RetryButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.07, 0.04, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 11
+text = "CHƠI LẠI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButton" type="TextureButton" parent="VictoryOverlay/Center/Panel/ContentBox/ButtonRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(96, 26)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="MenuLabel" type="Label" parent="VictoryOverlay/Center/Panel/ContentBox/ButtonRow/MenuButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.07, 0.04, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 11
+text = "VỀ MENU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseOverlay" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dimmer" type="ColorRect" parent="PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.62)
+
+[node name="Panel" type="Control" parent="PauseOverlay"]
+custom_minimum_size = Vector2(204, 224)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -102.0
+offset_top = -112.0
+offset_right = 102.0
+offset_bottom = 112.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Bg" type="NinePatchRect" parent="PauseOverlay/Panel"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_pan")
+patch_margin_left = 14
+patch_margin_top = 14
+patch_margin_right = 14
+patch_margin_bottom = 14
+
+[node name="Box" type="VBoxContainer" parent="PauseOverlay/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 12.0
+offset_right = -18.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Title" type="Label" parent="PauseOverlay/Panel/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.42, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 16
+text = "TẠM DỪNG"
+horizontal_alignment = 1
+
+[node name="Divider" type="TextureRect" parent="PauseOverlay/Panel/Box"]
+texture_filter = 1
+custom_minimum_size = Vector2(124, 22)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BtnResume" type="TextureButton" parent="PauseOverlay/Panel/Box"]
+texture_filter = 1
+custom_minimum_size = Vector2(118, 25)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="PauseOverlay/Panel/Box/BtnResume"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.07, 0.04, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 11
+text = "TIẾP TỤC"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnRestart" type="TextureButton" parent="PauseOverlay/Panel/Box"]
+texture_filter = 1
+custom_minimum_size = Vector2(118, 25)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="PauseOverlay/Panel/Box/BtnRestart"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.07, 0.04, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 11
+text = "CHƠI LẠI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnMenu" type="TextureButton" parent="PauseOverlay/Panel/Box"]
+texture_filter = 1
+custom_minimum_size = Vector2(118, 25)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="PauseOverlay/Panel/Box/BtnMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.07, 0.04, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 11
+text = "VỀ MENU"
+horizontal_alignment = 1
+vertical_alignment = 1

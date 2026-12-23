@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/pet/dog_companion.gd" id="1_dog"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/vfx/shadow_blob.png" id="2_sh"]
+[ext_resource type="SpriteFrames" path="res://assets/pixel16/frames/dog_frames.tres" id="3_fr"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dog"]
+size = Vector2(16, 14)
+
+[node name="DogCompanion" type="CharacterBody2D"]
+z_index = 20
+collision_layer = 8
+collision_mask = 1
+script = ExtResource("1_dog")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+position = Vector2(0, -1)
+texture = ExtResource("2_sh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = SubResource("CanvasItemMaterial_unshaded")
+position = Vector2(0, -10)
+sprite_frames = ExtResource("3_fr")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_dog")

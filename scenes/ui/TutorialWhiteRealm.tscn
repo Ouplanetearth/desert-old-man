@@ -1,0 +1,204 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/tutorial_white_realm.gd" id="1_realm"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ActionHUD.tscn" id="3_hud"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/vfx/shadow_blob.png" id="4_shadow"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/sprites/hero_move.png" id="5_hero"]
+[ext_resource type="Script" path="res://scripts/ui/tutorial_dummy.gd" id="6_dummy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(560, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(24, 320)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dummy"]
+size = Vector2(16, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dummy"]
+atlas = ExtResource("5_hero")
+region = Rect2(0, 0, 56, 40)
+
+[node name="TutorialWhiteRealm" type="Node2D"]
+script = ExtResource("1_realm")
+
+[node name="BG" type="ColorRect" parent="."]
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+color = Color(0.94902, 0.956863, 0.972549, 1)
+
+[node name="TopBorder" type="ColorRect" parent="."]
+offset_right = 480.0
+offset_bottom = 6.0
+mouse_filter = 2
+color = Color(0.862745, 0.886275, 0.92549, 1)
+
+[node name="BottomBorder" type="ColorRect" parent="."]
+offset_top = 264.0
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+color = Color(0.862745, 0.886275, 0.92549, 1)
+
+[node name="LeftBorder" type="ColorRect" parent="."]
+offset_right = 6.0
+offset_bottom = 270.0
+mouse_filter = 2
+color = Color(0.862745, 0.886275, 0.92549, 1)
+
+[node name="RightBorder" type="ColorRect" parent="."]
+offset_left = 474.0
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+color = Color(0.862745, 0.886275, 0.92549, 1)
+
+[node name="HorizonLine" type="ColorRect" parent="."]
+offset_left = 10.0
+offset_top = 216.0
+offset_right = 470.0
+offset_bottom = 218.0
+mouse_filter = 2
+color = Color(0.760784, 0.803922, 0.862745, 1)
+
+[node name="FloorFill" type="ColorRect" parent="."]
+offset_left = 0.0
+offset_top = 218.0
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+color = Color(0.92549, 0.937255, 0.952941, 1)
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(240, 236)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="WallLeft" type="StaticBody2D" parent="."]
+position = Vector2(-8, 120)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallLeft"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="WallRight" type="StaticBody2D" parent="."]
+position = Vector2(488, 120)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallRight"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="DustParticles" type="CPUParticles2D" parent="."]
+position = Vector2(240, 150)
+amount = 18
+lifetime = 3.5
+preprocess = 1.5
+emission_shape = 3
+emission_rect_extents = Vector2(220, 70)
+direction = Vector2(1, -0.2)
+spread = 25.0
+gravity = Vector2(0, -2)
+initial_velocity_min = 6.0
+initial_velocity_max = 18.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color = Color(0.58, 0.72, 0.78, 0.28)
+
+[node name="PlayerShadow" type="Sprite2D" parent="."]
+modulate = Color(0, 0, 0, 0.28)
+position = Vector2(120, 216)
+texture = ExtResource("4_shadow")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(120, 206)
+
+[node name="Dummy" type="CharacterBody2D" parent="."]
+position = Vector2(340, 206)
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("6_dummy")
+
+[node name="Shadow" type="Sprite2D" parent="Dummy"]
+modulate = Color(0, 0, 0, 0.3)
+position = Vector2(0, 10)
+texture = ExtResource("4_shadow")
+
+[node name="Sprite2D" type="Sprite2D" parent="Dummy"]
+modulate = Color(0.0862745, 0.0980392, 0.133333, 1)
+texture_filter = 1
+position = Vector2(0, -18)
+texture = SubResource("AtlasTexture_dummy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dummy"]
+position = Vector2(0, -14)
+shape = SubResource("RectangleShape2D_dummy")
+
+[node name="DashWarn" type="ColorRect" parent="Dummy"]
+visible = false
+offset_left = -60.0
+offset_top = -28.0
+offset_right = 60.0
+offset_bottom = -24.0
+mouse_filter = 2
+color = Color(1, 0.2, 0.2, 0)
+
+[node name="ActionHUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="TutorialUILayer" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="Panel" type="PanelContainer" parent="TutorialUILayer"]
+offset_left = 120.0
+offset_top = 8.0
+offset_right = 380.0
+offset_bottom = 62.0
+
+[node name="VBox" type="VBoxContainer" parent="TutorialUILayer/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="StepLabel" type="Label" parent="TutorialUILayer/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Bước 1/5"
+
+[node name="InstructionLabel" type="Label" parent="TutorialUILayer/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Hướng dẫn"
+autowrap_mode = 2
+
+[node name="CheckIcon" type="Label" parent="TutorialUILayer/Panel"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 16
+text = "✓"
+horizontal_alignment = 2
+
+[node name="SkipButton" type="Button" parent="TutorialUILayer"]
+offset_left = 404.0
+offset_top = 8.0
+offset_right = 474.0
+offset_bottom = 30.0
+theme_override_font_sizes/font_size = 10
+text = "Bỏ qua >>"
+
+[node name="FlashLayer" type="CanvasLayer" parent="."]
+layer = 30
+
+[node name="WhiteFlash" type="ColorRect" parent="FlashLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)

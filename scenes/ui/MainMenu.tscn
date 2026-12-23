@@ -1,0 +1,562 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_mm"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mm")
+
+[node name="WorldRoot" type="Node2D" parent="."]
+
+[node name="BgSprite" type="Sprite2D" parent="WorldRoot"]
+texture_filter = 1
+
+[node name="SkyFxRoot" type="Node2D" parent="."]
+z_index = 2
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="LightningFlash" type="ColorRect" parent="UILayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.82, 0.16, 0.34, 0)
+
+[node name="MenuColumn" type="VBoxContainer" parent="UILayer"]
+anchors_preset = -1
+anchor_left = 0.40
+anchor_top = 0.03
+anchor_right = 0.88
+anchor_bottom = 0.97
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="LogoWrap" type="Control" parent="UILayer/MenuColumn"]
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="LogoRect" type="TextureRect" parent="UILayer/MenuColumn/LogoWrap"]
+texture_filter = 1
+clip_children = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Sheen" type="Sprite2D" parent="UILayer/MenuColumn/LogoWrap/LogoRect"]
+rotation = 0.38
+scale = Vector2(0.85, 3.6)
+modulate = Color(1, 0.94, 0.72, 0)
+
+[node name="DividerRect" type="TextureRect" parent="UILayer/MenuColumn"]
+texture_filter = 1
+custom_minimum_size = Vector2(150, 18)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SubtitleLabel" type="Label" parent="UILayer/MenuColumn"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.98, 0.88, 0.62, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.03, 0.06, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.65)
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 11
+text = "Huyền Thoại Tàn Tích Hormaruin"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="UILayer/MenuColumn"]
+custom_minimum_size = Vector2(0, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Buttons" type="VBoxContainer" parent="UILayer/MenuColumn"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="BtnContinue" type="TextureButton" parent="UILayer/MenuColumn/Buttons"]
+texture_filter = 1
+custom_minimum_size = Vector2(122, 24)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="UILayer/MenuColumn/Buttons/BtnContinue"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.03, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 12
+text = "TIẾP TỤC"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnPlay" type="TextureButton" parent="UILayer/MenuColumn/Buttons"]
+texture_filter = 1
+custom_minimum_size = Vector2(122, 24)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="UILayer/MenuColumn/Buttons/BtnPlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.03, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 12
+text = "BẮT ĐẦU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnGuide" type="TextureButton" parent="UILayer/MenuColumn/Buttons"]
+texture_filter = 1
+custom_minimum_size = Vector2(116, 22)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="UILayer/MenuColumn/Buttons/BtnGuide"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.03, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 11
+text = "HƯỚNG DẪN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnSettings" type="TextureButton" parent="UILayer/MenuColumn/Buttons"]
+texture_filter = 1
+custom_minimum_size = Vector2(116, 22)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="UILayer/MenuColumn/Buttons/BtnSettings"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.03, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 11
+text = "CÀI ĐẶT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnQuit" type="TextureButton" parent="UILayer/MenuColumn/Buttons"]
+texture_filter = 1
+custom_minimum_size = Vector2(116, 22)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="UILayer/MenuColumn/Buttons/BtnQuit"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.03, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 11
+text = "THOÁT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnMute" type="TextureButton" parent="UILayer"]
+texture_filter = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -34.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 34.0
+grow_horizontal = 0
+custom_minimum_size = Vector2(26, 26)
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="UILayer/BtnMute"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.56, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.04, 0.06, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 9
+text = "ÂM"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VersionLabel" type="Label" parent="UILayer"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -78.0
+offset_top = -18.0
+offset_right = -8.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.86, 0.78, 0.68, 0.85)
+theme_override_colors/font_outline_color = Color(0.06, 0.03, 0.05, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 9
+text = "v0.2.0-beta"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="GuidePopup" type="Control" parent="UILayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="UILayer/GuidePopup"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.62)
+
+[node name="Panel" type="Control" parent="UILayer/GuidePopup"]
+custom_minimum_size = Vector2(288, 198)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -144.0
+offset_top = -99.0
+offset_right = 144.0
+offset_bottom = 99.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Bg" type="NinePatchRect" parent="UILayer/GuidePopup/Panel"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+patch_margin_left = 14
+patch_margin_top = 14
+patch_margin_right = 14
+patch_margin_bottom = 14
+
+[node name="Box" type="VBoxContainer" parent="UILayer/GuidePopup/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="Title" type="Label" parent="UILayer/GuidePopup/Panel/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.42, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.03, 0.05, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 14
+text = "HƯỚNG DẪN CHIẾN ĐẤU"
+horizontal_alignment = 1
+
+[node name="Divider" type="TextureRect" parent="UILayer/GuidePopup/Panel/Box"]
+texture_filter = 1
+custom_minimum_size = Vector2(124, 22)
+layout_mode = 2
+size_flags_horizontal = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Body" type="Label" parent="UILayer/GuidePopup/Panel/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.84, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.03, 0.05, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 10
+text = "• Chém (J/Z): Combo 3 nhát hồi năng lượng.\n• Nhảy đôi (Space/W): Né đòn & leo bệ đá.\n• Dash xuyên (Shift/L): Lướt nhanh né sát thương.\n• Đỡ / Parry (F): Phản đòn khi địch ra chiêu.\n• Kỹ năng: 1/K (15E) Sóng Cát • 2/U (25E) Lốc Xoáy\n  3/I (20E) Khiên Cát • Hồi máu: Q/H (mua ở Tiệm Thuốc)."
+autowrap_mode = 2
+
+[node name="BtnClose" type="TextureButton" parent="UILayer/GuidePopup/Panel/Box"]
+texture_filter = 1
+custom_minimum_size = Vector2(96, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="UILayer/GuidePopup/Panel/Box/BtnClose"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.03, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 11
+text = "ĐÓNG"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SettingsPopup" type="Control" parent="UILayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="UILayer/SettingsPopup"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.62)
+
+[node name="Panel" type="Control" parent="UILayer/SettingsPopup"]
+custom_minimum_size = Vector2(228, 206)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -114.0
+offset_top = -103.0
+offset_right = 114.0
+offset_bottom = 103.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Bg" type="NinePatchRect" parent="UILayer/SettingsPopup/Panel"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+patch_margin_left = 14
+patch_margin_top = 14
+patch_margin_right = 14
+patch_margin_bottom = 14
+
+[node name="Box" type="VBoxContainer" parent="UILayer/SettingsPopup/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 12.0
+offset_right = -18.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Title" type="Label" parent="UILayer/SettingsPopup/Panel/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.42, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.03, 0.05, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 14
+text = "CÀI ĐẶT"
+horizontal_alignment = 1
+
+[node name="Divider" type="TextureRect" parent="UILayer/SettingsPopup/Panel/Box"]
+texture_filter = 1
+custom_minimum_size = Vector2(124, 22)
+layout_mode = 2
+size_flags_horizontal = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BtnSound" type="TextureButton" parent="UILayer/SettingsPopup/Panel/Box"]
+texture_filter = 1
+custom_minimum_size = Vector2(138, 25)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="UILayer/SettingsPopup/Panel/Box/BtnSound"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.76, 1, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.03, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 11
+text = "ÂM THANH: BẬT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnShake" type="TextureButton" parent="UILayer/SettingsPopup/Panel/Box"]
+texture_filter = 1
+custom_minimum_size = Vector2(138, 25)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="UILayer/SettingsPopup/Panel/Box/BtnShake"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.76, 1, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.03, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 11
+text = "RUNG CAM: BẬT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnReplayIntro" type="TextureButton" parent="UILayer/SettingsPopup/Panel/Box"]
+texture_filter = 1
+custom_minimum_size = Vector2(138, 25)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="UILayer/SettingsPopup/Panel/Box/BtnReplayIntro"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.48, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.03, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 11
+text = "XEM MỞ ĐẦU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnClose" type="TextureButton" parent="UILayer/SettingsPopup/Panel/Box"]
+texture_filter = 1
+custom_minimum_size = Vector2(96, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="UILayer/SettingsPopup/Panel/Box/BtnClose"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.03, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 11
+text = "ĐÓNG"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FadeRect" type="ColorRect" parent="UILayer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)

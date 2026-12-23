@@ -1,0 +1,450 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/opening_cutscene.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/intro_cine/cine_dialog_box.png" id="2_dialog"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/intro_cine/cine_portrait_frame.png" id="3_pframe"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/intro_cine/cine_name_ribbon.png" id="4_ribbon"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/intro_cine/cine_next_arrow.png" id="5_next"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/intro_cine/cine_divider_blue.png" id="6_div_blue"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/intro_cine/cine_slash_blue.png" id="7_slash_blue"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/intro_cine/cine_ring_red.png" id="8_ring_red"]
+[ext_resource type="FontFile" path="res://assets/fonts/VT323-Regular.ttf" id="9_font"]
+[ext_resource type="Texture2D" path="res://assets/dark_sheets/anim_intro_vfx_8f.png" id="10_lightning"]
+
+[node name="OpeningCutscene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="VoidBg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.015, 0.03, 1)
+
+[node name="ShotLayer" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="ShotStage" type="Control" parent="ShotLayer"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ShotA" type="TextureRect" parent="ShotLayer/ShotStage"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(240, 135)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ShotB" type="TextureRect" parent="ShotLayer/ShotStage"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(240, 135)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="FxParticles" type="CPUParticles2D" parent="ShotLayer/ShotStage"]
+position = Vector2(240, 135)
+amount = 18
+lifetime = 3.2
+preprocess = 0.8
+emission_shape = 3
+emission_rect_extents = Vector2(280, 150)
+direction = Vector2(-0.6, 1)
+spread = 35.0
+gravity = Vector2(0, 6)
+initial_velocity_min = 8.0
+initial_velocity_max = 22.0
+scale_amount_min = 1.5
+scale_amount_max = 2.8
+color = Color(1, 0.92, 0.55, 0.6)
+
+[node name="FxLayer" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="CyanGlow" type="ColorRect" parent="FxLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.22, 0.86, 1, 0)
+
+[node name="VfxBurst" type="Control" parent="FxLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RingRedTex" type="TextureRect" parent="FxLayer/VfxBurst"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -114.0
+offset_right = 120.0
+offset_bottom = 114.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(120, 114)
+mouse_filter = 2
+texture = ExtResource("8_ring_red")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SlashBlueTex" type="TextureRect" parent="FxLayer/VfxBurst"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -134.0
+offset_right = 140.0
+offset_bottom = 134.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(140, 134)
+mouse_filter = 2
+texture = ExtResource("7_slash_blue")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LightningTex" type="TextureRect" parent="FxLayer/VfxBurst"]
+visible = false
+modulate = Color(1, 0.3, 0.4, 0)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(240, 135)
+mouse_filter = 2
+texture = ExtResource("10_lightning")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="FlashRect" type="ColorRect" parent="FxLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="BlackoutRect" type="ColorRect" parent="FxLayer"]
+layout_mode = 1
+visible = false
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.015, 0.01, 0.02, 1)
+
+[node name="DividerBlue" type="TextureRect" parent="FxLayer/BlackoutRect"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -105.0
+offset_top = -6.0
+offset_right = 105.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_div_blue")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TimeCardLabel" type="Label" parent="FxLayer/BlackoutRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -44.0
+offset_right = 160.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.89, 0.68, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.04, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("9_font")
+theme_override_font_sizes/font_size = 20
+text = "MƯỜI NĂM SAU..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="TapCatcher" type="Button" parent="HudLayer"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+mouse_default_cursor_shape = 0
+flat = true
+
+[node name="TopBar" type="ColorRect" parent="HudLayer"]
+layout_mode = 1
+anchors_preset = 10
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_top = 0.0
+offset_bottom = 12.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.015, 0.01, 0.02, 1)
+
+[node name="BottomBar" type="ColorRect" parent="HudLayer"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -12.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.015, 0.01, 0.02, 1)
+
+[node name="DialogBox" type="NinePatchRect" parent="HudLayer"]
+layout_mode = 1
+modulate = Color(1, 1, 1, 0.96)
+texture_filter = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -226.0
+offset_top = -69.0
+offset_right = 226.0
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("2_dialog")
+patch_margin_left = 18
+patch_margin_top = 18
+patch_margin_right = 18
+patch_margin_bottom = 18
+
+[node name="PortraitSlot" type="Control" parent="HudLayer/DialogBox"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 9.0
+offset_top = -20.0
+offset_right = 49.0
+offset_bottom = 20.0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PortraitBg" type="ColorRect" parent="HudLayer/DialogBox/PortraitSlot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.06, 0.045, 0.08, 1)
+
+[node name="PortraitTex" type="TextureRect" parent="HudLayer/DialogBox/PortraitSlot"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PortraitFrame" type="TextureRect" parent="HudLayer/DialogBox/PortraitSlot"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_pframe")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameRibbon" type="NinePatchRect" parent="HudLayer/DialogBox"]
+texture_filter = 1
+layout_mode = 1
+offset_left = 52.0
+offset_top = -11.0
+offset_right = 172.0
+offset_bottom = 9.0
+mouse_filter = 2
+texture = ExtResource("4_ribbon")
+patch_margin_left = 22
+patch_margin_top = 6
+patch_margin_right = 22
+patch_margin_bottom = 6
+
+[node name="SpeakerLabel" type="Label" parent="HudLayer/DialogBox/NameRibbon"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -1.0
+offset_right = -10.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.89, 0.56, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.02, 0.04, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("9_font")
+theme_override_font_sizes/font_size = 10
+text = "DẪN TRUYỆN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextLabel" type="Label" parent="HudLayer/DialogBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 56.0
+offset_top = 8.0
+offset_right = -24.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.97, 0.94, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.02, 0.04, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("9_font")
+theme_override_font_sizes/font_size = 10
+text = ""
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="NextArrow" type="TextureRect" parent="HudLayer/DialogBox"]
+visible = false
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -21.0
+offset_top = -20.0
+offset_right = -8.0
+offset_bottom = -7.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("5_next")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SkipButton" type="Button" parent="HudLayer"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -74.0
+offset_top = -1.0
+offset_right = -4.0
+offset_bottom = 15.0
+grow_horizontal = 0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.62, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.015, 0.03, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("9_font")
+theme_override_font_sizes/font_size = 10
+text = "BỎ QUA"
+flat = true
+alignment = 2

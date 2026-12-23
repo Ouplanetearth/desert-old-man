@@ -1,0 +1,137 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/test_arena.gd" id="1_ta"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/bg/night_sky.png" id="2_sky"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/bg/far_mountains.png" id="3_far"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/bg/mid_dunes.png" id="4_mid"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/vfx/firefly_2x2.png" id="5_ff"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="6_pl"]
+[ext_resource type="PackedScene" path="res://scenes/pet/DogCompanion.tscn" id="7_dog"]
+[ext_resource type="PackedScene" path="res://scenes/boss/KuisarBoss.tscn" id="8_boss"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ActionHUD.tscn" id="9_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/BossIntroCutscene.tscn" id="10_cut"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor_left"]
+size = Vector2(384, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor_right"]
+size = Vector2(656, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_side"]
+size = Vector2(16, 260)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pit_floor"]
+size = Vector2(48, 144)
+
+[node name="TestArena" type="Node2D"]
+script = ExtResource("1_ta")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.76, 0.72, 0.84, 1)
+
+[node name="SkyParallax" type="Parallax2D" parent="."]
+z_index = -30
+scroll_scale = Vector2(0.06, 0)
+repeat_size = Vector2(480, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="SkyParallax"]
+modulate = Color(0.62, 0.58, 0.72, 1)
+position = Vector2(240, 135)
+texture = ExtResource("2_sky")
+
+[node name="FarParallax" type="Parallax2D" parent="."]
+z_index = -20
+scroll_scale = Vector2(0.18, 0.02)
+repeat_size = Vector2(480, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="FarParallax"]
+modulate = Color(0.56, 0.52, 0.68, 1)
+position = Vector2(240, 135)
+texture = ExtResource("3_far")
+
+[node name="MidParallax" type="Parallax2D" parent="."]
+z_index = -10
+scroll_scale = Vector2(0.35, 0.04)
+repeat_size = Vector2(480, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="MidParallax"]
+modulate = Color(0.6, 0.56, 0.7, 1)
+position = Vector2(240, 135)
+texture = ExtResource("4_mid")
+
+[node name="DungeonDecor" type="Node2D" parent="."]
+z_index = -12
+
+[node name="BgArchLayer" type="TileMapLayer" parent="."]
+z_index = -2
+
+[node name="GroundLayer" type="TileMapLayer" parent="."]
+z_index = 0
+
+[node name="SafetyFloorBody" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="FloorLeft" type="CollisionShape2D" parent="SafetyFloorBody"]
+position = Vector2(192, 288)
+shape = SubResource("RectangleShape2D_floor_left")
+
+[node name="FloorRight" type="CollisionShape2D" parent="SafetyFloorBody"]
+position = Vector2(760, 288)
+shape = SubResource("RectangleShape2D_floor_right")
+
+[node name="PitSubFloor" type="CollisionShape2D" parent="SafetyFloorBody"]
+position = Vector2(408, 296)
+shape = SubResource("RectangleShape2D_pit_floor")
+
+[node name="WallLeft" type="CollisionShape2D" parent="SafetyFloorBody"]
+position = Vector2(8, 100)
+shape = SubResource("RectangleShape2D_wall_side")
+
+[node name="WallRight" type="CollisionShape2D" parent="SafetyFloorBody"]
+position = Vector2(1080, 100)
+shape = SubResource("RectangleShape2D_wall_side")
+
+[node name="Lights" type="Node2D" parent="."]
+z_index = 4
+
+[node name="Hazards" type="Node2D" parent="."]
+z_index = 5
+
+[node name="Enemies" type="Node2D" parent="."]
+z_index = 20
+
+[node name="FireflyParticles" type="CPUParticles2D" parent="."]
+z_index = 22
+position = Vector2(360, 145)
+amount = 16
+lifetime = 4.2
+preprocess = 2.0
+texture = ExtResource("5_ff")
+emission_shape = 3
+emission_rect_extents = Vector2(480, 75)
+direction = Vector2(-0.3, -1)
+spread = 65.0
+gravity = Vector2(0, -4)
+initial_velocity_min = 6.0
+initial_velocity_max = 16.0
+scale_amount_min = 0.75
+scale_amount_max = 1.0
+color = Color(1, 0.88, 0.45, 0.85)
+
+[node name="Player" parent="." instance=ExtResource("6_pl")]
+position = Vector2(120, 206)
+
+[node name="DogCompanion" parent="." instance=ExtResource("7_dog")]
+position = Vector2(92, 206)
+
+[node name="KuisarBoss" parent="." instance=ExtResource("8_boss")]
+position = Vector2(830, 208)
+
+[node name="ActionHUD" parent="." instance=ExtResource("9_hud")]
+
+[node name="BossIntroCutscene" parent="." instance=ExtResource("10_cut")]
+

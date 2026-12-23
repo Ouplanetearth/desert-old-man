@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/boss/kuisar_boss.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/pixel16/frames/kuisar_frames.tres" id="2_frames"]
+[ext_resource type="Texture2D" path="res://assets/pixel16/vfx/glow_radial.png" id="3_glow"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
+blend_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(40, 68)
+
+[node name="KuisarBoss" type="CharacterBody2D"]
+z_index = 20
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_script")
+
+[node name="AuraGlow" type="Sprite2D" parent="."]
+z_index = -1
+material = SubResource("CanvasItemMaterial_add")
+position = Vector2(0, -42)
+scale = Vector2(2, 2)
+modulate = Color(1, 0.35, 0.25, 0.3)
+texture = ExtResource("3_glow")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -42)
+sprite_frames = ExtResource("2_frames")
+animation = &"p1_idle"
+autoplay = "p1_idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -34)
+shape = SubResource("RectangleShape2D_body")
