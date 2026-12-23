@@ -94,6 +94,7 @@ class ArrowShot extends Area2D:
 		active = false
 		visible = false
 		collision_mask = 0
+		global_position = Vector2(-100000.0, -100000.0)
 		if _col != null:
 			_col.set_deferred("disabled", true)
 		set_deferred("monitoring", false)

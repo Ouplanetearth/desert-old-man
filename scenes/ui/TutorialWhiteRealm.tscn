@@ -27,52 +27,100 @@ script = ExtResource("1_realm")
 offset_right = 480.0
 offset_bottom = 270.0
 mouse_filter = 2
-color = Color(0.94902, 0.956863, 0.972549, 1)
+color = Color(0.10, 0.10, 0.12, 1)
 
 [node name="TopBorder" type="ColorRect" parent="."]
 offset_right = 480.0
 offset_bottom = 6.0
 mouse_filter = 2
-color = Color(0.862745, 0.886275, 0.92549, 1)
+color = Color(0.18, 0.15, 0.12, 1)
 
 [node name="BottomBorder" type="ColorRect" parent="."]
 offset_top = 264.0
 offset_right = 480.0
 offset_bottom = 270.0
 mouse_filter = 2
-color = Color(0.862745, 0.886275, 0.92549, 1)
+color = Color(0.18, 0.15, 0.12, 1)
 
 [node name="LeftBorder" type="ColorRect" parent="."]
 offset_right = 6.0
 offset_bottom = 270.0
 mouse_filter = 2
-color = Color(0.862745, 0.886275, 0.92549, 1)
+color = Color(0.18, 0.15, 0.12, 1)
 
 [node name="RightBorder" type="ColorRect" parent="."]
 offset_left = 474.0
 offset_right = 480.0
 offset_bottom = 270.0
 mouse_filter = 2
-color = Color(0.862745, 0.886275, 0.92549, 1)
+color = Color(0.18, 0.15, 0.12, 1)
+
+[node name="BackWall" type="ColorRect" parent="."]
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 474.0
+offset_bottom = 202.0
+mouse_filter = 2
+color = Color(0.12, 0.11, 0.13, 1)
+
+[node name="PillarL" type="ColorRect" parent="."]
+offset_left = 70.0
+offset_top = 30.0
+offset_right = 96.0
+offset_bottom = 202.0
+mouse_filter = 2
+color = Color(0.16, 0.14, 0.13, 1)
+
+[node name="PillarL2" type="ColorRect" parent="."]
+offset_left = 74.0
+offset_top = 34.0
+offset_right = 92.0
+offset_bottom = 202.0
+mouse_filter = 2
+color = Color(0.13, 0.12, 0.12, 1)
+
+[node name="PillarR" type="ColorRect" parent="."]
+offset_left = 360.0
+offset_top = 40.0
+offset_right = 386.0
+offset_bottom = 202.0
+mouse_filter = 2
+color = Color(0.15, 0.13, 0.12, 1)
+
+[node name="PillarR2" type="ColorRect" parent="."]
+offset_left = 364.0
+offset_top = 44.0
+offset_right = 382.0
+offset_bottom = 202.0
+mouse_filter = 2
+color = Color(0.12, 0.11, 0.11, 1)
+
+[node name="WallTrim" type="ColorRect" parent="."]
+offset_left = 6.0
+offset_top = 188.0
+offset_right = 474.0
+offset_bottom = 202.0
+mouse_filter = 2
+color = Color(0.16, 0.14, 0.12, 1)
 
 [node name="HorizonLine" type="ColorRect" parent="."]
 offset_left = 10.0
-offset_top = 216.0
+offset_top = 200.0
 offset_right = 470.0
-offset_bottom = 218.0
+offset_bottom = 202.0
 mouse_filter = 2
-color = Color(0.760784, 0.803922, 0.862745, 1)
+color = Color(0.38, 0.30, 0.24, 0.95)
 
 [node name="FloorFill" type="ColorRect" parent="."]
 offset_left = 0.0
-offset_top = 218.0
+offset_top = 202.0
 offset_right = 480.0
 offset_bottom = 270.0
 mouse_filter = 2
-color = Color(0.92549, 0.937255, 0.952941, 1)
+color = Color(0.13, 0.11, 0.10, 1)
 
 [node name="Floor" type="StaticBody2D" parent="."]
-position = Vector2(240, 236)
+position = Vector2(240, 220)
 collision_layer = 1
 collision_mask = 0
 
@@ -96,7 +144,7 @@ collision_mask = 0
 shape = SubResource("RectangleShape2D_wall")
 
 [node name="DustParticles" type="CPUParticles2D" parent="."]
-position = Vector2(240, 150)
+position = Vector2(240, 140)
 amount = 18
 lifetime = 3.5
 preprocess = 1.5
@@ -112,15 +160,15 @@ scale_amount_max = 2.0
 color = Color(0.58, 0.72, 0.78, 0.28)
 
 [node name="PlayerShadow" type="Sprite2D" parent="."]
-modulate = Color(0, 0, 0, 0.28)
-position = Vector2(120, 216)
+modulate = Color(0, 0, 0, 0.32)
+position = Vector2(150, 200)
 texture = ExtResource("4_shadow")
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
-position = Vector2(120, 206)
+position = Vector2(150, 190)
 
 [node name="Dummy" type="CharacterBody2D" parent="."]
-position = Vector2(340, 206)
+position = Vector2(260, 190)
 collision_layer = 4
 collision_mask = 1
 script = ExtResource("6_dummy")
@@ -155,9 +203,9 @@ color = Color(1, 0.2, 0.2, 0)
 layer = 20
 
 [node name="Panel" type="PanelContainer" parent="TutorialUILayer"]
-offset_left = 120.0
+offset_left = 96.0
 offset_top = 8.0
-offset_right = 380.0
+offset_right = 346.0
 offset_bottom = 62.0
 
 [node name="VBox" type="VBoxContainer" parent="TutorialUILayer/Panel"]
@@ -184,10 +232,10 @@ text = "✓"
 horizontal_alignment = 2
 
 [node name="SkipButton" type="Button" parent="TutorialUILayer"]
-offset_left = 404.0
-offset_top = 8.0
-offset_right = 474.0
-offset_bottom = 30.0
+offset_left = 354.0
+offset_top = 10.0
+offset_right = 430.0
+offset_bottom = 32.0
 theme_override_font_sizes/font_size = 10
 text = "Bỏ qua >>"
 

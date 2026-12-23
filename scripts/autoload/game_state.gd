@@ -30,6 +30,7 @@ signal potions_changed(potions: int, max_potions: int)
 
 # Mirror mặc định của player.MAX_POTIONS khi chưa có player trong cây.
 const MAX_POTIONS_DEFAULT: int = 99
+const MIN_START_POTIONS: int = 3
 
 var moli: int = 0
 var player_hp: int = 0
@@ -56,6 +57,9 @@ var carry_energy: float = -1.0
 var carry_potions: int = -1
 # Bản phản chiếu số bình máu hiện có (nguồn thật: InventoryManager) để HUD/popup đọc snapshot
 var potions: int = 0
+# Snapshot bình máu đầu ải để CHƠI LẠI không rơi về 0.
+var stage_start_potions: int = MIN_START_POTIONS
+var _retrying_stage: bool = false
 var stages_cleared: int = 0
 var current_stage_idx: int = 1
 var current_scene_is_shop: bool = false
@@ -511,19 +515,34 @@ func exp_to_next(level: int = -1) -> int:
 	return 40 + (lv - 1) * 26
 
 
-func ensure_stage_entry_potion() -> int:
-	# Mỗi lần vào ải: nếu bình máu < 1 thì cấp 1 bình miễn phí (qua Single Writer add_potion).
+func ensure_min_start_potions() -> int:
+	# Mỗi lần vào ải / retry: đảm bảo >= MIN_START_POTIONS và giữ snapshot đầu ải.
 	var inv := get_node_or_null("/root/InventoryManager")
-	if inv == null or not inv.has_method("count_item"):
-		return 0
+	if inv == null or not inv.has_method("count_item") or not inv.has_method("add_item"):
+		stage_start_potions = maxi(stage_start_potions, MIN_START_POTIONS)
+		set_potions_snapshot(maxi(potions, MIN_START_POTIONS))
+		potions_changed.emit(potions, _max_potions())
+		_emit_hud_stats_now()
+		return potions
 	var cur: int = int(inv.call("count_item", "small_hp_potion"))
-	if cur >= 1:
-		return 0
+	var target: int = maxi(stage_start_potions, MIN_START_POTIONS) if _retrying_stage else maxi(cur, MIN_START_POTIONS)
+	if cur < target:
+		inv.call("add_item", "small_hp_potion", target - cur)
+	elif cur > target:
+		if inv.has_method("remove_item"):
+			inv.call("remove_item", "small_hp_potion", cur - target)
+	_retrying_stage = false
+	cur = int(inv.call("count_item", "small_hp_potion"))
 	set_potions_snapshot(cur)
-	var added: int = add_potion(1)
-	if added > 0:
-		status_message.emit("+1 Bình Máu")
-	return added
+	stage_start_potions = maxi(potions, MIN_START_POTIONS)
+	potions_changed.emit(potions, _max_potions())
+	_emit_hud_stats_now()
+	return potions
+
+
+func ensure_stage_entry_potion() -> int:
+	# Tương thích ngược: giữ tên cũ, dùng logic min-3 mới.
+	return ensure_min_start_potions()
 
 
 # ---------- Single Writer cho potions / hp ----------
@@ -576,6 +595,18 @@ func apply_player_hp(value: int, max_hp: int) -> int:
 	# Cửa ghi duy nhất cho mirror HP của GameState (player vẫn giữ HP runtime).
 	player_hp = clampi(value, 0, maxi(1, max_hp))
 	return player_hp
+
+
+func _emit_hud_stats_now() -> void:
+	if not is_inside_tree():
+		return
+	var pl := get_tree().get_first_node_in_group("player")
+	if pl != null and pl.has_method("_emit_hud_stats"):
+		pl.call("_emit_hud_stats")
+		return
+	var mhp: int = 120 + get_bonus_max_hp()
+	var hp_now: int = player_hp if player_hp > 0 else mhp
+	stats_changed.emit(hp_now, mhp, 100.0, 100.0, potions, _max_potions())
 
 
 # ---------- Session / Save / Pool / Music ----------
@@ -850,10 +881,33 @@ func register_transition(callback: Callable) -> void:
 	_transition_callback = callback
 
 
+func restore_stage_potions_for_retry() -> void:
+	_retrying_stage = true
+	stage_start_potions = maxi(stage_start_potions, MIN_START_POTIONS)
+	var inv := get_node_or_null("/root/InventoryManager")
+	if inv != null and inv.has_method("count_item"):
+		var cur: int = int(inv.call("count_item", "small_hp_potion"))
+		var target: int = stage_start_potions
+		if cur < target and inv.has_method("add_item"):
+			inv.call("add_item", "small_hp_potion", target - cur)
+		elif cur > target and inv.has_method("remove_item"):
+			inv.call("remove_item", "small_hp_potion", cur - target)
+		cur = int(inv.call("count_item", "small_hp_potion"))
+		set_potions_snapshot(cur)
+	else:
+		set_potions_snapshot(stage_start_potions)
+	player_hp = 120 + get_bonus_max_hp()
+	carry_hp = -1
+	carry_energy = -1.0
+	potions_changed.emit(potions, _max_potions())
+	stats_changed.emit(player_hp, player_hp, 100.0, 100.0, potions, _max_potions())
+
+
 func restart_game() -> void:
 	get_tree().paused = false
 	Engine.time_scale = 1.0
 	cutscene_active = false
+	restore_stage_potions_for_retry()
 	_reset_run_state(-6.0, false)
 	reset_level_progress()
 	var target := GAMEPLAY_SCENE

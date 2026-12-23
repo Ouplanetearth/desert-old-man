@@ -97,6 +97,7 @@ var _objective_label: Label = null
 var _backpack_btn: TouchScreenButton = null
 var _backpack_dot: ColorRect = null
 var _backpack_ui: Control = null
+var _backpack_hidden_for_tutorial: bool = false
 
 # Dirty-check cache HUD (chỉ gán text khi giá trị thực sự đổi)
 var _cached_hp_text: String = ""
@@ -380,13 +381,23 @@ func _flash_btn_ready(b: TouchScreenButton) -> void:
 	tw.tween_property(b, "modulate", base, 0.22)
 
 
+func hide_backpack_button() -> void:
+	_backpack_hidden_for_tutorial = true
+	if _backpack_btn != null:
+		_backpack_btn.visible = false
+	if _backpack_dot != null:
+		_backpack_dot.visible = false
+	if _backpack_ui != null and _backpack_ui.visible and _backpack_ui.has_method("close_backpack"):
+		_backpack_ui.call("close_backpack")
+
+
 func _on_hud_visible_changed(vis: bool) -> void:
 	top_left.visible = vis
 	top_right.visible = vis
 	bottom_left.visible = vis
 	bottom_right.visible = vis
 	if _backpack_btn != null:
-		_backpack_btn.visible = vis
+		_backpack_btn.visible = vis and not _backpack_hidden_for_tutorial
 	if not vis:
 		boss_bar_wrap.visible = false
 		status_label.visible = false
@@ -1676,4 +1687,4 @@ func _on_inventory_changed() -> void:
 	if _backpack_dot == null:
 		return
 	var inv := get_node_or_null("/root/InventoryManager")
-	_backpack_dot.visible = inv != null and bool(inv.get("has_new_item"))
+	_backpack_dot.visible = (not _backpack_hidden_for_tutorial) and inv != null and bool(inv.get("has_new_item"))

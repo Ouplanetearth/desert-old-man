@@ -46,17 +46,18 @@ var _dummy_base_pos: Vector2 = Vector2.ZERO
 var _dummy_hit_tw: Tween
 var _dummy_alive: bool = true
 
-const C_BG := Color("F2F4F8")
-const C_BORDER := Color("DCE2EC")
-const C_TEXT := Color("1A1E26")
-const C_ACCENT := Color("2F9E8F")
-const C_DUMMY := Color("161922")
+const C_BG := Color(0.11, 0.10, 0.10, 0.94)
+const C_BORDER := Color(0.72, 0.52, 0.28, 0.96)
+const C_TEXT := Color(0.95, 0.90, 0.78, 1.0)
+const C_ACCENT := Color(0.95, 0.78, 0.42, 1.0)
+const C_DUMMY := Color(0.72, 0.74, 0.82, 1.0)
 
 
 func _ready() -> void:
 	Engine.time_scale = 1.0
 	get_tree().paused = false
 	GameState.cutscene_active = false
+	GameState.ensure_min_start_potions()
 	GameState.hud_visible_changed.emit(true)
 	if white_flash != null:
 		white_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -71,8 +72,9 @@ func _ready() -> void:
 	_setup_ui_style()
 	_setup_dummy()
 	_connect_signals()
+	_hide_backpack_for_tutorial()
 	skip_button.pressed.connect(_on_skip_pressed)
-	# Màn trắng mở đầu tự mờ để lộ không gian tutorial (0.45s)
+	# Mờ nhanh để lộ nền tối (không giữ màn trắng xóa)
 	_start_tutorial_intro_fade()
 	_start_step(1)
 
@@ -141,24 +143,48 @@ func _setup_world() -> void:
 
 func _setup_ui_style() -> void:
 	skip_button.text = "Bỏ qua >>"
-	skip_button.add_theme_color_override("font_color", Color("3A4252"))
-	skip_button.add_theme_color_override("font_hover_color", Color("1A1E26"))
+	skip_button.add_theme_color_override("font_color", Color(0.95, 0.90, 0.78, 1.0))
+	skip_button.add_theme_color_override("font_hover_color", Color(1.0, 0.86, 0.50, 1.0))
+	skip_button.add_theme_color_override("font_pressed_color", Color(1.0, 0.92, 0.62, 1.0))
 	skip_button.add_theme_font_size_override("font_size", 10)
+	var skip_sb := StyleBoxFlat.new()
+	skip_sb.bg_color = Color(0.12, 0.10, 0.09, 0.92)
+	skip_sb.border_color = Color(0.72, 0.52, 0.28, 0.96)
+	skip_sb.set_border_width_all(1)
+	skip_sb.corner_radius_top_left = 2
+	skip_sb.corner_radius_top_right = 2
+	skip_sb.corner_radius_bottom_left = 2
+	skip_sb.corner_radius_bottom_right = 2
+	skip_sb.content_margin_left = 6
+	skip_sb.content_margin_right = 6
+	skip_sb.content_margin_top = 2
+	skip_sb.content_margin_bottom = 2
+	var skip_sb_hover := skip_sb.duplicate() as StyleBoxFlat
+	skip_sb_hover.bg_color = Color(0.20, 0.16, 0.12, 0.96)
+	skip_sb_hover.border_color = Color(0.95, 0.78, 0.42, 1.0)
+	skip_button.add_theme_stylebox_override("normal", skip_sb)
+	skip_button.add_theme_stylebox_override("hover", skip_sb_hover)
+	skip_button.add_theme_stylebox_override("pressed", skip_sb_hover)
+	skip_button.add_theme_stylebox_override("focus", skip_sb)
+
 	check_icon.visible = false
 	check_icon.text = "✓"
-	check_icon.add_theme_color_override("font_color", Color("2FA86E"))
-	step_label.add_theme_color_override("font_color", Color("5A6475"))
+	check_icon.add_theme_color_override("font_color", Color(0.52, 0.92, 0.56, 1.0))
+	step_label.add_theme_color_override("font_color", C_ACCENT)
+	step_label.add_theme_font_size_override("font_size", 9)
 	instruction_label.add_theme_color_override("font_color", C_TEXT)
-	# Panel style
+	# Panel style đá đen obsidian + viền đồng cổ
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(1.0, 1.0, 1.0, 0.82)
-	sb.border_color = Color("3A4252")
+	sb.bg_color = C_BG
+	sb.border_color = C_BORDER
 	sb.set_border_width_all(2)
 	sb.corner_radius_top_left = 2
 	sb.corner_radius_top_right = 2
 	sb.corner_radius_bottom_left = 2
 	sb.corner_radius_bottom_right = 2
 	sb.set_content_margin_all(8)
+	sb.shadow_color = Color(0.0, 0.0, 0.0, 0.35)
+	sb.shadow_size = 2
 	panel.add_theme_stylebox_override("panel", sb)
 
 
@@ -170,6 +196,23 @@ func _setup_dummy() -> void:
 	_dash_warn.color = Color(1.0, 0.2, 0.2, 0.0)
 	_update_dummy_shadow()
 	_update_player_shadow()
+
+
+func _hide_backpack_for_tutorial() -> void:
+	if action_hud == null:
+		return
+	if action_hud.has_method("hide_backpack_button"):
+		action_hud.call("hide_backpack_button")
+	var bp = action_hud.get("_backpack_btn")
+	if bp != null and is_instance_valid(bp):
+		bp.visible = false
+	var dot = action_hud.get("_backpack_dot")
+	if dot != null and is_instance_valid(dot):
+		dot.visible = false
+	# Ẩn thanh EXP xám thừa dưới hàng icon vàng/bình máu trong hướng dẫn
+	var exp_bg = action_hud.get("_exp_bar_bg")
+	if exp_bg != null and is_instance_valid(exp_bg):
+		exp_bg.visible = false
 
 
 func _connect_signals() -> void:
@@ -202,7 +245,7 @@ func _physics_process(delta: float) -> void:
 	if is_instance_valid(player):
 		player.global_position.x = clampf(player.global_position.x, 24.0, 456.0)
 		if player.global_position.y > 320.0:
-			player.global_position = Vector2(120.0, 206.0)
+			player.global_position = Vector2(150.0, 190.0)
 			player.velocity = Vector2.ZERO
 
 

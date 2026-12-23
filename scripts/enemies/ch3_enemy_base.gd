@@ -10,6 +10,7 @@ const GRAVITY: float = 740.0
 const MAX_FALL: float = 340.0
 const FRAME_SIZE: int = 48
 const MOLI_SCENE: PackedScene = preload("res://scenes/world/MoliCoin.tscn")
+const HEALTH_DROP_SCENE: PackedScene = preload("res://scenes/world/HealthDrop.tscn")
 
 enum St { PATROL, CHASE, WINDUP, STRIKE, HURT, DEAD, SPECIAL }
 
@@ -122,6 +123,31 @@ func _on_died() -> void:
 	coin.global_position = global_position + Vector2(0.0, -8.0)
 	if coin.has_method("launch"):
 		coin.launch(Vector2(randf_range(-40.0, 40.0), -110.0))
+	_spawn_health_drop()
+
+
+func _spawn_health_drop() -> void:
+	# Ch.1-2: 25%, Ch.3+: 15%
+	var chance := 0.25
+	var sp := ""
+	if get_tree() != null and get_tree().current_scene != null:
+		sp = str(get_tree().current_scene.scene_file_path).to_lower()
+	if "chapter3" in sp or "void" in sp or "dream" in sp:
+		chance = 0.15
+	elif "testarena" in sp:
+		chance = 0.25
+	if randf() > chance:
+		return
+	var p := get_parent()
+	if p == null or not is_instance_valid(p):
+		return
+	var d = HEALTH_DROP_SCENE.instantiate()
+	if d == null:
+		return
+	d.global_position = global_position + Vector2(0.0, -10.0)
+	p.add_child(d)
+	if d.has_method("launch"):
+		d.launch(Vector2(randf_range(-40.0, 40.0), randf_range(-160.0, -110.0)))
 
 
 func _idle_modulate() -> Color:

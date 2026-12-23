@@ -331,7 +331,7 @@ func _build_spike_pits() -> void:
 		spr.texture = TEX_SPIKES
 		spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		spr.scale = Vector2(r.size.x / 62.0, 0.52)
-		spr.position = Vector2(0.0, r.size.y * 0.5 - 34.0 * 0.52 * 0.5)
+		spr.position = Vector2(0.0, -34.0 * 0.52 * 0.5)
 		spr.modulate = Color(0.82, 0.90, 0.82, 0.96)
 		spr.z_index = 15
 		area.add_child(spr)

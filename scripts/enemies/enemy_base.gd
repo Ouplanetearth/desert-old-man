@@ -14,6 +14,7 @@ extends CharacterBody2D
 
 const GRAVITY: float = 740.0
 const MOLI_SCENE: PackedScene = preload("res://scenes/world/MoliCoin.tscn")
+const HEALTH_DROP_SCENE: PackedScene = preload("res://scenes/world/HealthDrop.tscn")
 const SPIKE_SAFE_MIN_X: float = 376.0
 const SPIKE_SAFE_MAX_X: float = 440.0
 
@@ -293,10 +294,35 @@ func _die() -> void:
 		sfx.call("play_sfx", "mob_die", -1.0)
 	_spawn_moli()
 	_drop_loot()
+	_spawn_health_drop()
 	var t := get_tree().create_timer(0.45)
 	await t.timeout
 	if is_instance_valid(self):
 		queue_free()
+
+
+func _spawn_health_drop() -> void:
+	# Ch.1-2: 25%, Ch.3+: 15%
+	var chance := 0.25
+	var sp := ""
+	if get_tree() != null and get_tree().current_scene != null:
+		sp = str(get_tree().current_scene.scene_file_path)
+	if "chapter3" in sp.to_lower() or "void" in sp.to_lower() or "dream" in sp.to_lower():
+		chance = 0.15
+	elif "testarena" in sp.to_lower():
+		chance = 0.25
+	if randf() > chance:
+		return
+	var p := get_parent()
+	if p == null or not is_instance_valid(p):
+		return
+	var d = HEALTH_DROP_SCENE.instantiate()
+	if d == null:
+		return
+	d.global_position = global_position + Vector2(0.0, -10.0)
+	p.add_child(d)
+	if d.has_method("launch"):
+		d.launch(Vector2(randf_range(-40.0, 40.0), randf_range(-160.0, -110.0)))
 
 
 func _drop_loot() -> void:

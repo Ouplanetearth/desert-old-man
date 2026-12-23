@@ -116,6 +116,7 @@ func _ready() -> void:
 	_spawn_animated_env_fx()
 	_spawn_spike_hazard()
 	_spawn_enemy_wave()
+	_spawn_mid_stage_health_pickups()
 	# Fallback: giữ AI quái chờ nhẹ 0.55s sau mở sáng (kể cả chạy scene trực tiếp)
 	if not GameState.enemy_grace_active:
 		GameState.begin_enemy_grace(1.2)
@@ -914,17 +915,30 @@ func _spawn_spike_hazard() -> void:
 	hazards_root.add_child(area)
 
 
+func _spawn_mid_stage_health_pickups() -> void:
+	# Điểm hồi máu giữa ải (Ch.1): tối thiểu 1 rương thuốc/điểm hồi.
+	var hp_scene: PackedScene = load("res://scenes/world/HealthDrop.tscn") as PackedScene
+	if hp_scene == null:
+		return
+	var y := float(FLOOR_ROW * TILE_SIZE) - 8.0
+	var mid_x := float(MAP_W * TILE_SIZE) * 0.46
+	for i in range(2):
+		var d := hp_scene.instantiate()
+		if d == null:
+			continue
+		d.global_position = Vector2(mid_x + float(i) * 18.0, y)
+		add_child(d)
+
+
 func _spawn_enemy_wave() -> void:
 	var fy: float = float(FLOOR_ROW * TILE_SIZE) - 2.0
 	var spawns: Array = [
-		[MUMMY_SCENE, Vector2(255, fy)],
-		[SCORPION_SCENE, Vector2(332, fy)],
+		[MUMMY_SCENE, Vector2(265, fy)],
+		[SCORPION_SCENE, Vector2(352, fy)],
 		[ARCHER_SCENE, Vector2(420, 146.0)], # High suspended wood bridge above spike pit!
-		[BAT_SCENE, Vector2(310, 78.0)],
-		[GUARD_SCENE, Vector2(472, fy)],    # Heavy stone shield guard!
-		[BAT_SCENE, Vector2(506, 74.0)],
-		[MUMMY_SCENE, Vector2(536, fy)],
-		[ARCHER_SCENE, Vector2(524, 156.0)], # High gothic balcony overlook!
+		[GUARD_SCENE, Vector2(482, fy)],    # Heavy stone shield guard!
+		[BAT_SCENE, Vector2(516, 76.0)],
+		[ARCHER_SCENE, Vector2(560, 156.0)], # High gothic balcony overlook!
 	]
 	_spawned_enemies.clear()
 	for entry in spawns:
@@ -935,6 +949,11 @@ func _spawn_enemy_wave() -> void:
 		e.z_index = 20
 		e.visible = true
 		enemies_root.add_child(e)
+		# Ch.1-2: dịu nhịp đánh để người mới có cửa phản ứng.
+		if e.get("attack_cooldown") != null:
+			e.set("attack_cooldown", float(e.get("attack_cooldown")) + 0.32)
+		if e.get("detect_range") != null:
+			e.set("detect_range", minf(float(e.get("detect_range")), 118.0))
 		_spawned_enemies.append(e)
 	_total_enemies = _spawned_enemies.size()
 

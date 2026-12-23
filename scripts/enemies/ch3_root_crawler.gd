@@ -43,7 +43,9 @@ func _update_ai(delta: float) -> void:
 	var p := _get_player()
 	if p == null or _spike_cd > 0.0 or not is_on_floor():
 		return
-	if absf(p.global_position.x - global_position.x) > 90.0:
+	var dx: float = absf(p.global_position.x - global_position.x)
+	# Chỉ trừng phạt tầm xa HỢP LÝ (không đánh xuyên màn từ quái ngoài màn hình) + có LOS.
+	if dx > 90.0 and dx <= detect_range and absf(p.global_position.y - global_position.y) <= 96.0 and _line_clear_to(p.global_position):
 		_spike_cd = 3.2
 		_summon_root_spike(p)
 
@@ -57,8 +59,8 @@ func _summon_root_spike(p: Node2D) -> void:
 	var sx: float = clampf(p.global_position.x, 8.0, 2512.0)
 	# Dấu báo trước trên mặt đất 0.45s
 	var warn := Line2D.new()
-	warn.width = 2.0
-	warn.default_color = Color(0.96, 0.56, 0.24, 0.92)
+	warn.width = 3.0
+	warn.default_color = Color(1.0, 0.62, 0.22, 0.98)
 	warn.points = PackedVector2Array([Vector2(sx - 11.0, 206.0), Vector2(sx + 11.0, 206.0)])
 	warn.z_index = 17
 	parent.add_child(warn)
