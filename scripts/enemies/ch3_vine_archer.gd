@@ -38,7 +38,6 @@ var _ai_timer: float = 0.0
 var _bow_glow: Sprite2D = null
 
 var _stand_timer: float = 0.0
-var _jump_cd: float = 0.0
 var _jump_sub: int = JUMP_RUN
 var _jump_target: Vector2 = Vector2.ZERO
 var _jump_timer: float = 0.0

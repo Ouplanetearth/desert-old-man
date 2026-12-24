@@ -97,6 +97,7 @@ func _ready() -> void:
 	GameState.hud_visible_changed.emit(true)
 	GameState.status_message.emit("Đấu Trường — Thần Mộc Hư Vô")
 	GameState.lock_saves()
+	_ensure_fade_off()
 	call_deferred("_start_boss_sequence")
 
 func _exit_tree() -> void:
@@ -278,6 +279,22 @@ func _process(delta: float) -> void:
 		var b: float = float(d["base"])
 		var ph: float = float(d["phase"])
 		g.modulate.a = clampf(b * (0.75 + 0.25 * sin(_time * 2.0 + ph)), 0.03, 0.5)
+
+# Đảm bảo không còn lớp fade đen che kín màn hình khi vào scene (hoặc sau BỎ QUA).
+func _ensure_fade_off() -> void:
+	for n in get_tree().get_nodes_in_group("fade_overlay"):
+		if n is CanvasItem:
+			n.modulate.a = 0.0
+			n.visible = false
+			n.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for name in ["FadeOverlay", "Fade", "FadeRect"]:
+		var n: Node = get_node_or_null("%" + name)
+		if n == null:
+			n = find_child(name, true, false)
+		if n != null and n is CanvasItem:
+			n.modulate.a = 0.0
+			n.visible = false
+			n.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 # Gọi khi thua ở boss arena: hồi đầy HP và >= 3 bình
 func retry_boss_arena() -> void:

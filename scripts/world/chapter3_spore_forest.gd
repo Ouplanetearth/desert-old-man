@@ -148,6 +148,7 @@ func _ready() -> void:
 	_update_mob_counter()
 	GameState.status_message.emit("Chương 3 — Rừng Bào Tử Tối")
 	GameState.lock_saves()
+	_ensure_fade_off()
 	call_deferred("_play_intro_cutscene")
 
 
@@ -641,3 +642,19 @@ func _emit_objective_text(text: String) -> void:
 		return
 	_last_objective_text = text
 	GameState.hud_objective_changed.emit(text)
+
+# Đảm bảo không còn lớp fade đen che kín màn hình khi vào scene (hoặc sau BỎ QUA).
+func _ensure_fade_off() -> void:
+	for n in get_tree().get_nodes_in_group("fade_overlay"):
+		if n is CanvasItem:
+			n.modulate.a = 0.0
+			n.visible = false
+			n.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for name in ["FadeOverlay", "Fade", "FadeRect"]:
+		var n: Node = get_node_or_null("%" + name)
+		if n == null:
+			n = find_child(name, true, false)
+		if n != null and n is CanvasItem:
+			n.modulate.a = 0.0
+			n.visible = false
+			n.mouse_filter = Control.MOUSE_FILTER_IGNORE

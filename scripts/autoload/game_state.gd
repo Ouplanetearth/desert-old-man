@@ -1098,7 +1098,7 @@ func save_game() -> void:
 		cfg.set_value("save", "last_scene_path", last_scene_path)
 		cfg.set_value("save", "last_player_x", last_player_x)
 		cfg.set_value("save", "last_player_y", -1.0)
-		cfg.set_value("save", "max_hp", max_hp)
+		cfg.set_value("save", "max_hp", (120 + get_bonus_max_hp()))
 		cfg.set_value("save", "current_hp", player_hp)
 		cfg.set_value("save", "potions", potions)
 		cfg.set_value("save", "coins", moli)
@@ -1117,7 +1117,9 @@ func save_game() -> void:
 			return
 		if dir.rename(tmp_path.get_file(), SAVE_PATH.get_file()) != OK:
 			push_warning("[GameState] Rename save thất bại")
-		_save_pending = falsefunc reset_intro_flag() -> void:
+		_save_pending = false
+
+func reset_intro_flag() -> void:
 	intro_seen = false
 	tutorial_done = false
 	stages_cleared = 0
@@ -1132,7 +1134,7 @@ func save_game() -> void:
 	dream_milestones_seen.clear()
 	skill_levels.clear()
 	debug_force_dream_next_sleep = false
-	var cfg2 := ConfigFile.new()
+	var cfg := ConfigFile.new()
 	if FileAccess.file_exists(SAVE_PATH):
 		cfg.load(SAVE_PATH)
 	# Xóa sạch mọi khóa intro/tutorial (kể cả key cũ intro_seen)

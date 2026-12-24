@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/ActionHUD.tscn" id="3_hud"]
 [ext_resource type="Texture2D" path="res://assets/pixel16/vfx/shadow_blob.png" id="4_shadow"]
 [ext_resource type="Texture2D" path="res://assets/pixel16/sprites/hero_move.png" id="5_hero"]
+[ext_resource type="Texture2D" path="res://assets/dark_sheets/anim_tutorial_dummy_8f.png" id="7_dummy"]
 [ext_resource type="Script" path="res://scripts/ui/tutorial_dummy.gd" id="6_dummy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
@@ -15,10 +16,6 @@ size = Vector2(24, 320)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dummy"]
 size = Vector2(16, 28)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_dummy"]
-atlas = ExtResource("5_hero")
-region = Rect2(0, 0, 56, 40)
 
 [node name="TutorialWhiteRealm" type="Node2D"]
 script = ExtResource("1_realm")
@@ -180,9 +177,10 @@ texture = ExtResource("4_shadow")
 
 [node name="Sprite2D" type="Sprite2D" parent="Dummy"]
 modulate = Color(0.0862745, 0.0980392, 0.133333, 1)
-texture_filter = 1
-position = Vector2(0, -18)
-texture = SubResource("AtlasTexture_dummy")
+texture_filter = 0
+position = Vector2(0, -24)
+flip_h = true
+texture = ExtResource("7_dummy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Dummy"]
 position = Vector2(0, -14)
@@ -203,9 +201,9 @@ color = Color(1, 0.2, 0.2, 0)
 layer = 20
 
 [node name="Panel" type="PanelContainer" parent="TutorialUILayer"]
-offset_left = 96.0
+offset_left = 120.0
 offset_top = 8.0
-offset_right = 346.0
+offset_right = 370.0
 offset_bottom = 62.0
 
 [node name="VBox" type="VBoxContainer" parent="TutorialUILayer/Panel"]
@@ -232,9 +230,9 @@ text = "✓"
 horizontal_alignment = 2
 
 [node name="SkipButton" type="Button" parent="TutorialUILayer"]
-offset_left = 354.0
+offset_left = 378.0
 offset_top = 10.0
-offset_right = 430.0
+offset_right = 454.0
 offset_bottom = 32.0
 theme_override_font_sizes/font_size = 10
 text = "Bỏ qua >>"
