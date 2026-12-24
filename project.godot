@@ -30,6 +30,8 @@ SceneTransition="*res://scripts/autoload/scene_transition.gd"
 InventoryManager="*res://scripts/autoload/inventory_manager.gd"
 ShopManager="*res://scripts/autoload/shop_manager.gd"
 DayNightClock="*res://scripts/autoload/day_night_clock.gd"
+ChapterResourceManager="*res://scripts/autoload/chapter_resource_manager.gd"
+SaveSystem="*res://scripts/autoload/save_system.gd"
 
 [display]
 

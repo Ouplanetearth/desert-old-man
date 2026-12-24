@@ -1085,42 +1085,39 @@ func load_save() -> void:
 
 
 func save_game() -> void:
-	# Cấm ghi file giữa combat: giữ pending, chỉ flush ở mốc an toàn (hạ Boss/Hub/chuyển ải).
-	if save_locked:
-		_save_pending = true
-		return
-	var cfg := ConfigFile.new()
-	if FileAccess.file_exists(SAVE_PATH):
-		cfg.load(SAVE_PATH)
-	cfg.set_value("story", "intro_v2_seen", intro_seen)
-	cfg.set_value("story", "tutorial_done", tutorial_done)
-	cfg.set_value("economy", "moli", moli)
-	cfg.set_value("progress", "stages_cleared", stages_cleared)
-	cfg.set_value("progress", "current_stage_idx", current_stage_idx)
-	cfg.set_value("progress", "current_scene_is_shop", current_scene_is_shop)
-	cfg.set_value("progress", "last_scene_path", last_scene_path)
-	cfg.set_value("progress", "last_player_x", last_player_x)
-	cfg.set_value("progress", "cleared_chapters", cleared_chapters)
-	cfg.set_value("progress", "unlocked_chapters", unlocked_chapters)
-	cfg.set_value("dream", "unlocked_dream_skills", unlocked_dream_skills)
-	cfg.set_value("dream", "dream_milestones_seen", dream_milestones_seen)
-	cfg.set_value("skills", "skill_levels", skill_levels)
-	var tmp_path: String = SAVE_PATH + ".tmp"
-	var err := cfg.save(tmp_path)
-	if err != OK:
-		push_warning("[GameState] Không ghi được save tạm: " + str(err))
-		return
-	# .tmp -> rename nguyên tử (cùng filesystem user://)
-	var dir := DirAccess.open(SAVE_PATH.get_base_dir())
-	if dir == null:
-		push_warning("[GameState] Không mở được thư mục save")
-		return
-	if dir.rename(tmp_path.get_file(), SAVE_PATH.get_file()) != OK:
-		push_warning("[GameState] Rename save thất bại")
-	_save_pending = false
-
-
-func reset_intro_flag() -> void:
+	# Single Writer: SaveSystem.write_if_safe() tự xử lý lock + atomic .tmp->rename.
+	# Chỉ được gọi khi an toàn (không combat, ở Hub/chuyển cảnh/fade).
+	if is_inside_tree():
+		get_node("/root/SaveSystem").call("write_if_safe")
+	else:
+		# Fallback trực tiếp khi chưa có node (startup)
+		var cfg := ConfigFile.new()
+		if FileAccess.file_exists(SAVE_PATH):
+			cfg.load(SAVE_PATH)
+		cfg.set_value("save", "version", 1)
+		cfg.set_value("save", "last_scene_path", last_scene_path)
+		cfg.set_value("save", "last_player_x", last_player_x)
+		cfg.set_value("save", "last_player_y", -1.0)
+		cfg.set_value("save", "max_hp", max_hp)
+		cfg.set_value("save", "current_hp", player_hp)
+		cfg.set_value("save", "potions", potions)
+		cfg.set_value("save", "coins", moli)
+		cfg.set_value("save", "unlocked_chapters", unlocked_chapters)
+		cfg.set_value("save", "stages_cleared", stages_cleared)
+		cfg.set_value("save", "current_stage_idx", current_stage_idx)
+		cfg.set_value("save", "current_scene_is_shop", current_scene_is_shop)
+		var tmp_path: String = SAVE_PATH + ".tmp"
+		var err := cfg.save(tmp_path)
+		if err != OK:
+			push_warning("[GameState] Không ghi được save tạm: " + str(err))
+			return
+		var dir := DirAccess.open(SAVE_PATH.get_base_dir())
+		if dir == null:
+			push_warning("[GameState] Không mở được thư mục save")
+			return
+		if dir.rename(tmp_path.get_file(), SAVE_PATH.get_file()) != OK:
+			push_warning("[GameState] Rename save thất bại")
+		_save_pending = falsefunc reset_intro_flag() -> void:
 	intro_seen = false
 	tutorial_done = false
 	stages_cleared = 0
@@ -1135,7 +1132,7 @@ func reset_intro_flag() -> void:
 	dream_milestones_seen.clear()
 	skill_levels.clear()
 	debug_force_dream_next_sleep = false
-	var cfg := ConfigFile.new()
+	var cfg2 := ConfigFile.new()
 	if FileAccess.file_exists(SAVE_PATH):
 		cfg.load(SAVE_PATH)
 	# Xóa sạch mọi khóa intro/tutorial (kể cả key cũ intro_seen)

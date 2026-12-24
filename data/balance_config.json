@@ -1,0 +1,53 @@
+{
+  "version": 1,
+
+  # --- Player Stats ---
+  "player": {
+    "max_hp": 120,
+    "energy": 100.0,
+    "potions_start": 3,
+    "small_hp_potion_heal": 25,
+    "input_buffer": 0.12,
+    "parry_window": 0.08
+  },
+
+  # --- Enemy Balancing (Ch.1-2 vs Ch.3+) ---
+  "enemy_batches": {
+    "ch1_2": {
+      "hp_mult": 1.0,
+      "damage_mult": 1.0,
+      "exp_reward": 12,
+      "potion_drop_chance": 0.25,
+      "armor": 0.0
+    },
+    "ch3_plus": {
+      "hp_mult": 0.75,
+      "damage_mult": 0.75,
+      "exp_reward": 14,
+      "potion_drop_chance": 0.15,
+      "armor": 0.0
+    }
+  },
+
+  # --- Skill/Cooldown Balancing ---
+  "skills": {
+    "player_attack_cd": 0.3,
+    "player_parry_cd": 0.4,
+    "enemy_attack_cd_base": 1.2,
+    "enemy_separation_cd": 0.12,
+    "enemy_stun_duration": 0.28
+  },
+
+  # --- Shop / Economy ---
+  "shop": {
+    "small_hp_potion_price": 5,
+    "max_potions_carry": 99,
+    "starting_coins": 0
+  },
+
+  # --- Chapter Unlocks ---
+  "unlocks": {
+    "min_chapter_to_start": 1,
+    "max_chapters_available": 20
+  }
+}

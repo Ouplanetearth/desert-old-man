@@ -548,6 +548,10 @@ func _on_retry_pressed() -> void:
 	victory_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	get_tree().paused = false
 	GameState.cutscene_active = false
+	# Ensure minimum potions via SaveSystem (Single Writer, atomic)
+	if is_inside_tree():
+		get_node("/root/SaveSystem").call("set_potions", GameState.MIN_START_POTIONS)
+	#else fallback direct if no node
 	var mm := get_node_or_null("/root/MusicManager")
 	if mm != null and mm.has_method("set_paused_duck"):
 		mm.call("set_paused_duck", false)
@@ -568,6 +572,10 @@ func _on_menu_pressed() -> void:
 	victory_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	get_tree().paused = false
 	GameState.cutscene_active = false
+	# Ensure minimum potions via SaveSystem (Single Writer, atomic)
+	if is_inside_tree():
+		get_node("/root/SaveSystem").call("set_potions", GameState.MIN_START_POTIONS)
+	#else fallback direct if no node
 	var mm := get_node_or_null("/root/MusicManager")
 	if mm != null and mm.has_method("set_paused_duck"):
 		mm.call("set_paused_duck", false)
