@@ -143,7 +143,7 @@ func write_now() -> void:
 		# Ở đây schema_version trong file đã được ghi trên, giữ nguyên.
 		write_pending = false
 	
-	dir.free()
+	# DirAccess/FileAccess là RefCounted → tự giải phóng, KHÔNG gọi .free() (tránh crash/treo).
 
 # --- Read (Single Reader) ---
 
