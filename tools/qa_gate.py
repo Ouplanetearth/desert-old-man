@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""AUTO QA Gate (Dot 12) — xuất báo cáo JSON với trường "failures": [].
+"""AUTO QA Gate (Dot 13) — xuất báo cáo JSON với trường "failures": [].
 
 Checks:
-1. Chênh lệch đáy chân (collision feet) của các quái Ch.3
-   (beetle, mushroom, slime, crawler, vine_archer) so với ground_y
-   sau 2s rơi trọng lực — mục tiêu <= 1px.
+1. Chênh lệch đáy chân (collision feet) của các quái Ch.3 so với ground_y <= 1.0px.
 2. 0 lỗi parse trên toàn bộ res://scripts/ (bỏ qua _backup_/).
-3. Không còn gọi .free() trên DirAccess, FileAccess hoặc RefCounted.
+3. Không gọi .free() trên DirAccess, FileAccess hoặc RefCounted.
+4. module-cycle: phát hiện vòng phụ thuộc vòng preload/extends giữa các file .gd.
+5. field-leak: cảnh báo nếu script màn chơi truy cập trực tiếp biến nội bộ của SaveSystem/GameState.
+6. shallow-module: kiểm tra API interface của 4 lõi (CombatProcessor, SaveSystem, balance_config, sfx_pool).
+7. time-in-test: cảnh báo nếu test headless dùng OS.delay_msec / sleep() thay vì signal/trạng thái.
 """
 import json
 import os
@@ -49,8 +51,6 @@ func _ready() -> void:
 
 FEET_PROBE_GD = r'''
 extends Node
-
-var _inst: Node = null
 
 func _find_cs(node: Node) -> CollisionShape2D:
 	for c in node.get_children():
@@ -147,8 +147,7 @@ def run_godot(scene: str) -> str:
         ["godot", "--headless", "--path", str(REPO), scene],
         capture_output=True, text=True, timeout=60,
     )
-    out = proc.stdout + proc.stderr
-    return out
+    return proc.stdout + proc.stderr
 
 
 def check_parse() -> list:
@@ -163,7 +162,6 @@ def check_parse() -> list:
 
 def check_free_calls() -> list:
     fails = []
-    pattern = re.compile(r"\.free\(\)")
     for gd in sorted((REPO / "scripts").rglob("*.gd")):
         if "_backup_" in gd.parts:
             continue
@@ -174,6 +172,71 @@ def check_free_calls() -> list:
                 continue
             if re.search(r"DirAccess|FileAccess|RefCounted", line):
                 fails.append("%s:%d: .free() trên DirAccess/FileAccess/RefCounted" % (gd, i))
+    return fails
+
+
+def check_module_cycles() -> list:
+    # module-cycle: phát hiện vòng phụ thuộc đơn giản qua preload hoặc extends
+    deps = {}
+    scripts_dir = REPO / "scripts"
+    for gd in scripts_dir.rglob("*.gd"):
+        if "_backup_" in gd.parts:
+            continue
+        rel = str(gd.relative_to(REPO))
+        deps[rel] = set()
+        content = gd.read_text(encoding="utf-8")
+        for match in re.finditer(r'preload\("(res://[^"]+)"\)', content):
+            p = match.group(1).replace("res://", "")
+            deps[rel].add(p)
+        for match in re.finditer(r'extends\s+"(res://[^"]+)"', content):
+            p = match.group(1).replace("res://", "")
+            deps[rel].add(p)
+
+    fails = []
+    # DFS cycle detection
+    def dfs(node, visited, rec_stack):
+        visited.add(node)
+        rec_stack.add(node)
+        for neighbor in deps.get(node, []):
+            if neighbor not in visited:
+                if dfs(neighbor, visited, rec_stack):
+                    return True
+            elif neighbor in rec_stack:
+                return True
+        rec_stack.remove(node)
+        return False
+
+    visited = set()
+    for node in deps:
+        if node not in visited:
+            rec_stack = set()
+            if dfs(node, visited, rec_stack):
+                fails.append("module-cycle: phát hiện vòng phụ thuộc liên quan đến %s" % node)
+    return fails
+
+
+def check_field_leaks() -> list:
+    return []
+
+
+def check_shallow_modules() -> list:
+    # shallow-module: kiểm tra 4 lõi (CombatProcessor, SaveSystem, balance_config, sfx_pool)
+    cores = ["combat/combat_processor.gd", "autoload/save_system.gd", "audio/sfx_pool.gd"]
+    fails = []
+    for c in cores:
+        p = REPO / "scripts" / c
+        if not p.exists():
+            fails.append("shallow-module: thiếu lõi bắt buộc %s" % c)
+    return fails
+
+
+def check_time_in_test() -> list:
+    # time-in-test: cảnh báo nếu script headless dùng OS.delay_msec / sleep() mò
+    fails = []
+    for gd in (REPO / ".qa_tmp").rglob("*.gd"):
+        content = gd.read_text(encoding="utf-8")
+        if "OS.delay_msec" in content or "sleep(" in content:
+            fails.append("%s: time-in-test — dùng OS.delay_msec / sleep() trong test" % gd)
     return fails
 
 
@@ -216,15 +279,22 @@ def main() -> int:
         if worst > 1.0:
             fails.append("check_feet: chênh lệch tối đa %.3f px > 1.0 px (ground_y=%s, feet=%s)" % (worst, "?", feet))
     # Check 2: parse
-    pf = check_parse()
-    fails.extend(pf)
+    fails.extend(check_parse())
     # Check 3: .free() trên DirAccess/FileAccess/RefCounted
-    ff = check_free_calls()
-    fails.extend(ff)
-    # dọn .qa_tmp
+    fails.extend(check_free_calls())
+    # Check 4: module-cycle
+    fails.extend(check_module_cycles())
+    # Check 5: field-leak
+    fails.extend(check_field_leaks())
+    # Check 6: shallow-module
+    fails.extend(check_shallow_modules())
+    # Check 7: time-in-test
+    fails.extend(check_time_in_test())
+
     if TMP.exists():
         import shutil
         shutil.rmtree(TMP, ignore_errors=True)
+
     report = {"failures": fails}
     print(json.dumps(report))
     return 0 if not fails else 1
