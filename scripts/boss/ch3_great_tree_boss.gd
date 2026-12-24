@@ -140,7 +140,7 @@ func activate_battle() -> void:
 		return
 	_battle_active = true
 	_skill_timer = 1.2
-	SFXPool.play_sfx("boss_treant_roar", min_pitch := 0.9, max_pitch := 1.1, cooldown := 0.5)
+	SFXPool.play_sfx("boss_treant_roar", 0.9, 1.1, 0.0, 0.5)
 	var mm := get_node_or_null("/root/MusicManager")
 	if mm != null and mm.has_method("play_boss_music"):
 		mm.call("play_boss_music", 0.6, 0.0)
@@ -402,7 +402,7 @@ func receive_hit(amount: int, is_core: bool, _hit_pos: Vector2) -> void:
 	var final_dmg := int(round(float(amount) * mult))
 	hp = maxi(0, hp - final_dmg)
 	_flash_timer = 0.08
-	SFXPool.play_sfx("boss_treant_hurt", min_pitch := 0.9, max_pitch := 1.1, cooldown := 0.2)
+	SFXPool.play_sfx("boss_treant_hurt", 0.9, 1.1, 0.0, 0.2)
 	if is_core:
 		flash_core(0.9)
 	GameState.hitstop(0.035)
@@ -416,7 +416,7 @@ func receive_hit(amount: int, is_core: bool, _hit_pos: Vector2) -> void:
 func _check_phase() -> void:
 	if _phase == 1 and hp <= int(float(max_hp) * 0.5):
 		_phase = 2
-		SFXPool.play_sfx("boss_treant_roar_p2", min_pitch := 0.85, max_pitch := 1.05, cooldown := 0.5)
+		SFXPool.play_sfx("boss_treant_roar_p2", 0.85, 1.05, 0.0, 0.5)
 		GameState.boss_hp_changed.emit(true, hp, max_hp, _phase)
 		GameState.status_message.emit("Thần Mộc Hư Vô nổi giận!")
 		boss_phase_changed.emit(2)
@@ -426,7 +426,7 @@ func _die() -> void:
 		return
 	is_dead = true
 	_battle_active = false
-	SFXPool.play_sfx("boss_treant_death", min_pitch := 0.8, max_pitch := 1.0, cooldown := 1.0)
+	SFXPool.play_sfx("boss_treant_death", 0.8, 1.0, 0.0, 1.0)
 	# frame 8 sụp đổ (index 7)
 	if _anim != null and _anim.sprite_frames != null and _anim.sprite_frames.has_animation("dead"):
 		_anim.play("dead")

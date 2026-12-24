@@ -134,7 +134,7 @@ func activate() -> void:
 	state = State.CHASE
 	if _hp_bg:
 		_hp_bg.visible = true
-	SFXPool.play_sfx("miniboss_roar", min_pitch := 0.85, max_pitch := 1.05, cooldown := 0.5)
+	SFXPool.play_sfx("miniboss_roar", 0.85, 1.05, 0.0, 0.5)
 	GameState.status_message.emit("Hộ Vệ Đá Rêu thức tỉnh!")
 
 func _physics_process(delta: float) -> void:
@@ -189,7 +189,7 @@ func _physics_process(delta: float) -> void:
 				_timer = 0.35
 				_did_hit = false
 				_do_slam_quake()
-				SFXPool.play_sfx("miniboss_slam", min_pitch := 0.8, max_pitch := 1.0, cooldown := 0.4)
+				SFXPool.play_sfx("miniboss_slam", 0.8, 1.0, 0.0, 0.4)
 		State.DO_SLAM:
 			velocity.x = 0.0
 			_timer -= delta
@@ -352,7 +352,7 @@ func take_damage(amount: int, knockback: Vector2) -> void:
 	var final_dmg := int(round(float(amount) * (1.5 if state == State.WEAK else 1.0)))
 	hp = maxi(0, hp - final_dmg)
 	_flash_timer = 0.08
-	SFXPool.play_sfx("miniboss_hurt", min_pitch := 0.9, max_pitch := 1.1, cooldown := 0.2)
+	SFXPool.play_sfx("miniboss_hurt", 0.9, 1.1, 0.0, 0.2)
 	if _hp_fill != null:
 		_hp_fill.size.x = 46.0 * clampf(float(hp) / float(max_hp), 0.0, 1.0)
 	GameState.boss_hp_changed.emit(true, hp, max_hp, 1)

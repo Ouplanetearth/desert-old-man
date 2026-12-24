@@ -14,8 +14,8 @@ func get_armor_reduction(armor: float) -> float:
 # armor: giá trị giáp (0..1), ví dụ Horned Beetle armor=0.5 -> giảm 50%
 # returns: sát thương thực tế >= 1
 func calculate_damage(amount: float, armor: float = 0.0) -> int:
-	final := int(round(amount * (1.0 - get_armor_reduction(armor))))
-	return maxi(1, final)
+	var dmg = int(round(amount * (1.0 - get_armor_reduction(armor))))
+	return maxi(1, dmg)
 
 # ---------- Critical Hit ----------
 # Có cơ sở 5% cơ bản, có thể override qua config.
@@ -55,11 +55,11 @@ func attempt_parry(
 # hp_before: hp trước khi hồi
 # max_hp: max_hp của nhân vật
 # returns: (hp_healed: int, overflow_wasted: bool)
-func calculate_heal(hp_before: int, heal_amount: int, max_hp: int) -> Tuple[int, bool]:
-	hp_after := min(max_hp, hp_before + heal_amount)
-	hp_healed := hp_after - hp_before
-	overflow_wasted := (hp_before + heal_amount) > max_hp
-	return Tuple(hp_healed, overflow_wasted)
+func calculate_heal(hp_before: int, heal_amount: int, max_hp: int) -> Array:
+	var hp_after = min(max_hp, hp_before + heal_amount)
+	var hp_healed = hp_after - hp_before
+	var overflow_wasted = (hp_before + heal_amount) > max_hp
+	return [hp_healed, overflow_wasted]
 
 # ---------- Full Damage Context ----------
 # Trả về dict chứa toàn bộ kết quả tính toán để UI/Log hiển thị.
@@ -71,7 +71,7 @@ func compute_damage_context(
 	crit_multiplier: float = 1.5,
 	has_parry: bool = false
 ) -> Dictionary:
-	result: Dictionary = {}
+	var result: Dictionary = {}
 	result["base_damage"] = calculate_damage(amount, armor_value if has_armor else 0.0)
 	result["is_critical"] = is_critical
 	result["critical_multiplier"] = crit_multiplier

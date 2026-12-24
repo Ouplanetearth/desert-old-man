@@ -495,7 +495,7 @@ func take_damage(amount: int, knockback: Vector2) -> void:
 	_flash_timer = 0.06
 	_update_hp_bar()
 	_squash_on_hit()
-	SFXPool.play_sfx("mob_growl_low", min_pitch := 0.85, max_pitch := 1.1, cooldown := 0.15)
+	SFXPool.play_sfx("mob_growl_low", 0.85, 1.1, 0.0, 0.15)
 	if not is_flying:
 		velocity = knockback * knockback_mul
 	_stun_timer = maxf(_stun_timer, 0.24 if is_flying else 0.28)
@@ -520,7 +520,7 @@ func _die() -> void:
 	state = St.DEAD
 	_hp_bg.visible = false
 	collision_layer = 0
-	SFXPool.play_sfx("mob_death_pop", min_pitch := 0.9, max_pitch := 1.1, cooldown := 0.2)
+	SFXPool.play_sfx("mob_death_pop", 0.9, 1.1, 0.0, 0.2)
 	GameState.add_exp(exp_reward)
 	_on_died()
 	var t := get_tree().create_timer(0.45)
