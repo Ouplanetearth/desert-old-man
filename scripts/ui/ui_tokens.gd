@@ -165,7 +165,7 @@ func verify_theme_uses_tokens() -> Array[String]:
 	if dir == null:
 		return issues
 	var rx := RegEx.new()
-	rx.compile('Color\("#?[a-fA-F0-9]{6}"\)')
+	rx.compile(r'Color\("#?[a-fA-F0-9]{6}"\)')
 	dir.list_dir_begin()
 	var fname := dir.get_next()
 	while fname != "":
