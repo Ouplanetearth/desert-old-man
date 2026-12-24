@@ -59,7 +59,7 @@ func _ready() -> void:
 	_setup_cinematic()
 
 	if player != null:
-		player.global_position = Vector2(90.0, FLOOR_Y - 2.0)
+		player.global_position = Vector2(90.0, FLOOR_Y)
 		player.floor_snap_length = 6.0
 		player.floor_max_angle = 0.85
 		# Giữ HP/bình/vàng/trang bị từ GameState (carry). Nếu vào thẳng thì hồi đầy.
@@ -84,7 +84,7 @@ func _ready() -> void:
 			cam.position = Vector2(0.0, -34.0)
 			cam.reset_smoothing()
 	if dog != null:
-		dog.global_position = Vector2(60.0, FLOOR_Y - 2.0)
+		dog.global_position = Vector2(60.0, FLOOR_Y)
 
 	GameState.ensure_stage_entry_potion()
 	if player != null and is_instance_valid(player) and player.has_method("_sync_potions_from_inventory"):

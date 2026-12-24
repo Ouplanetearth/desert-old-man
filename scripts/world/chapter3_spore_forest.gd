@@ -113,7 +113,7 @@ func _ready() -> void:
 	_setup_cinematic()
 
 	if player != null:
-		player.global_position = Vector2(72.0, FLOOR_Y - 2.0)
+		player.global_position = Vector2(72.0, FLOOR_Y)
 		player.floor_snap_length = 6.0
 		player.floor_max_angle = 0.85
 		GameState.carry_hp = -1
@@ -133,7 +133,7 @@ func _ready() -> void:
 			cam.position = Vector2(0.0, -34.0)
 			cam.reset_smoothing()
 	if dog != null:
-		dog.global_position = Vector2(44.0, FLOOR_Y - 2.0)
+		dog.global_position = Vector2(44.0, FLOOR_Y)
 
 	GameState.begin_enemy_grace(0.9)
 	GameState.ensure_stage_entry_potion()

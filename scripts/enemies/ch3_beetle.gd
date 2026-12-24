@@ -56,7 +56,7 @@ func _update_ai(delta: float) -> void:
 		_stun_timer = 0.6
 		state = St.HURT
 		_play("recover")
-		GameState.spawn_projectile_sparks(get_parent(), global_position + Vector2(_facing * 10.0, -12.0), Vector2(-_facing, -0.5), Color(1.0, 0.92, 0.62, 1.0), 6)
+		GameState.spawn_projectile_sparks(get_parent(), global_position + Vector2(_facing * 10.0, 0.0), Vector2(-_facing, -0.5), Color(1.0, 0.95, 0.85, 0.85), 6)
 
 
 func take_damage(amount: int, knockback: Vector2) -> void:
@@ -67,7 +67,7 @@ func take_damage(amount: int, knockback: Vector2) -> void:
 		final_amount = maxi(1, int(round(float(amount) * (1.0 - get_armor_reduction()))))
 		var parent := get_parent()
 		if parent != null and is_instance_valid(parent):
-			GameState.spawn_projectile_sparks(parent, global_position + Vector2(_facing * 10.0, -12.0), Vector2(-_facing, -0.4), Color(1.0, 0.92, 0.62, 1.0), 8)
+			GameState.spawn_projectile_sparks(parent, global_position + Vector2(_facing * 10.0, 0.0), Vector2(-_facing, -0.4), Color(1.0, 0.95, 0.85, 0.85), 8)
 		var sfx := get_node_or_null("/root/SfxManager")
 		if sfx != null and sfx.has_method("play_sfx"):
 			sfx.call("play_sfx", "block_clang")

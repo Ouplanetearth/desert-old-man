@@ -261,6 +261,7 @@ func _build_ui() -> void:
 	_info_btn.add_child(btn_line)
 	_info_btn.visible = false
 	_info_btn.pressed.connect(_on_enter_pressed)
+	_info_btn.pressed.connect(_on_info_btn_pressed_fx)
 	_info_bar.add_child(_info_btn)
 
 
@@ -279,6 +280,16 @@ func open_map() -> void:
 	_refresh_map()
 	_refresh_state_snapshot()
 	_play_sfx("ui_click")
+	# Popup xuất hiện mượt (scale/alpha) — pause-safe
+	if _frame != null:
+		_frame.pivot_offset = _frame.size * 0.5
+		_frame.scale = Vector2(0.94, 0.94)
+		_frame.modulate.a = 0.0
+		var tw := create_tween()
+		tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		tw.set_parallel(true)
+		tw.tween_property(_frame, "scale", Vector2(1.0, 1.0), 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.tween_property(_frame, "modulate:a", 1.0, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
 func _refresh_state_snapshot() -> void:
@@ -483,10 +494,23 @@ func _show_locked_feedback() -> void:
 	_tooltip_timer = 1.6
 	if _frame != null:
 		var tw := create_tween()
+		tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 		tw.tween_property(_frame, "position:x", _frame_base_x - 3.5, 0.03)
 		tw.tween_property(_frame, "position:x", _frame_base_x + 3.5, 0.03)
 		tw.tween_property(_frame, "position:x", _frame_base_x - 2.0, 0.03)
 		tw.tween_property(_frame, "position:x", _frame_base_x, 0.03)
+
+
+func _on_info_btn_pressed_fx() -> void:
+	# Squash/overshoot nhẹ khi nhấn VÀO ẢI (pause-safe)
+	if _info_btn == null:
+		return
+	_info_btn.pivot_offset = _info_btn.size * 0.5
+	var tw := create_tween()
+	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tw.tween_property(_info_btn, "scale", Vector2(0.94, 0.94), 0.05).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(_info_btn, "scale", Vector2(1.06, 1.06), 0.08).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(_info_btn, "scale", Vector2(1.0, 1.0), 0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
 func _on_enter_pressed() -> void:

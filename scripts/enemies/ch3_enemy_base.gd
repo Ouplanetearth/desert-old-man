@@ -9,6 +9,8 @@ extends CharacterBody2D
 const GRAVITY: float = 740.0
 const MAX_FALL: float = 340.0
 const FRAME_SIZE: int = 48
+# Dòng chân (max_y) của sheet 48x48; dùng để căn sprite chân khít y node (ground_y).
+const ANIM_FOOT_ROW: int = 45
 const MOLI_SCENE: PackedScene = preload("res://scenes/world/MoliCoin.tscn")
 const HEALTH_DROP_SCENE: PackedScene = preload("res://scenes/world/HealthDrop.tscn")
 
@@ -212,7 +214,7 @@ func _build_nodes() -> void:
 	# Quái bay: giữ _anim_offset để căn giữa thân.
 	var anim_pos := _anim_offset
 	if not is_flying:
-		anim_pos.y = -float(FRAME_SIZE) * 0.5 * _base_scale.y
+		anim_pos.y = -float(ANIM_FOOT_ROW) * _base_scale.y
 	_anim.position = anim_pos
 	_anim.scale = _base_scale
 	_anim.sprite_frames = _build_frames(sheet_path)
