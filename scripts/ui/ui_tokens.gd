@@ -161,14 +161,19 @@ func apply_ui_theme_to_control(root: Control) -> void:
 # Helper kiểm tra theme có đang dùng token không (audit)
 func verify_theme_uses_tokens() -> Array[String]:
 	var issues: Array[String] = []
-	# Quét scripts UI để check hardcode color
-	var ui_dir: Path = Path("res://scripts/ui")
-	if ui_dir.dir_exists():
-		for gd_file in ui_dir.rglob("*.gd"):
-			content: String = gd_file.read_text(encoding="utf-8")
-			# Check hardcode Color(# hex) trong file GDScript
-			import re
-			hardcode_pattern = re.findall(r"Color\\(\"[a-fA-F0-9]{6}\"\)", content)
-			for match in hardcode_pattern:
-				issues.append("%s: Hardcode màu %s - nên dùng ui_tokens.gd COLOR_*" % (gd_file, match))
+	var dir := DirAccess.open("res://scripts/ui")
+	if dir == null:
+		return issues
+	var rx := RegEx.new()
+	rx.compile('Color\("#?[a-fA-F0-9]{6}"\)')
+	dir.list_dir_begin()
+	var fname := dir.get_next()
+	while fname != "":
+		if not dir.current_is_dir() and fname.ends_with(".gd") and fname != "ui_tokens.gd":
+			var f := FileAccess.open("res://scripts/ui/" + fname, FileAccess.READ)
+			if f != null:
+				for m in rx.search_all(f.get_as_text()):
+					issues.append("%s: Hardcode màu %s" % [fname, m.get_string()])
+		fname = dir.get_next()
+	dir.list_dir_end()
 	return issues
