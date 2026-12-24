@@ -283,7 +283,8 @@ func _spawn_random_chest() -> void:
 	if CHEST_SPOTS.is_empty():
 		return
 	var idx := int(GameState.roll_chest_index("ch3_spore_forest", CHEST_SPOTS.size())) % CHEST_SPOTS.size()
-	var chest := Node2D.new()
+	# ch3_potion_chest.gd extends Area2D → tạo đúng native type trước khi set_script
+	var chest := Area2D.new()
 	chest.set_script(CHEST_SCRIPT)
 	chest.global_position = CHEST_SPOTS[idx]
 	add_child(chest)
@@ -372,7 +373,7 @@ func _setup_cinematic() -> void:
 	var scr := load("res://scripts/ui/cinematic_director.gd")
 	if scr == null:
 		return
-	_cine = Node.new()
+	_cine = CanvasLayer.new()
 	_cine.set_script(scr)
 	_cine.name = "CinematicDirector"
 	add_child(_cine)
@@ -587,7 +588,11 @@ func _enter_boss_arena() -> void:
 func apply_player_slow(_duration: float = 1.0) -> void:
 	_slow_timer = maxf(_slow_timer, _duration)
 	if player != null and is_instance_valid(player):
-		player.set("_ch3_slow_timer", maxf(float(player.get("_ch3_slow_timer")), _duration))
+		var cur_raw = player.get("_ch3_slow_timer")
+		var cur: float = 0.0
+		if cur_raw != null:
+			cur = float(cur_raw)
+		player.set("_ch3_slow_timer", maxf(cur, _duration))
 
 func get_current_ground_y(_x: float) -> float:
 	return FLOOR_Y

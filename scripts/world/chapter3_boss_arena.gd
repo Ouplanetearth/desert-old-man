@@ -197,7 +197,7 @@ func _setup_cinematic() -> void:
 	var scr := load("res://scripts/ui/cinematic_director.gd")
 	if scr == null:
 		return
-	_cine = Node.new()
+	_cine = CanvasLayer.new()
 	_cine.set_script(scr)
 	_cine.name = "CinematicDirector"
 	add_child(_cine)
@@ -305,7 +305,11 @@ func retry_boss_arena() -> void:
 
 func apply_player_slow(_duration: float = 1.0) -> void:
 	if player != null and is_instance_valid(player):
-		player.set("_ch3_slow_timer", maxf(float(player.get("_ch3_slow_timer")), _duration))
+		var cur_raw = player.get("_ch3_slow_timer")
+		var cur: float = 0.0
+		if cur_raw != null:
+			cur = float(cur_raw)
+		player.set("_ch3_slow_timer", maxf(cur, _duration))
 
 func get_current_ground_y(_x: float) -> float:
 	return FLOOR_Y

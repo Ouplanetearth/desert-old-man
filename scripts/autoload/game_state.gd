@@ -27,6 +27,8 @@ signal objective_text_changed(text: String)
 signal exp_changed(level: int, exp_cur: int, exp_next: int)
 signal level_up_triggered(level: int, bonuses: Array[String])
 signal potions_changed(potions: int, max_potions: int)
+signal hud_quest_changed(chapter_name: String, status_text: String)
+signal hud_objective_changed(text: String)
 
 # Mirror mặc định của player.MAX_POTIONS khi chưa có player trong cây.
 const MAX_POTIONS_DEFAULT: int = 99
@@ -665,6 +667,13 @@ func trim_pool(keep: int = 6) -> void:
 			var n = arr.pop_back()
 			if n != null and is_instance_valid(n):
 				n.queue_free()
+
+
+func roll_chest_index(_scene_id: String, count: int) -> int:
+	# Chọn ngẫu nhiên chỉ số để spawn chest/rương (count <= 0 thì trả về 0).
+	if count <= 0:
+		return 0
+	return randi() % count
 
 
 func cached_fmt(prefix: String, value: int) -> String:
