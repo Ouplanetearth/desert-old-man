@@ -8,59 +8,59 @@
 # ============================================================
 
 # Nền đá obsidian tối (dùng cho panel, background)
-COLOR_DARK_OBSIDIAN: Color = Color("#0a0a0a")  # Nền tối, đục xám đen
+const COLOR_DARK_OBSIDIAN: Color = Color("#0a0a0a")  # Nền tối, đục xám đen
 
 # Viền đồng cổ / vàng xỉn (dùng cho border, frame)
-COLOR_BRONZE_VINTAGE: Color = Color("#b8860b")  # Viền đồng cũ, vàng ếch
+const COLOR_BRONZE_VINTAGE: Color = Color("#b8860b")  # Viền đồng cũ, vàng ếch
 
 # Viền đồng cổ khi nhấn (pressed state)
-COLOR_BRONZE_PRESSED: Color = Color("#a0730a")  # Viền đồng nhấn deeper
+const COLOR_BRONZE_PRESSED: Color = Color("#a0730a")  # Viền đồng nhấn deeper
 
 # Viền đồng hổ phách (accent, nút chính)
-COLOR_BRONZE_ACCENT: Color = Color("#cd8500")  # Viền đồng hổ phách, nút chính
+const COLOR_BRONZE_ACCENT: Color = Color("#cd8500")  # Viền đồng hổ phách, nút chính
 
 # Viền đồng hổ phách khi hover
-COLOR_BRONZE_ACCENT_HOVER: Color = Color("#daa520")  # Viền đồng hổ phách hover
+const COLOR_BRONZE_ACCENT_HOVER: Color = Color("#daa520")  # Viền đồng hổ phách hover
 
 # Viền đồng hổ phách khi disabled
-COLOR_BRONZE_ACCENT_DISABLED: Color = Color("#b8860b")  # Viền đồng disabled
+const COLOR_BRONZE_ACCENT_DISABLED: Color = Color("#b8860b")  # Viền đồng disabled
 
 # Font pixel tiếng Việt (màu trắng tinh)
-COLOR_FONT_PIXEL_VI: Color = Color("#ffffff")  # Font pixel cho tiếng Việt
+const COLOR_FONT_PIXEL_VI: Color = Color("#ffffff")  # Font pixel cho tiếng Việt
 
 # Màu chữ nhắc [E] tương tác
-COLOR_INTERACT_LABEL: Color = Color("#ffd700")  # Vàng kim tương tác [E]
+const COLOR_INTERACT_LABEL: Color = Color("#ffd700")  # Vàng kim tương tác [E]
 
 # Màu popup / dialog background
-COLOR_POPUP_BG: Color = Color("#1a1a1a")  # Nền popup/đialog mờ
+const COLOR_POPUP_BG: Color = Color("#1a1a1a")  # Nền popup/đialog mờ
 
 # Màu thanh foreground (health bar, v.v.)
-COLOR_FG: Color = Color("#ff6b6b")  # Màu foreground chính (đỏ ócni)
+const COLOR_FG: Color = Color("#ff6b6b")  # Màu foreground chính (đỏ ócni)
 
 # Màu thanh background (health bar)
-COLOR_BG: Color = Color("#333333")  # Màu background thanh máu
+const COLOR_BG: Color = Color("#333333")  # Màu background thanh máu
 
 # ============================================================
 # KÍCH THƯỚC / SPACING
 # ============================================================
 
 # Kích thước nút chuẩn (pixel art)
-BUTTON_SIZE: Vector2 = Vector2(80, 32)  # Kích thước nút chính/phụ (px)
+const BUTTON_SIZE: Vector2 = Vector2(80, 32)  # Kích thước nút chính/phụ (px)
 
 # Padding trong nút (trái/phải, trên/dưới)
-BUTTON_PADDING: Vector2 = Vector2(8, 6)
+const BUTTON_PADDING: Vector2 = Vector2(8, 6)
 
 # Padding trong hộp thoại
-DIALOG_PADDING: Vector2 = Vector2(12, 8)
+const DIALOG_PADDING: Vector2 = Vector2(12, 8)
 
 # Khoảng cách giữa các nút trong hàng
-BUTTON_GAP: float = 10.0
+const BUTTON_GAP: float = 10.0
 
 # Khoảng cách giữa các dòng trong popup
-POPUP_LINE_GAP: float = 6.0
+const POPUP_LINE_GAP: float = 6.0
 
 # Khoảng cách tối thiểu quanh UI
-UI_MARGIN: float = 12.0
+const UI_MARGIN: float = 12.0
 
 # ============================================================
 # HELPER: StyleBoxFlat pixel art
