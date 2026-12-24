@@ -44,3 +44,9 @@
 - `git pull --rebase --autostash` trước khi sửa; `git push` sau khi test PASS.
 - Không sửa cùng 1 file `.tscn` trên 2 máy cùng lúc.
 - Trước commit lớn: backup vào `_backup_ch3/`.
+
+## Âm thanh & Kiến trúc (Đợt 11)
+- Âm thanh: `scripts/audio/sfx_pool.gd` (autoload `SFXPool`), pool 8 `AudioStreamPlayer`, không tạo/xóa node khi đánh. Hàm `play_sfx(id, min_pitch, max_pitch, volume_db, cooldown)`. 12 SFX quái/boss trong `assets/audio/sfx/*.ogg`.
+- Kiến trúc資源: `.tscn` giữ node/visual/hitbox; `JSON`/`cfg` giữ balance & save (ghi atomic `.tmp → rename`); `Resource` giữ thông số bất biến có kiểu.
+- 4 lõi không đổi: `CombatProcessor`, `SaveSystem`, `balance_config`, `sfx_pool`.
+- Cấm `PointLight2D`, `WorldEnvironment` Glow, `GPUParticles2D`.

@@ -175,12 +175,11 @@ modulate = Color(0, 0, 0, 0.3)
 position = Vector2(0, 10)
 texture = ExtResource("4_shadow")
 
-[node name="Sprite2D" type="Sprite2D" parent="Dummy"]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Dummy"]
 modulate = Color(0.0862745, 0.0980392, 0.133333, 1)
 texture_filter = 0
 position = Vector2(0, -24)
 flip_h = true
-texture = ExtResource("7_dummy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Dummy"]
 position = Vector2(0, -14)

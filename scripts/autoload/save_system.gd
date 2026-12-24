@@ -4,8 +4,7 @@
 # - Schema versioned (version, last_scene_path, last_player_x, max_hp, potions, coins, inventory, unlocked_chapters).
 # - GameState gọi SaveSystem.write()/read() thay vì deal file trực tiếp.
 
-class_name SaveSystem
-extends ResourceLoader
+extends Node
 
 # Singleton instance
 static var _instance: SaveSystem = null
@@ -99,7 +98,7 @@ func write_now() -> void:
 	if cfg.has_section_key("save", "inventory"):
 		cfg.erase_section_key("save", "inventory")
 	# inventory có thể là Array[String] hoặc Dict, serialize đơn giản
-	var inv := data["inventory"]
+	var inv: Variant = data["inventory"]
 	if inv != null:
 		cfg.set_value("save", "inventory", inv)
 	
@@ -143,7 +142,6 @@ func write_now() -> void:
 		# Increment schema version nếu có field mới thêm (tùy logic)
 		# Ở đây schema_version trong file đã được ghi trên, giữ nguyên.
 		write_pending = false
-		push_notification("[SaveSystem] Save đã lưu an toàn (atomic .tmp → rename).")
 	
 	dir.free()
 
@@ -220,7 +218,7 @@ func read_now() -> bool:
 	
 	# unlocked_chapters
 	if cfg.has_section_key("save", "unlocked_chapters"):
-		var arr := cfg.get_value("save", "unlocked_chapters", [])
+		var arr: Variant = cfg.get_value("save", "unlocked_chapters", [])
 		data["unlocked_chapters"] = Array(arr) # copy
 	
 	# active_chapter
@@ -239,7 +237,6 @@ func read_now() -> bool:
 	if cfg.has_section_key("save", "current_scene_is_shop"):
 		data["current_scene_is_shop"] = bool(cfg.get_value("save", "current_scene_is_shop", false))
 	
-	push_notification("[SaveSystem] Load save từ file thành công (v" + str(data["version"]) + ").")
 	return true
 
 # --- High-level API called by GameState ---

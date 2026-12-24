@@ -60,7 +60,7 @@ var _player: Node2D = null
 
 var _jump_cd: float = 0.0
 var _sep_cd: float = 0.0
-var _base_scale: Vector2 = Vector2(0.84, 0.84)
+var _base_scale: Vector2 = Vector2(1.0, 1.0)
 var _anim_offset: Vector2 = Vector2(0.0, -16.0)
 var _col_size: Vector2 = Vector2(24.0, 16.0)
 var _col_offset: Vector2 = Vector2(0.0, -8.0)
@@ -495,6 +495,7 @@ func take_damage(amount: int, knockback: Vector2) -> void:
 	_flash_timer = 0.06
 	_update_hp_bar()
 	_squash_on_hit()
+	SFXPool.play_sfx("mob_growl_low", min_pitch := 0.85, max_pitch := 1.1, cooldown := 0.15)
 	if not is_flying:
 		velocity = knockback * knockback_mul
 	_stun_timer = maxf(_stun_timer, 0.24 if is_flying else 0.28)
@@ -519,6 +520,7 @@ func _die() -> void:
 	state = St.DEAD
 	_hp_bg.visible = false
 	collision_layer = 0
+	SFXPool.play_sfx("mob_death_pop", min_pitch := 0.9, max_pitch := 1.1, cooldown := 0.2)
 	GameState.add_exp(exp_reward)
 	_on_died()
 	var t := get_tree().create_timer(0.45)

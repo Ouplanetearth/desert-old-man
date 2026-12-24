@@ -70,7 +70,7 @@ func _setup_scene_content() -> void:
 	_trade_ui.connect("closed", _on_trade_closed)
 
 	# CHỈ giữ 3 vùng tương tác sạch trong Quán Thuốc (Đá Cổ đã chuyển ra Phố Làng)
-	add_zone("door", DOOR_X, 30.0, "Ra Phố Làng", "e_key", _exit_to_village, -66.0)
+	add_zone("door", DOOR_X, 30.0, "Rời khỏi Tiệm Thuốc", "e_key", _exit_to_village, -66.0)
 	add_zone("counter", COUNTER_X, 48.0, "Quầy Thuốc / Pha Chế", "coin", _open_shop_ui, -66.0)
 	add_zone("bed", BED_X, 42.0, "Nghỉ Ngơi (Hồi HP)", "heart", _use_bed, -62.0)
 
@@ -85,7 +85,8 @@ func _on_scene_entered() -> void:
 		GameState.pending_ancient_stone_return = false
 		_play_ancient_stone_return_fx()
 	else:
-		show_toast("Cửa trái · Quầy pha chế · Giường nghỉ", 2.0)
+		# [E] prompt diegetic được hiển thị qua add_zone; bỏ floating text trắng lơ lửng giữa trần.
+		pass
 
 
 func _play_ancient_stone_return_fx() -> void:

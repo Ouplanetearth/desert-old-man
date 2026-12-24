@@ -5,7 +5,7 @@ const TEST_ARENA_SCENE: String = "res://scenes/levels/TestArena.tscn"
 @onready var player: CharacterBody2D = $Player
 @onready var action_hud: CanvasLayer = $ActionHUD
 @onready var dummy: CharacterBody2D = $Dummy
-@onready var dummy_sprite: Sprite2D = $Dummy/Sprite2D
+@onready var dummy_sprite: AnimatedSprite2D = $Dummy/Sprite2D
 @onready var dummy_shadow: Sprite2D = $Dummy/Shadow
 @onready var player_shadow: Sprite2D = $PlayerShadow
 @onready var dust_particles: CPUParticles2D = $DustParticles
@@ -196,6 +196,34 @@ func _setup_dummy() -> void:
 	_dash_warn.color = Color(1.0, 0.2, 0.2, 0.0)
 	_update_dummy_shadow()
 	_update_player_shadow()
+	_setup_dummy_anim()
+
+
+func _setup_dummy_anim() -> void:
+	if not is_instance_valid(dummy_sprite):
+		return
+	var tex: Texture2D = load("res://assets/dark_sheets/anim_tutorial_dummy_8f.png") as Texture2D
+	var sf := SpriteFrames.new()
+	var frames: Array[AtlasTexture] = []
+	if tex != null:
+		for i in range(8):
+			var at := AtlasTexture.new()
+			at.atlas = tex
+			at.region = Rect2((i % 4) * 48, int(i / 4) * 48, 48, 48)
+			frames.append(at)
+	sf.add_animation("idle")
+	sf.set_animation_speed("idle", 4.0)
+	sf.set_animation_loop("idle", true)
+	for i in [0, 1, 2, 3]:
+		sf.add_frame("idle", frames[i])
+	sf.add_animation("parry")
+	sf.set_animation_speed("parry", 1.0)
+	sf.set_animation_loop("parry", false)
+	if frames.size() > 4:
+		sf.add_frame("parry", frames[4])
+	dummy_sprite.sprite_frames = sf
+	dummy_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	dummy_sprite.play("idle")
 
 
 func _hide_backpack_for_tutorial() -> void:
@@ -357,6 +385,8 @@ func _set_dummy_flash_yellow(active: bool) -> void:
 		return
 	if active:
 		dummy_sprite.modulate = Color(1.0, 0.95, 0.35, 1.0)
+		if dummy_sprite.sprite_frames != null and dummy_sprite.sprite_frames.has_animation("parry"):
+			dummy_sprite.play("parry")
 		var tw := create_tween().set_loops()
 		tw.tween_property(dummy_sprite, "modulate", Color(1.0, 1.0, 0.7, 1.0), 0.1)
 		tw.tween_property(dummy_sprite, "modulate", Color(1.0, 0.82, 0.2, 1.0), 0.1)
@@ -367,6 +397,8 @@ func _set_dummy_flash_yellow(active: bool) -> void:
 			if tw and tw.is_valid():
 				tw.kill()
 		dummy_sprite.modulate = C_DUMMY
+		if dummy_sprite.sprite_frames != null and dummy_sprite.sprite_frames.has_animation("idle"):
+			dummy_sprite.play("idle")
 
 
 func _do_dummy_attack_whiff() -> void:

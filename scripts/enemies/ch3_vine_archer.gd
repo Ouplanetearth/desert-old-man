@@ -144,7 +144,7 @@ func _configure() -> void:
 	config = Config.new(42, 10, 46.0)
 	detect_range = 180.0
 	exp_reward = 14
-	_base_scale = Vector2(0.88, 0.88)
+	_base_scale = Vector2(1.0, 1.0)
 	_anim_offset = Vector2(0.0, -21.0)
 	_col_size = Vector2(18.0, 32.0)
 	_col_offset = Vector2(0.0, -16.0)

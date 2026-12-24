@@ -2,8 +2,7 @@
 # Single Writer: chỉ GameState gọi methods này khi chuyển cảnh/fade.
 # Cấm load() heavy giữa combat; nạp trước ở bước đổi scene/fade đen.
 
-class_name ChapterResourceManager
-extends ResourceLoader
+extends Node
 
 # Singleton instance
 static var _instance: ChapterResourceManager = null
@@ -34,12 +33,10 @@ func _ready() -> void:
 func load_chapter_textures(chapter_id: String, paths: Array[String]) -> void:
 	# Release textures chapter trước (nếu có)
 	if _chapter_textures.has(chapter_id):
-		old_paths: Array[String] = _chapter_textures[chapter_id]
+		var old_paths: Array[String] = _chapter_textures[chapter_id]
 		for p in old_paths:
-			# ResourceLoader.unload(p) chỉ unload nếu không còn ai reference
-			# Chúng ta chỉ unload texture tạm thời đã load cho chapter
+			# Resource unloading trong G4 được tự động refcount; chỉ xóa khóa cache.
 			if _loaded_texture_paths.has(p):
-				ResourceLoader.unload(_loaded_texture_paths[p])
 				_loaded_texture_paths.erase(p)
 	_chapter_textures.erase(chapter_id)
 	_loaded_texture_paths.clear()
@@ -64,7 +61,8 @@ func load_chapter_scene(chapter_id: String, scene_path: String) -> Node:
 		old_scene.queue_free()
 		_chapter_scenes.erase(chapter_id)
 
-	var scene: Node = load(scene_path) as Node
+	var ps: PackedScene = load(scene_path) as PackedScene
+	var scene: Node = ps.instantiate() if ps != null else null
 	if scene != null:
 		_chapter_scenes[chapter_id] = scene
 	return scene
